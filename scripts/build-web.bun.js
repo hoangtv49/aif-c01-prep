@@ -1382,7 +1382,38 @@ const htmlContent = `<!DOCTYPE html>
       border-left: 4px solid #38bdf8;
       border-radius: 8px;
       padding: 0.7rem 0.9rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .exp-detail-wrap {
+      margin-top: 0.1rem;
+    }
+    .exp-detail-toggle {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      margin: 0;
+      color: #60a5fa;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+    .exp-detail-toggle:hover {
+      color: #93c5fd;
+    }
+    .exp-detail-body {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #1e293b;
+    }
+    .exp-detail-wrap.expanded .exp-detail-body {
+      display: block;
+      animation: expandDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .exp-quick-label {
       font-size: 0.74rem;
@@ -3936,6 +3967,9 @@ const htmlContent = `<!DOCTYPE html>
     [data-theme="light"] .exp-quick-text .qt-service { color: #059669; }
     [data-theme="light"] .exp-quick-text .qt-distractor { color: #dc2626; }
     [data-theme="light"] .exp-quick-text .qt-sep { color: #0284c7; }
+    [data-theme="light"] .exp-detail-toggle { color: #0284c7; }
+    [data-theme="light"] .exp-detail-toggle:hover { color: #0369a1; }
+    [data-theme="light"] .exp-detail-body { border-top-color: #e2e8f0; }
 
     [data-theme="light"] .playlist-toolbar {
       background: #ffffff !important;
@@ -6057,6 +6091,7 @@ const htmlContent = `<!DOCTYPE html>
     let steSearchQuery = '';
     let steDomainFilter = 'all';
     const revealedCards = new Set();
+    const expandedDetailCards = new Set();
     const userAnswers = {}; // { qId: ['A', 'B'] }
     let bookmarkedQuestions = new Set();
     const retryingQuestionIds = new Set();
@@ -6732,6 +6767,7 @@ const htmlContent = `<!DOCTYPE html>
         retryingQuestionIds.add(q.id);
         delete userAnswers[q.id];
         revealedCards.delete(q.id);
+        expandedDetailCards.delete(q.id);
       });
       saveStateToStorage();
       updateSubmitBtnUI();
@@ -8286,7 +8322,10 @@ const htmlContent = `<!DOCTYPE html>
     function hideAllTopicQuestions(domainId) {
       const d = APP_DATA.domains.find(item => item.domainId === domainId);
       if (!d) return;
-      d.questions.forEach(q => revealedCards.delete(q.id));
+      d.questions.forEach(q => {
+        revealedCards.delete(q.id);
+        expandedDetailCards.delete(q.id);
+      });
       renderTopicDomain(domainId);
       renderQuiz();
       showToast(\`🙈 Đã ẩn đáp án cho Domain \${domainId}!\`);
@@ -8946,6 +8985,7 @@ const htmlContent = `<!DOCTYPE html>
       }
       if (revealedCards.has(qId)) {
         revealedCards.delete(qId);
+        expandedDetailCards.delete(qId);
       } else {
         revealedCards.add(qId);
       }
@@ -8954,9 +8994,29 @@ const htmlContent = `<!DOCTYPE html>
       renderTopicDomain(currentTopicDomain);
     }
 
+    function toggleDetailedExplanation(qId, event) {
+      if (event) event.stopPropagation();
+      const isExpanding = !expandedDetailCards.has(qId);
+      if (isExpanding) {
+        expandedDetailCards.add(qId);
+      } else {
+        expandedDetailCards.delete(qId);
+      }
+      document.querySelectorAll('.exp-detail-wrap').forEach(wrap => {
+        if (wrap.dataset.detailWrap !== qId) return;
+        wrap.classList.toggle('expanded', isExpanding);
+        const btn = wrap.querySelector('.exp-detail-toggle');
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(isExpanding));
+          btn.textContent = isExpanding ? 'Ẩn giải thích chi tiết' : 'Xem giải thích chi tiết';
+        }
+      });
+    }
+
     function resetQuiz() {
       for (const k in userAnswers) delete userAnswers[k];
       revealedCards.clear();
+      expandedDetailCards.clear();
       retryingQuestionIds.clear();
       submittedExamSets.clear();
       isTimerStarted = false;
@@ -9111,6 +9171,7 @@ const htmlContent = `<!DOCTYPE html>
         const shouldShowExplanation = hideAnswersInExam
           ? false
           : (lockOptionsInExam || isRevealedByCard || (q.isMultiple ? userSel.length === 2 : userSel.length === 1));
+        const isDetailExpanded = expandedDetailCards.has(q.id);
         const isBookmarked = bookmarkedQuestions.has(q.id);
         const curSpeed = (typeof questionAudioManager !== 'undefined' && questionAudioManager.speed) ? questionAudioManager.speed : 1.0;
 
@@ -9198,16 +9259,21 @@ const htmlContent = `<!DOCTYPE html>
                 <div class="exp-quick-label">⚡ Nhớ nhanh</div>
                 <div class="exp-quick-text">\${formatQuickTakeaway(q.quickTakeaway)}</div>
               </div>\` : ''}
-              <div class="exp-section">
-                <div class="exp-title correct">✅ Đáp án đúng: \${q.correctAnswer.replace(/\\n/g, '<br>')}</div>
-              </div>
-              <div class="exp-section">
-                <div class="exp-title reason">🎯 Lý do chọn (Keyword Triggers):</div>
-                <div class="exp-body">\${formatMarkdown(q.reason)}</div>
-              </div>
-              <div class="exp-section">
-                <div class="exp-title distractor">🔍 Phân tích bẫy (Distractor Analysis):</div>
-                <div class="exp-body">\${formatMarkdown(q.distractor)}</div>
+              <div class="exp-detail-wrap \${isDetailExpanded ? 'expanded' : ''}" data-detail-wrap="\${q.id}">
+                <button type="button" class="exp-detail-toggle" aria-expanded="\${isDetailExpanded}" onclick="toggleDetailedExplanation('\${q.id}', event)">\${isDetailExpanded ? 'Ẩn giải thích chi tiết' : 'Xem giải thích chi tiết'}</button>
+                <div class="exp-detail-body">
+                  <div class="exp-section">
+                    <div class="exp-title correct">✅ Đáp án đúng: \${q.correctAnswer.replace(/\\n/g, '<br>')}</div>
+                  </div>
+                  <div class="exp-section">
+                    <div class="exp-title reason">🎯 Lý do chọn (Keyword Triggers):</div>
+                    <div class="exp-body">\${formatMarkdown(q.reason)}</div>
+                  </div>
+                  <div class="exp-section">
+                    <div class="exp-title distractor">🔍 Phân tích bẫy (Distractor Analysis):</div>
+                    <div class="exp-body">\${formatMarkdown(q.distractor)}</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

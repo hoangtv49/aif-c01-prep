@@ -189,6 +189,16 @@ test("Exam mode hides answers until submission and locks answers after submissio
     expect(html).toContain('class="exp-quick-takeaway"');
     expect(html).toContain("⚡ Nhớ nhanh");
     expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.exp-quick-takeaway\s*\{[^}]*background:\s*#f0f9ff/);
+
+    // Detailed explanation block is collapsed by default behind a clickable text toggle
+    expect(html).toContain("const expandedDetailCards = new Set();");
+    expect(html).toContain("function toggleDetailedExplanation(qId, event)");
+    expect(html).toContain('class="exp-detail-toggle"');
+    expect(html).toContain("Xem giải thích chi tiết");
+    expect(html).toContain("Ẩn giải thích chi tiết");
+    expect(html).toMatch(/\.exp-detail-body\s*\{[^}]*display:\s*none/);
+    expect(html).toMatch(/\.exp-detail-wrap\.expanded\s+\.exp-detail-body\s*\{[^}]*display:\s*block/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.exp-detail-toggle\s*\{[^}]*color:\s*#0284c7/);
   }
 });
 
