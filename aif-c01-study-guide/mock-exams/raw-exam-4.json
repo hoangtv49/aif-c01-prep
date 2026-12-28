@@ -222,7 +222,7 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Nền tảng đánh giá rủi ro bệnh nhân cần thực hiện 3 mục tiêu học máy khác nhau:\n1. Dự đoán xác suất tái nhập viện dưới dạng điểm liên tục (continuous score) từ 0 đến 1 → regression (supervised).\n2. Tìm các nhóm bệnh nhân tự nhiên có hồ sơ sức khỏe tương đồng mà không có danh mục định sẵn (no predefined categories) → unsupervised learning (clustering).\n3. Phân loại bệnh nhân vào 3 mức độ khẩn cấp (three urgency tiers) → supervised classification với nhãn rõ ràng.",
-        "correct": "A. Use supervised regression for readmission probability prediction.\nB. Apply unsupervised clustering for patient segmentation.\nC. Implement supervised classification for urgency tier assignment.\n\n→ Xác suất tái nhập viện là giá trị số liên tục học từ dữ liệu lịch sử có nhãn nên dùng supervised regression (A). Tìm nhóm bệnh nhân tự nhiên không có danh mục định sẵn đúng là định nghĩa của unsupervised clustering (B). Gán bệnh nhân vào 3 mức độ khẩn cấp từ dữ liệu huấn luyện có nhãn thuộc về supervised classification (C).",
+        "correct": "B. Apply unsupervised clustering for patient segmentation.\nD. Implement supervised classification for urgency tier assignment.\nE. Use supervised regression for readmission probability prediction.\n\n→ Xác suất tái nhập viện là giá trị số liên tục học từ dữ liệu lịch sử có nhãn nên dùng supervised regression (E). Tìm nhóm bệnh nhân tự nhiên không có danh mục định sẵn đúng là định nghĩa của unsupervised clustering (B). Gán bệnh nhân vào 3 mức độ khẩn cấp từ dữ liệu huấn luyện có nhãn thuộc về supervised classification (D).",
         "incorrect": [
           "❌ A. Apply supervised clustering for patient groupings.\n→ Sai. 'Supervised clustering' tự mâu thuẫn; clustering dùng để khám phá cấu trúc dữ liệu khi không có nhãn (unsupervised). Nếu đã có nhãn thì bài toán là classification, không phải clustering.",
           "❌ C. Use unsupervised regression for readmission scoring.\n→ Sai. 'Unsupervised regression' không tồn tại như một khái niệm hợp lệ; bài toán hồi quy dự đoán giá trị số mục tiêu bắt buộc cần dữ liệu huấn luyện có nhãn (supervised learning)."
@@ -258,13 +258,13 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Trợ lý xử lý bồi thường AI trên Amazon Bedrock dùng Claude Sonnet 4.5, phục vụ 50.000 người dùng đồng thời vào giờ cao điểm với yêu cầu phản hồi trong vòng 2 giây. Hệ thống đang bị throttling vào giờ cao điểm dù đã có provisioned throughput.\n\nDấu hiệu chính:\n- 50.000 concurrent users → yêu cầu mở rộng quy mô lớn.\n- Thời gian phản hồi 2 giây → SLA độ trễ (latency) nghiêm ngặt.\n- Throttling dù đã bật provisioned throughput → điểm nghẽn về năng lực xử lý (capacity), cần tối ưu thêm.",
-        "correct": "Configure provisioned throughput for Claude Sonnet 4.5 with cross-region inference profiles for traffic distribution.\n\n→ Kết hợp provisioned throughput với cross-region inference profiles giúp phân phối lưu lượng truy cập giữa nhiều AWS Region, vừa giữ nguyên năng lực suy luận của Claude Sonnet 4.5 vừa giảm throttling và đảm bảo SLA độ trễ dưới 2 giây trong giờ cao điểm.",
+        "correct": "Configure provisioned throughput for Claude Sonnet 4.5 with cross-region inference profiles for traffic distribution.\n\n→ Kết hợp provisioned throughput với cross-region inference profiles giúp phân phối lưu lượng truy cập giữa nhiều AWS Region, vừa giữ nguyên năng lực suy luận của Claude Sonnet 4.5 vừa giảm throttling và đảm bảo SLA độ trễ dưới 2 giây trong giờ cao điểm.\n\nLưu ý kiến trúc AWS thực tế: Provisioned Throughput (PT) chỉ cấp phát Model Unit trong một Region duy nhất và không bật chung trực tiếp với Cross-Region Inference Profile (vốn dùng cho lưu lượng On-Demand). Thực tế cần mua thêm Model Units hoặc thiết kế hybrid: PT xử lý lưu lượng nền (baseline) + On-Demand qua Cross-Region Inference Profile để chịu tải đỉnh (overflow/burst).",
         "incorrect": [
           "❌ A. Use Amazon Bedrock batch inference to process requests more efficiently.\n→ Sai. Batch inference dành cho xử lý ngoại tuyến (offline) bất đồng bộ và trả kết quả về Amazon S3, hoàn toàn không phù hợp cho chatbot/trợ lý thời gian thực.",
           "❌ C. Implement request queuing with Amazon SQS to handle peak loads.\n→ Sai. Đưa yêu cầu vào hàng đợi Amazon SQS khiến các truy vấn phải xếp hàng chờ đợi, làm tăng độ trễ thay vì giảm, vi phạm SLA 2 giây.",
           "❌ D. Switch from Claude Sonnet 4.5 to Amazon Nova Pro for faster inference times.\n→ Sai. Đổi mô hình làm thay đổi năng lực xử lý chứ không chỉ tốc độ. Claude Sonnet 4.5 được chọn vì khả năng suy luận; Amazon Nova Pro có thể không đảm bảo chất lượng tương đương cho các hồ sơ bồi thường phức tạp."
         ],
-        "tips": "Thấy yêu cầu phản hồi nghiêm ngặt (real-time, ví dụ ≤ 2 giây) + lưu lượng lớn bị throttling dù đã có provisioned throughput:\n→ Loại ngay Amazon SQS (xếp hàng tăng latency) và batch inference (offline).\n→ Chọn provisioned throughput kết hợp cross-region inference profiles để phân phối lưu lượng."
+        "tips": "Thấy yêu cầu phản hồi nghiêm ngặt (real-time, ví dụ ≤ 2 giây) + lưu lượng lớn bị throttling dù đã có provisioned throughput:\n→ Loại ngay Amazon SQS (xếp hàng tăng latency) và batch inference (offline).\n→ Chọn provisioned throughput kết hợp cross-region inference profiles để phân phối lưu lượng. (Lưu ý thực tế: PT và Cross-Region Inference Profile không ghép chung trên cùng 1 endpoint mà dùng kiểu baseline PT + overflow On-Demand.)"
       },
       "type": "single"
     },
@@ -295,13 +295,13 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Hệ thống hỗ trợ quyết định lâm sàng trên Amazon Bedrock gợi ý thử nghiệm lâm sàng với tỷ lệ thấp hơn đáng kể cho bệnh nhân thuộc một số nhóm sắc tộc dù đã kiểm soát tiêu chí y khoa. Nguyên nhân đến từ thiên lệch lịch sử (historical bias) trong dữ liệu huấn luyện của mô hình nền tảng.\n\nDấu hiệu chính:\n- Tỷ lệ thấp hơn cho một số nhóm → có sự chênh lệch nhân khẩu học (demographic disparity).\n- Thiên lệch lịch sử trong dữ liệu huấn luyện → vấn đề có tính hệ thống.\n- Ngưỡng sai lệch 5% → cần chỉ số công bằng đo lường được (measurable fairness metrics).\n- Trước khi đưa lên production → cần chủ động khắc phục/can thiệp, không chỉ giám sát thụ động.",
-        "correct": "Use Amazon Bedrock model evaluation to monitor demographic parity metrics and implement guardrails for fairness-aware responses.\n\n→ Sử dụng Amazon Bedrock model evaluation để theo dõi định lượng các chỉ số demographic parity (kiểm soát ngưỡng sai lệch 5%), kết hợp Amazon Bedrock Guardrails để thực thi các phản hồi công bằng (fairness-aware responses) trước khi triển khai production.",
+        "correct": "Use Amazon Bedrock model evaluation to monitor demographic parity metrics and implement guardrails for fairness-aware responses.\n\n→ Sử dụng Amazon Bedrock model evaluation để theo dõi định lượng các chỉ số demographic parity (kiểm soát ngưỡng sai lệch 5%), kết hợp Amazon Bedrock Guardrails để thực thi các phản hồi công bằng (fairness-aware responses) trước khi triển khai production.\n\nLưu ý thực tế AWS: Bedrock Model Evaluation không có sẵn metric demographic parity mặc định (cần đánh giá tùy chỉnh/LLM-as-a-judge), và Bedrock Guardrails chỉ lọc nội dung độc hại/nhạy cảm chứ không tự cân bằng tỷ lệ khuyến nghị đạt ngưỡng 5% giữa các nhóm. Công cụ chuẩn của AWS để đo lường bias/demographic parity định lượng là Amazon SageMaker Clarify.",
         "incorrect": [
           "❌ A. Fine-tune the foundation model on a balanced demographic dataset.\n→ Sai. Fine-tuning đòi hỏi chuyên môn ML cao và có thể không loại bỏ hiệu quả các thiên lệch ăn sâu trong foundation model.",
           "❌ B. Add a disclaimer that AI recommendations may contain bias.\n→ Sai. Thông báo miễn trừ không sửa được thiên lệch mà chỉ cảnh báo người dùng. Các quyết định y tế đòi hỏi sự công bằng thực sự chứ không phải lời cảnh báo về sự thiếu công bằng.",
           "❌ C. Implement random sampling to ensure equal recommendation rates and achieve parity.\n→ Sai. Lấy mẫu ngẫu nhiên sẽ bỏ qua tiêu chí đủ điều kiện y khoa (medical eligibility), dẫn đến gợi ý thử nghiệm không phù hợp và gây nguy hiểm cho bệnh nhân."
         ],
-        "tips": "Yêu cầu đạt demographic parity / ngưỡng đo lường công bằng (fairness metrics) trước khi lên production:\n→ Kết hợp Amazon Bedrock model evaluation (đo lường, theo dõi chỉ số) + guardrails (chủ động kiểm soát, đảm bảo phản hồi công bằng)."
+        "tips": "Yêu cầu đạt demographic parity / ngưỡng đo lường công bằng (fairness metrics) trước khi lên production:\n→ Kết hợp Amazon Bedrock model evaluation (đo lường, theo dõi chỉ số) + guardrails (chủ động kiểm soát, đảm bảo phản hồi công bằng). (Đi thi gặp câu đo bias/demographic parity định lượng chuẩn AWS → nhớ ngay Amazon SageMaker Clarify.)"
       },
       "type": "single"
     },
@@ -1183,9 +1183,9 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Xây dựng chatbot hỗ trợ khách hàng trên Amazon Bedrock cần đáp ứng 3 lớp an toàn: từ chối chủ đề không liên quan (refuse unrelated topics), chặn từ ngữ thô tục (block profanity), và ngăn chặn tấn công prompt injection.\n\nCâu hỏi: Tính năng nào của Amazon Bedrock đáp ứng các mục tiêu này?",
-        "correct": "Amazon Bedrock Guardrails with denied topics, word filters, and content policies\n\n→ Amazon Bedrock Guardrails cung cấp chính sách denied topics để chặn các cuộc trò chuyện lạc đề, word filters để lọc từ ngữ thô tục/không mong muốn, và content policies để lọc đầu ra độc hại hoặc không phù hợp (bao gồm chống prompt injection) — tất cả đều được quản lý sẵn trong Bedrock mà không cần viết code tùy chỉnh.",
+        "correct": "Amazon Bedrock Guardrails with denied topics, word filters, and content policies\n\n→ Amazon Bedrock Guardrails cung cấp chính sách denied topics để chặn các cuộc trò chuyện lạc đề, word filters để lọc từ ngữ thô tục/không mong muốn, và content policies để lọc nội dung độc hại hoặc không phù hợp (riêng bộ lọc Prompt Attack kiểm tra ở đầu vào — input prompt) — tất cả đều được quản lý sẵn trong Bedrock mà không cần viết code tùy chỉnh.",
         "incorrect": [
-          "❌ A. Amazon Comprehend content moderation on model outputs\n→ Sai. Amazon Comprehend dùng để phát hiện cảm xúc và thực thể (sentiment & entities), không thực thi giới hạn chủ đề hay ngăn chặn prompt injection.",
+          "❌ A. Amazon Comprehend content moderation on model outputs\n→ Sai. Amazon Comprehend chuyên NLP (sentiment, entities) và có hỗ trợ phát hiện nội dung độc hại (DetectToxicContent), nhưng không thực thi chính sách denied topics hay chặn tấn công prompt injection.",
           "❌ B. A custom AWS Lambda function to post-process all model responses\n→ Sai. Dùng Lambda tùy chỉnh làm tăng chi phí phát triển và độ trễ (latency), trong khi Amazon Bedrock đã có sẵn tính năng chuyên biệt cho việc này.",
           "❌ D. Prompt engineering with system instructions to restrict topics\n→ Sai. System prompt vẫn có thể bị vượt qua bằng các cuộc tấn công prompt injection — đúng là mối đe dọa mà công ty muốn phòng chống."
         ],
@@ -1294,13 +1294,13 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Công ty bán lẻ muốn dự báo nhu cầu tồn kho (forecast inventory demand) cho 10,000 sản phẩm tại 200 cửa hàng dựa trên 3 năm dữ liệu bán hàng lịch sử (có tính mùa vụ, khuyến mãi, thời tiết).\n\nCâu hỏi: Dịch vụ AWS nào phù hợp nhất?",
-        "correct": "Amazon Forecast with related time series datasets\n\n→ Amazon Forecast là dịch vụ được xây dựng chuyên biệt cho dự báo chuỗi thời gian (time series forecasting). Dịch vụ tự động xử lý tính mùa vụ, khuyến mãi, và các biến ngoại lai như thời tiết, mở rộng tới hàng triệu sản phẩm mà không cần chuyên môn ML sâu, đồng thời dùng AutoML để chọn thuật toán tốt nhất.",
+        "correct": "Amazon Forecast with related time series datasets\n\n→ Amazon Forecast là dịch vụ được xây dựng chuyên biệt cho dự báo chuỗi thời gian (time series forecasting). Dịch vụ tự động xử lý tính mùa vụ, khuyến mãi, và các biến ngoại lai như thời tiết, mở rộng tới hàng triệu sản phẩm mà không cần chuyên môn ML sâu, đồng thời dùng AutoML để chọn thuật toán tốt nhất.\n\nLưu ý cập nhật AWS: Amazon Forecast đã ngừng nhận khách hàng mới từ 29/07/2024. Với bài toán dự báo chuỗi thời gian hiện nay, AWS khuyến nghị Amazon SageMaker Canvas hoặc AutoGluon-TimeSeries trên SageMaker.",
         "incorrect": [
           "❌ A. Amazon SageMaker with a custom neural network\n→ Sai. Tự xây mạng nơ-ron trên SageMaker có thể làm được nhưng đòi hỏi chuyên môn ML; dịch vụ được quản lý sẵn hiệu quả vận hành và nhanh hơn.",
           "❌ B. Amazon Comprehend to analyze sales trends from reports\n→ Sai. Amazon Comprehend dành cho xử lý ngôn ngữ tự nhiên (NLP), không phải dự báo chuỗi thời gian bằng dữ liệu số.",
           "❌ C. Amazon Personalize for product demand prediction\n→ Sai. Amazon Personalize dùng cho hệ thống gợi ý cá nhân hóa (recommendation engines), không phải dự báo nhu cầu tồn kho."
         ],
-        "tips": "Dự báo nhu cầu/doanh số dựa trên dữ liệu lịch sử theo thời gian + mùa vụ/khuyến mãi/thời tiết (time series forecasting) → Amazon Forecast."
+        "tips": "Dự báo nhu cầu/doanh số dựa trên dữ liệu lịch sử theo thời gian + mùa vụ/khuyến mãi/thời tiết (time series forecasting) → Amazon Forecast. (Lưu ý: Amazon Forecast đã đóng cho khách hàng mới từ 07/2024 → thay thế hiện tại là SageMaker Canvas.)"
       },
       "type": "single"
     },
@@ -1405,7 +1405,7 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Công ty dịch vụ tài chính cần đánh giá và so sánh các foundation model trên Amazon Bedrock theo nhiều tiêu chí (accuracy, latency, cost) trước khi chọn triển khai production.\n\nCâu hỏi: Nên dùng tính năng nào của Amazon Bedrock?",
-        "correct": "Amazon Bedrock model evaluation to compare models across metrics\n\n→ Amazon Bedrock model evaluation thực hiện so sánh có cấu trúc giữa nhiều mô hình dựa trên độ chính xác, độ trễ và chi phí với chính dữ liệu/use case thực tế. Tính năng hỗ trợ cả đánh giá tự động (automatic metrics) lẫn đánh giá bởi con người (human evaluation), hiển thị kết quả song song để chọn mô hình phù hợp.",
+        "correct": "Amazon Bedrock model evaluation to compare models across metrics\n\n→ Amazon Bedrock model evaluation thực hiện so sánh có cấu trúc giữa nhiều mô hình dựa trên chất lượng/độ chính xác, độ bền và độ an toàn với chính dữ liệu/use case thực tế (trong khi độ trễ và chi phí token thường được theo dõi/ước tính kèm qua metadata/CloudWatch và bảng giá). Tính năng hỗ trợ cả đánh giá tự động (automatic metrics) lẫn đánh giá bởi con người (human evaluation), hiển thị kết quả song song để chọn mô hình phù hợp.",
         "incorrect": [
           "❌ A. Amazon Bedrock Playground to manually test each model\n→ Sai. Playground chỉ dùng để thử nghiệm thủ công đơn lẻ (ad-hoc), không cung cấp bảng so sánh chỉ số có cấu trúc giữa accuracy, latency và cost.",
           "❌ B. Amazon CloudWatch metrics to monitor model performance\n→ Sai. CloudWatch giám sát mô hình sau khi đã triển khai (post-deployment), không phải công cụ đánh giá để lựa chọn trước khi lên production.",

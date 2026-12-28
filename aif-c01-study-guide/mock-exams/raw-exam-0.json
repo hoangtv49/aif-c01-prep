@@ -74,7 +74,7 @@
           "❌ B. Knowledge Base (RAG)\n→ Sai. Knowledge Base (RAG) chỉ bổ sung nguồn dữ liệu bên ngoài để mô hình tham chiếu khi suy luận (runtime inference), chứ không thay đổi hay tùy chỉnh bản thân Foundation Model.",
           "❌ D. Guardrail\n→ Sai. Guardrail là bộ lọc kiểm soát nội dung (content controller) ở cả đầu vào người dùng lẫn đầu ra LLM nhằm chặn thông tin nhạy cảm hoặc có hại, không liên quan đến tùy chỉnh mô hình bằng dữ liệu riêng."
         ],
-        "tips": "customize FM + labeled data / domain adaptation (vd: điều chỉnh văn phong giao tiếp pháp lý) → Fine-tuning (khác với pre-training dùng unlabeled data).\n\nexternal data source tại thời điểm inference (vd: truy xuất từ 100 GB tài liệu pháp lý nội bộ) → Knowledge Base (RAG).\n\nexecute tasks / action-oriented / call APIs → Agent.\n\ncompliance, safety, content control → Guardrail."
+        "tips": "customize FM + labeled data / domain adaptation (vd: điều chỉnh văn phong giao tiếp pháp lý) → Fine-tuning (khác với continued pre-training trong Bedrock / pre-training dùng unlabeled data).\n\nexternal data source tại thời điểm inference (vd: truy xuất từ 100 GB tài liệu pháp lý nội bộ) → Knowledge Base (RAG).\n\nexecute tasks / action-oriented / call APIs → Agent.\n\ncompliance, safety, content control → Guardrail."
       },
       "type": "single"
     },
@@ -726,7 +726,7 @@
         },
         {
           "key": "D",
-          "text": "The model achieves balanced accuracy on both training and test sets"
+          "text": "The model achieves consistently high accuracy on both training and test sets"
         }
       ],
       "correctAnswer": [
@@ -738,7 +738,7 @@
         "incorrect": [
           "❌ A. The model performs very well on the training data but poorly on the test data\n→ Sai. Đây là mô tả kinh điển của Overfitting (quá khớp), không phải Underfitting.",
           "❌ B. The model is too complex and captures noise in the training data\n→ Sai. Mô hình quá phức tạp (too complex) và học cả nhiễu là đặc trưng của Overfitting (high variance), không phải Underfitting.",
-          "❌ D. The model achieves balanced accuracy on both training and test sets\n→ Sai. Đạt độ chính xác cân bằng/tốt trên cả tập training và test thể hiện mô hình tổng quát hóa tốt (good fit), không phải underfitting."
+          "❌ D. The model achieves consistently high accuracy on both training and test sets\n→ Sai. Đạt độ chính xác cao ổn định trên cả tập training và test thể hiện mô hình tổng quát hóa tốt (good fit), không phải underfitting."
         ],
         "tips": "Underfitting → model too simple, high bias, low variance, kém trên cả training và test data.\n\nOverfitting → model too complex, high variance, low bias, tốt trên training nhưng kém trên test data.\n\nLưu ý: Đáp án D được bổ sung để đủ 4 lựa chọn vì transcript video không đọc nguyên văn đáp án D."
       },
@@ -1221,7 +1221,7 @@
           "❌ B. Amazon Lex\n→ Sai. Amazon Lex dùng để xây dựng giao diện hội thoại và chatbot.",
           "❌ D. Amazon Comprehend\n→ Sai. Amazon Comprehend là dịch vụ NLP dùng cho phân tích cảm xúc (sentiment analysis), nhận dạng thực thể và phát hiện dữ liệu nhạy cảm PII, không phải chuyển giọng nói thành văn bản."
         ],
-        "tips": "Speech-to-text (audio → text) → Amazon Transcribe. Text-to-speech (text → audio) → Amazon Polly. Chatbot → Amazon Lex. Sentiment analysis / PII detection → Amazon Comprehend. (Video nhắc lại có thể xem thêm Q5, Q11 và Q16.)"
+        "tips": "Speech-to-text (audio → text) → Amazon Transcribe. Text-to-speech (text → audio) → Amazon Polly. Chatbot → Amazon Lex. Sentiment analysis / PII detection → Amazon Comprehend. (Video nhắc lại có thể xem thêm Q5, Q11 và Q14.)"
       },
       "type": "single"
     },
@@ -1254,11 +1254,11 @@
         "summary": "Ngữ cảnh: Xác định dịch vụ AWS cung cấp quyền truy cập vào các mô hình nền tảng (foundation models).\n\nTừ khóa: AWS service, access to foundation models.\n\nCâu hỏi: Dịch vụ nào cung cấp quyền truy cập vào các foundation models?",
         "correct": "Amazon Bedrock\n\n→ Amazon Bedrock là dịch vụ được quản lý hoàn toàn của AWS cung cấp quyền truy cập qua API vào các Foundation Models (FMs) từ nhiều nhà cung cấp hàng đầu cũng như của Amazon để xây dựng ứng dụng Generative AI.",
         "incorrect": [
-          "❌ A. Amazon SageMaker\n→ Sai. Amazon SageMaker chủ yếu gắn với từ khóa xây dựng, huấn luyện và tùy chỉnh mô hình ML (build and customize ML models).",
+          "❌ A. Amazon SageMaker\n→ Sai trong bối cảnh câu hỏi. Amazon SageMaker chủ yếu gắn với xây dựng, huấn luyện và tùy chỉnh mô hình ML. (Lưu ý AWS: SageMaker JumpStart cũng cung cấp quyền truy cập FMs nhưng triển khai trên instance riêng do bạn quản lý, khác với API serverless hợp nhất của Bedrock.)",
           "❌ C. Amazon EC2\n→ Sai. Amazon EC2 là dịch vụ máy ảo hạ tầng (compute), không phải dịch vụ chuyên cung cấp Foundation Models.",
           "❌ D. AWS Glue\n→ Sai. AWS Glue là dịch vụ tích hợp dữ liệu và ETL, hoàn toàn không liên quan đến việc cung cấp Foundation Models."
         ],
-        "tips": "Thấy \"access to foundation models\" hoặc \"Generative AI API\" → Amazon Bedrock. Thấy \"build/train custom ML models\" → Amazon SageMaker. (Video tham chiếu giải thích chi tiết ở Q32.)"
+        "tips": "Thấy \"access to foundation models\" hoặc \"Generative AI API\" → Amazon Bedrock. Thấy \"build/train custom ML models\" → Amazon SageMaker. (Video tham chiếu giải thích chi tiết ở Q32.) Phân biệt với SageMaker JumpStart: Bedrock = serverless unified API; JumpStart = triển khai FM trên EC2/ML instance có kiểm soát hạ tầng."
       },
       "type": "single"
     },
@@ -1437,7 +1437,7 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Hỏi tham số Top-K sampling giới hạn điều gì khi LLM sinh văn bản.\n\nTừ khóa: Top-K sampling, limit.\n\nCâu hỏi: Top-K sampling giới hạn thành phần nào?",
-        "correct": "The top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.20), \"running\" (0.20), \"eating\" (0.10), \"flying\" (0.05):\n• Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n• So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.20 + 0.20 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
+        "correct": "The top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.25), \"running\" (0.15), \"eating\" (0.10), \"flying\" (0.05):\n• Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n• So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.25 + 0.15 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
         "incorrect": [
           "❌ A. The number of training epochs\n→ Sai. Top-K là tham số suy luận (inference/decoding), không liên quan đến số epoch trong quá trình huấn luyện mô hình.",
           "❌ C. The total output length\n→ Sai. Độ dài tối đa của đầu ra được kiểm soát bởi các tham số như Max Tokens / response length, không phải Top-K.",
@@ -1474,7 +1474,7 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Xác định nguyên tắc Responsible AI đảm bảo một quyết định hoặc đầu ra của mô hình có thể được giải thích rõ ràng.\n\nTừ khóa: Decision can be explained.\n\nCâu hỏi: Nguyên tắc nào đảm bảo điều đó?",
-        "correct": "Transparency\n\n→ Transparency (Tính minh bạch) là nguyên tắc đảm bảo cách hệ thống AI đưa ra quyết định/đầu ra có thể được hiểu, giải thích (explainability/interpretability) và kiểm chứng bởi con người.",
+        "correct": "Transparency\n\n→ Transparency (Tính minh bạch) là nguyên tắc đảm bảo cách hệ thống AI đưa ra quyết định/đầu ra có thể được hiểu, giải thích (explainability/interpretability) và kiểm chứng bởi con người.\n\nLưu ý thuật ngữ chuẩn AWS Responsible AI: trong 4 phương án đã cho thì Transparency là đáp án đúng nhất; tuy nhiên AWS tách riêng Transparency (công bố thông tin thiết kế, dữ liệu, phạm vi và hạn chế — vd: AWS AI Service Cards) và Explainability (giải thích lý do cho từng quyết định cụ thể — vd: SageMaker Clarify).",
         "incorrect": [
           "❌ A. Scalability\n→ Sai. Scalability (Khả năng mở rộng) nói về khả năng đáp ứng lượng người dùng, dữ liệu hoặc lưu lượng tăng lên, không liên quan đến việc giải thích quyết định AI.",
           "❌ C. Performance\n→ Sai. Performance (Hiệu năng/độ chính xác) đề cập đến các chỉ số như accuracy hoặc chất lượng dự đoán, không đảm bảo đầu ra có thể giải thích được.",
@@ -1663,7 +1663,7 @@
         "incorrect": [
           "❌ A. Technical assessment\n→ Sai. Technical assessment tập trung đánh giá kiến trúc hệ thống (architecture) và các thành phần kỹ thuật, không đánh giá ROI hay mục tiêu kinh doanh.",
           "❌ B. Performance assessment\n→ Sai. Performance assessment tập trung vào chất lượng và hiệu năng vận hành của mô hình, không trực tiếp xác nhận sự phù hợp với mục tiêu kinh doanh.",
-          "❌ D. Model evaluation\n→ Sai. Model evaluation đánh giá các chỉ số kỹ thuật của mô hình ML (như độ chính xác, sai số) trong quá trình phát triển, nằm ngoài phạm vi đánh giá mục tiêu kinh doanh/ROI."
+          "❌ D. Model evaluation\n→ Sai. Model evaluation chủ yếu đánh giá chất lượng mô hình bằng các chỉ số kỹ thuật (và đối chiếu ngưỡng chấp nhận trước khi deploy), trong khi Business assessment đánh giá tổng thể mức độ hệ thống AI đáp ứng mục tiêu kinh doanh, use case và ROI."
         ],
         "tips": "Thấy business objective, use case, ROI (return on investment) → Business assessment.\nKiến trúc/thành phần hệ thống → Technical assessment."
       },

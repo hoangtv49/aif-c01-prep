@@ -1887,7 +1887,7 @@
           "❌ B. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu (data warehouse) chuyên lưu trữ dữ liệu dạng bảng có cấu trúc cho phân tích quy mô lớn.",
           "❌ D. Amazon RDS\n→ Sai. Amazon RDS là dịch vụ cơ sở dữ liệu quan hệ chuyên lưu trữ dữ liệu dạng bảng có cấu trúc."
         ],
-        "tips": "Chú ý từ khóa \"NOT typically used\" + \"structured tabular data\". Phân biệt giữa database/data warehouse (RDS, Redshift, DynamoDB) với object storage (Amazon S3)."
+        "tips": "Chú ý từ khóa \"NOT typically used\" + \"structured tabular data\" theo góc nhìn cơ sở dữ liệu gốc (RDS, Redshift, DynamoDB vs object storage S3). Lưu ý thực tế AWS ML: Amazon S3 vẫn là nơi lưu tệp dữ liệu bảng (CSV, Parquet) phổ biến nhất để huấn luyện trên SageMaker, trong khi DynamoDB thường được xuất ra S3 trước khi train."
       },
       "type": "single"
     },
@@ -1918,13 +1918,13 @@
       ],
       "explanation": {
         "summary": "Dịch vụ dữ liệu AWS nào đảm bảo tính nhất quán mạnh (strong consistency) mặc định cho mọi thao tác đọc và ghi?",
-        "correct": "Amazon Aurora\n\n→ Theo đáp án câu hỏi, Amazon Aurora (cơ sở dữ liệu quan hệ tương thích MySQL/PostgreSQL thuộc hệ sinh thái RDS) đảm bảo strong consistency mặc định cho các thao tác đọc/ghi, khác với Amazon DynamoDB mặc định là eventually consistent khi đọc (cần bật tham số để đọc strong consistency).",
+        "correct": "Amazon Aurora\n\n→ Theo đáp án câu hỏi, Amazon Aurora (cơ sở dữ liệu quan hệ tương thích MySQL/PostgreSQL thuộc hệ sinh thái RDS) đảm bảo strong consistency mặc định cho các thao tác đọc/ghi, khác với Amazon DynamoDB mặc định là eventually consistent khi đọc (cần bật tham số để đọc strong consistency).\n\nLưu ý kỹ thuật AWS: trên Aurora, chỉ Writer endpoint đảm bảo strong consistency mặc định — các Aurora Read Replica sao chép bất đồng bộ nên mặc định là eventual consistency (trừ khi bật Write Forwarding với mức SESSION/GLOBAL).",
         "incorrect": [
           "❌ A. Amazon S3\n→ Sai theo đáp án nguồn câu hỏi (lưu ý thực tế AWS: từ tháng 12/2020, Amazon S3 cũng đã hỗ trợ strong read-after-write consistency mặc định cho PUT/DELETE và LIST).",
           "❌ C. Amazon DynamoDB\n→ Sai. Theo mặc định, thao tác đọc trên DynamoDB dùng eventual consistency; strong consistency chỉ áp dụng khi người dùng yêu cầu rõ ràng.",
-          "❌ D. Amazon Redshift\n→ Sai. Redshift là kho dữ liệu OLAP tập trung vào phân tích hàng loạt, không được nhấn mạnh cho kịch bản đảm bảo strong consistency mặc định mọi read/write như Aurora/RDS."
+          "❌ D. Amazon Redshift\n→ Sai theo đáp án nguồn câu hỏi (lưu ý thực tế AWS: Redshift là kho dữ liệu OLAP tuân thủ ACID và đảm bảo strong consistency / serializable snapshot isolation mặc định cho read/write)."
         ],
-        "tips": "Phân biệt trong đề thi: DynamoDB mặc định eventual consistency cho read (chọn strongly consistent reads khi cần), còn Aurora/RDS cung cấp giao dịch ACID và strong consistency mặc định. Lưu ý thực tế Amazon S3 hiện cũng đã có strong read-after-write consistency."
+        "tips": "Cẩn thận câu hỏi cũ này: (1) DynamoDB mặc định eventual consistency cho read (cần bật ConsistentRead=true nếu muốn strong); (2) Aurora Writer strong nhưng Read Replicas mặc định eventual; (3) Amazon S3 đã strong read-after-write mặc định từ 12/2020; (4) Redshift hỗ trợ ACID serializable mặc định."
       },
       "type": "single"
     },

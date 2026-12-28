@@ -1107,10 +1107,10 @@
         "correct": "Data access limitation\n\n→ Nguyên tắc giới hạn truy cập dữ liệu (data access limitation) yêu cầu chỉ những nhân sự có thẩm quyền mới được truy cập dữ liệu cá nhân liên quan trực tiếp đến nhiệm vụ của họ.",
         "incorrect": [
           "❌ B. Data portability\n→ Sai. Data portability là quyền của người dùng chuyển dữ liệu cá nhân giữa các dịch vụ/bên kiểm soát dữ liệu.",
-          "❌ C. Data accuracy\n→ Sai. Data accuracy yêu cầu dữ liệu cá nhân chính xác và được cập nhật, không nói về quyền truy cập trái phép. (Lưu ý: bản gốc ASR bỏ sót phương án C nên đã bổ sung phương án nhiễu hợp lý.)",
+          "❌ C. Data accuracy\n→ Sai. Data accuracy yêu cầu dữ liệu cá nhân chính xác và được cập nhật, không nói về quyền truy cập trái phép.",
           "❌ D. Data minimization\n→ Sai. Data minimization nói về việc chỉ thu thập/lưu giữ dữ liệu tối thiểu cần thiết, không phải việc nhân viên xem hồ sơ ngoài phận sự."
         ],
-        "tips": "Truy cập hồ sơ không thuộc nhiệm vụ được giao (unrelated to assigned cases) → vi phạm Data access limitation (liên hệ nguyên tắc Least Privilege)."
+        "tips": "Truy cập hồ sơ không thuộc nhiệm vụ được giao (unrelated to assigned cases) → chọn Data access limitation. Lưu ý chuẩn quy định: khái niệm này tương ứng với access control / nguyên tắc Least Privilege (theo GDPR là integrity & confidentiality; theo HIPAA là minimum necessary)."
       },
       "type": "single"
     },
@@ -1141,7 +1141,7 @@
       ],
       "explanation": {
         "summary": "Khi kiểm toán hệ thống AI, công ty phát hiện mô hình dùng dữ liệu cá nhân nhạy cảm mà không có sự đồng ý rõ ràng của người dùng. Yêu cầu pháp lý nào bị rủi ro rõ rệt nhất?",
-        "correct": "Lawful basis for processing sensitive data\n\n→ Sự đồng ý rõ ràng (explicit consent) của người dùng là cơ sở pháp lý cốt lõi theo hầu hết quy định bảo vệ dữ liệu để xử lý dữ liệu cá nhân nhạy cảm. Thiếu đồng ý sẽ vi phạm yêu cầu lawful basis.",
+        "correct": "Lawful basis for processing sensitive data\n\n→ Sự đồng ý rõ ràng (explicit consent) của người dùng là cơ sở pháp lý cốt lõi theo hầu hết quy định bảo vệ dữ liệu để xử lý dữ liệu cá nhân nhạy cảm. Thiếu đồng ý rõ ràng (và không có ngoại lệ pháp lý hợp lệ khác như lợi ích sống còn, y tế công cộng...) sẽ vi phạm yêu cầu lawful basis.",
         "incorrect": [
           "❌ A. Data localization\n→ Sai. Data localization quy định nơi lưu trữ dữ liệu về mặt địa lý/quốc gia.",
           "❌ C. Right to data portability\n→ Sai. Quyền chuyển dữ liệu (data portability) cho phép người dùng xuất/di chuyển dữ liệu của họ sang nhà cung cấp khác.",
@@ -2066,13 +2066,13 @@
       ],
       "explanation": {
         "summary": "Khi triển khai mô hình trên Amazon SageMaker, lựa chọn nào KHÔNG phải là loại endpoint tiêu chuẩn?",
-        "correct": "Streaming endpoint\n\n→ Trong Amazon SageMaker, các chế độ suy luận/triển khai tiêu chuẩn được đề cập gồm real-time, batch transform và asynchronous; “streaming endpoint” không phải là một loại endpoint tiêu chuẩn của SageMaker.",
+        "correct": "Streaming endpoint\n\n→ Trong Amazon SageMaker, các chế độ suy luận/triển khai tiêu chuẩn được đề cập gồm real-time, batch transform và asynchronous; “streaming endpoint” không phải là một loại endpoint tiêu chuẩn của SageMaker.\n\nLưu ý cập nhật AWS: Amazon SageMaker có 4 chế độ inference chính là Real-time, Serverless, Asynchronous và Batch transform (chạy theo job, không phải endpoint cố định). Streaming (response/bidirectional streaming) là tính năng được hỗ trợ trên Real-time endpoint, không phải một loại endpoint độc lập.",
         "incorrect": [
           "❌ A. Real-time endpoint\n→ Sai. Real-time endpoint là loại endpoint tiêu chuẩn của SageMaker cho suy luận độ trễ thấp.",
-          "❌ B. Batch transform endpoint\n→ Sai. Batch transform là phương thức suy luận hàng loạt tiêu chuẩn được hỗ trợ trong SageMaker.",
+          "❌ B. Batch transform endpoint\n→ Sai theo đáp án nguồn. Batch transform là chế độ suy luận hàng loạt tiêu chuẩn của SageMaker (thực tế chạy dạng batch transform job đọc/ghi S3, không phải endpoint thường trực).",
           "❌ C. Asynchronous endpoint\n→ Sai. Asynchronous endpoint là loại endpoint tiêu chuẩn của SageMaker cho payload lớn và xử lý hàng đợi."
         ],
-        "tips": "Ghi nhớ các kiểu inference chính của SageMaker: Real-time, Serverless, Asynchronous và Batch transform — không có “streaming endpoint”."
+        "tips": "Ghi nhớ 4 chế độ inference chính của SageMaker: Real-time (có hỗ trợ streaming), Serverless, Asynchronous và Batch transform job — không có loại \"streaming endpoint\" riêng."
       },
       "type": "single"
     },

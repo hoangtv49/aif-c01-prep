@@ -376,9 +376,9 @@
         "summary": "Hỏi: Đâu là mô tả đúng về embeddings (vector nhúng) trong bối cảnh AI?",
         "correct": "A numerical method for data representation in a reduced dimensionality space\n\n→ Đây là định nghĩa chính xác nhất. Embeddings là một phương pháp biểu diễn dữ liệu (data representation) (như từ, câu, hình ảnh) dưới dạng một vectơ số (numerical method/vector) trong một không gian có số chiều thấp hơn (reduced dimensionality space), nơi mà các đối tượng có ngữ nghĩa tương đồng sẽ ở gần nhau.",
         "incorrect": [
-          "❌ A. method for compressing large datasets\n→ Sai. Mặc dù embeddings có giảm số chiều (giống như nén), mục đích chính của nó là biểu diễn ngữ nghĩa để máy học có thể sử dụng, chứ không phải nén (compress) dữ liệu để lưu trữ thuần túy.",
-          "❌ A. method for visualizing high-dimensional data\n→ Sai. Đây là mô tả của các kỹ thuật như t-SNE hoặc PCA. Các kỹ thuật này thường được áp dụng lên embeddings để trực quan hóa chúng, chứ không phải là bản thân embeddings.",
-          "❌ C. An encryption method for securing sensitive data\n→ Sai. Đây là mã hóa (encryption), một khái niệm bảo mật."
+          "❌ B. A method for visualizing high-dimensional data\n→ Sai. Đây là mô tả của các kỹ thuật như t-SNE hoặc PCA. Các kỹ thuật này thường được áp dụng lên embeddings để trực quan hóa chúng, chứ không phải là bản thân embeddings.",
+          "❌ C. An encryption method for securing sensitive data\n→ Sai. Đây là mã hóa (encryption), một khái niệm bảo mật.",
+          "❌ D. A method for compressing large datasets\n→ Sai. Mặc dù embeddings có giảm số chiều (giống như nén), mục đích chính của nó là biểu diễn ngữ nghĩa để máy học có thể sử dụng, chứ không phải nén (compress) dữ liệu để lưu trữ thuần túy."
         ],
         "tips": "Embeddings → Biểu diễn bằng số (Numerical representation) / Biểu diễn bằng vector (Vector representation) / Không gian ít chiều hơn (Reduced dimensionality space) / Biểu diễn ngữ nghĩa (Semantic representation)."
       },

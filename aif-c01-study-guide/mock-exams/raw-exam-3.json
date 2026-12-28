@@ -2210,7 +2210,7 @@
         },
         {
           "key": "C",
-          "text": "Increase the classier-free guidance (CFG) scale"
+          "text": "Increase the classifier-free guidance (CFG) scale"
         },
         {
           "key": "D",
