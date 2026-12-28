@@ -2874,6 +2874,10 @@ const htmlContent = `<!DOCTYPE html>
       font-size: 1.25rem;
       font-weight: 700;
     }
+    .score-stat-box .num.correct { color: #34d399; }
+    .score-stat-box .num.wrong { color: #f87171; }
+    .score-stat-box .num.unattempted { color: #94a3b8; }
+    .score-stat-box .num.elapsed { color: #38bdf8; }
     .score-stat-box .label {
       font-size: 0.75rem;
       color: var(--text-dim);
@@ -4324,6 +4328,7 @@ const htmlContent = `<!DOCTYPE html>
       border-bottom-color: #e2e8f0;
       color: #0f172a;
     }
+    [data-theme="light"] .scoreboard-title { color: #0f172a; }
     [data-theme="light"] .modal-close-btn {
       background: #f1f5f9;
       border-color: #cbd5e1;
@@ -4338,6 +4343,28 @@ const htmlContent = `<!DOCTYPE html>
       background: #f8fafc;
       border-color: #e2e8f0;
     }
+    [data-theme="light"] .score-badge.pass {
+      background: #dcfce7;
+      color: #065f46;
+      border-color: #16a34a;
+    }
+    [data-theme="light"] .score-badge.fail {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #dc2626;
+    }
+    [data-theme="light"] .score-val { color: #0f172a; }
+    [data-theme="light"] .score-val span { color: #64748b; }
+    [data-theme="light"] .score-desc { color: #475569; }
+    [data-theme="light"] .score-stat-box {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+    [data-theme="light"] .score-stat-box .label { color: #475569; }
+    [data-theme="light"] .score-stat-box .num.correct { color: #059669; }
+    [data-theme="light"] .score-stat-box .num.wrong { color: #dc2626; }
+    [data-theme="light"] .score-stat-box .num.unattempted { color: #475569; }
+    [data-theme="light"] .score-stat-box .num.elapsed { color: #0284c7; }
     [data-theme="light"] .score-big-num { color: #0284c7; }
     [data-theme="light"] .domain-bar-row {
       background: #f8fafc;
@@ -4346,6 +4373,16 @@ const htmlContent = `<!DOCTYPE html>
     [data-theme="light"] .domain-bar-meta { color: #334155; }
     [data-theme="light"] .domain-progress-track { background: #e2e8f0; }
     [data-theme="light"] .domain-bars-header { color: #0f172a; }
+    [data-theme="light"] .modal-btn.secondary {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    [data-theme="light"] .modal-btn.secondary:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
 
     [data-theme="light"] .cram-header {
       background: #ffffff !important;
@@ -6758,19 +6795,19 @@ const htmlContent = `<!DOCTYPE html>
 
         <div class="score-stats-grid">
           <div class="score-stat-box">
-            <div class="num" style="color:#34d399;">\${correctCount}</div>
+            <div class="num correct">\${correctCount}</div>
             <div class="label">Câu đúng</div>
           </div>
           <div class="score-stat-box">
-            <div class="num" style="color:#f87171;">\${wrongCount}</div>
+            <div class="num wrong">\${wrongCount}</div>
             <div class="label">Câu sai</div>
           </div>
           <div class="score-stat-box">
-            <div class="num" style="color:#94a3b8;">\${unattemptedCount}</div>
+            <div class="num unattempted">\${unattemptedCount}</div>
             <div class="label">Chưa làm</div>
           </div>
           <div class="score-stat-box time-box">
-            <div class="num" style="color:#38bdf8;">\${elapsedLabel}</div>
+            <div class="num elapsed">\${elapsedLabel}</div>
             <div class="label">⏱️ \${timeBoxLabel}</div>
           </div>
         </div>

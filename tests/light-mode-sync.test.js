@@ -103,3 +103,17 @@ test("Section titles and table terms do not use hardcoded inline color: #fff", (
   expect(html).not.toContain('<h2 style="font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;">Bộ Từ Điển');
   expect(html).not.toMatch(/<strong style=["']color:\s*#fff;/);
 });
+
+test("Light mode synchronizes all scoreboard modal elements for high contrast", () => {
+  for (const filePath of ["index.html", "aif-c01-study-guide/index.html"]) {
+    const html = fs.readFileSync(filePath, "utf8");
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.scoreboard-title\s*\{\s*color:\s*#0f172a/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-val\s*\{\s*color:\s*#0f172a/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-desc\s*\{\s*color:\s*#475569/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-stat-box\s*\{[^}]*background:\s*#f8fafc/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-stat-box\s+\.num\.correct\s*\{\s*color:\s*#059669/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-stat-box\s+\.num\.elapsed\s*\{\s*color:\s*#0284c7/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.modal-btn\.secondary\s*\{[^}]*background:\s*#f1f5f9/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.score-badge\.fail\s*\{[^}]*color:\s*#991b1b/);
+  }
+});
