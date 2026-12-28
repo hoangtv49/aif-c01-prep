@@ -215,6 +215,9 @@ test("All 473 questions include formatted quickTakeaway lines (=> : ≠)", () =>
     expect(q.quickTakeaway).toContain(" => ");
     expect(q.quickTakeaway).toContain(": ");
     expect(q.quickTakeaway).toContain(" ≠ ");
+    const afterNeq = q.quickTakeaway.slice(q.quickTakeaway.indexOf(" ≠ ") + 3).trim();
+    expect(afterNeq.endsWith(").")).toBe(true);
+    expect(afterNeq.includes(" (")).toBe(true);
   }
 
   // Test formatQuickTakeaway HTML output directly
@@ -227,4 +230,13 @@ test("All 473 questions include formatted quickTakeaway lines (=> : ≠)", () =>
   expect(rendered).toContain('class="qt-distractor">SageMaker AI.</span>');
   expect(rendered).toContain('class="qt-sep">=&gt;</span>');
   expect(rendered).toContain('class="qt-sep">≠</span>');
+
+  const renderedWithNote = formatQuickTakeaway("Yêu cầu A => Amazon Textract: Trích bảng biểu ≠ Amazon Rekognition (chỉ đọc chữ đơn lẻ trong ảnh).");
+  expect(renderedWithNote).toContain('class="qt-distractor">Amazon Rekognition</span>');
+  expect(renderedWithNote).toContain('class="qt-distractor-note">(chỉ đọc chữ đơn lẻ trong ảnh)</span>.');
+
+  const renderedNestedName = formatQuickTakeaway("Yêu cầu A => F1 score: Dữ liệu mất cân bằng ≠ Mean Squared Error (MSE) (dùng cho regression, không phải classification).");
+  expect(renderedNestedName).toContain('class="qt-distractor">Mean Squared Error (MSE)</span>');
+  expect(renderedNestedName).toContain('class="qt-distractor-note">(dùng cho regression, không phải classification)</span>.');
+  expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.exp-quick-text\s+\.qt-distractor-note\s*\{/);
 });

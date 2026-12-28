@@ -1431,6 +1431,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     .exp-quick-text .qt-service { color: #34d399; font-weight: 700; }
     .exp-quick-text .qt-distractor { color: #f87171; font-weight: 600; }
+    .exp-quick-text .qt-distractor-note { color: #cbd5e1; font-weight: 400; }
     .exp-quick-text .qt-sep { color: #38bdf8; font-weight: 700; margin: 0 0.2rem; }
 
     .exp-body {
@@ -3966,6 +3967,7 @@ const htmlContent = `<!DOCTYPE html>
     [data-theme="light"] .exp-quick-text { color: #0f172a; }
     [data-theme="light"] .exp-quick-text .qt-service { color: #059669; }
     [data-theme="light"] .exp-quick-text .qt-distractor { color: #dc2626; }
+    [data-theme="light"] .exp-quick-text .qt-distractor-note { color: #475569; font-weight: 400; }
     [data-theme="light"] .exp-quick-text .qt-sep { color: #0284c7; }
     [data-theme="light"] .exp-detail-toggle { color: #0284c7; }
     [data-theme="light"] .exp-detail-toggle:hover { color: #0369a1; }
@@ -9047,13 +9049,35 @@ const htmlContent = `<!DOCTYPE html>
       if (neqIdx === -1) return escaped;
       const beforeNeq = rest.slice(0, neqIdx).trim();
       const distractor = rest.slice(neqIdx + 3).trim();
+      const dClean = distractor.replace(/\.$/, '');
+      let distractorHtml = '<span class="qt-distractor">' + distractor + '</span>';
+      if (dClean.endsWith(')')) {
+        let depth = 0;
+        let openIdx = -1;
+        for (let i = dClean.length - 1; i >= 0; i--) {
+          if (dClean[i] === ')') depth++;
+          else if (dClean[i] === '(') {
+            depth--;
+            if (depth === 0) {
+              openIdx = i;
+              break;
+            }
+          }
+        }
+        if (openIdx > 0 && dClean[openIdx - 1] === ' ') {
+          const dName = dClean.slice(0, openIdx).trim();
+          const dNote = dClean.slice(openIdx).trim();
+          const trailingDot = distractor.endsWith('.') ? '.' : '';
+          distractorHtml = '<span class="qt-distractor">' + dName + '</span> <span class="qt-distractor-note">' + dNote + '</span>' + trailingDot;
+        }
+      }
       const colonIdx = beforeNeq.indexOf(': ');
       if (colonIdx === -1) {
-        return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + beforeNeq + '</span> <span class="qt-sep">≠</span> <span class="qt-distractor">' + distractor + '</span>';
+        return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + beforeNeq + '</span> <span class="qt-sep">≠</span> ' + distractorHtml;
       }
       const service = beforeNeq.slice(0, colonIdx).trim();
       const diff = beforeNeq.slice(colonIdx + 2).trim();
-      return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + service + '</span>: ' + diff + ' <span class="qt-sep">≠</span> <span class="qt-distractor">' + distractor + '</span>';
+      return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + service + '</span>: ' + diff + ' <span class="qt-sep">≠</span> ' + distractorHtml;
     }
 
     function formatMarkdown(text) {
