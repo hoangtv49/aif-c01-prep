@@ -122,3 +122,30 @@ test("Mobile bottom-nav-bar is strictly hidden on desktop, and Cram Sheet header
   expect(html).toContain('class="cram-badge-group"');
   expect(html).toContain('class="cram-header-top"');
 });
+
+test("Quiz set selector is horizontally scrollable on mobile with un-squished dots and chips", () => {
+  for (const filePath of ["index.html", "aif-c01-study-guide/index.html"]) {
+    const html = fs.readFileSync(filePath, "utf8");
+
+    // .mode-dot must never squish inside narrow flex containers
+    expect(html).toMatch(/\.mode-dot\s*\{[^}]*flex-shrink:\s*0/);
+
+    // Inline styles on .quiz-set-selector and its buttons must be moved to CSS so mobile overrides work cleanly
+    expect(html).not.toMatch(/class="quiz-set-selector"\s+style=/);
+    expect(html).not.toMatch(/id="qset-[^"]+"[^>]*style="font-size:/);
+
+    // Base .quiz-set-selector rule exists and keeps buttons on one line
+    expect(html).toMatch(/\.quiz-set-selector\s*\{[^}]*display:\s*flex/);
+    expect(html).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*white-space:\s*nowrap/);
+
+    // Mobile media query makes .quiz-set-selector a single-row horizontal scroll strip without flex: 1 squishing
+    const mobileMediaMatch = html.match(/@media\s*\(max-width:\s*768px\)\s*\{([\s\S]*?)\n\s*\}\s*<\/style>/);
+    expect(mobileMediaMatch).not.toBeNull();
+    const mobileCss = mobileMediaMatch ? mobileMediaMatch[1] : "";
+
+    expect(mobileCss).toMatch(/\.quiz-set-selector\s*\{[^}]*flex-wrap:\s*nowrap/);
+    expect(mobileCss).toMatch(/\.quiz-set-selector\s*\{[^}]*overflow-x:\s*auto/);
+    expect(mobileCss).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*flex:\s*0\s+0\s+auto/);
+    expect(mobileCss).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*white-space:\s*nowrap/);
+  }
+});

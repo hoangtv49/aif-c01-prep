@@ -966,6 +966,7 @@ const htmlContent = `<!DOCTYPE html>
       height: 8px;
       border-radius: 50%;
       background: var(--text-dim);
+      flex-shrink: 0;
     }
     .mode-btn.active.exam-mode .mode-dot {
       background: #38bdf8;
@@ -974,6 +975,20 @@ const htmlContent = `<!DOCTYPE html>
     .mode-btn.active.study-mode .mode-dot {
       background: #818cf8;
       box-shadow: 0 0 8px #818cf8;
+    }
+
+    /* Question Set Selector Bar */
+    .quiz-set-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .quiz-set-selector .mode-btn {
+      font-size: 0.82rem;
+      white-space: nowrap;
     }
 
     /* Per-question toggle button */
@@ -4765,6 +4780,26 @@ const htmlContent = `<!DOCTYPE html>
         font-size: 0.75rem;
         text-align: center;
       }
+      .quiz-set-selector {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.45rem;
+        padding: 0.6rem 0.75rem;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .quiz-set-selector::-webkit-scrollbar {
+        display: none;
+      }
+      .quiz-set-selector .mode-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.78rem;
+        justify-content: flex-start;
+        text-align: left;
+      }
       .playlist-toolbar {
         padding: 0.75rem 0.85rem;
         gap: 0.75rem;
@@ -5291,13 +5326,13 @@ const htmlContent = `<!DOCTYPE html>
     <!-- TAB 2: EXAM PRACTICE SIMULATOR -->
     <section id="tab-quiz" class="tab-panel">
       <!-- Question Set Selector -->
-      <div class="quiz-set-selector" style="display:flex; gap:0.5rem; flex-wrap:wrap; padding:0.75rem 1.25rem; border-bottom:1px solid var(--border); background:var(--bg-panel);">
-        <button id="qset-study" class="mode-btn active exam-mode" onclick="switchQuestionSet('study-guide')" style="font-size:0.82rem;">
+      <div class="quiz-set-selector">
+        <button id="qset-study" class="mode-btn active exam-mode" onclick="switchQuestionSet('study-guide')">
           <span class="mode-dot"></span>
           <span>📚 Study Guide (${totalStudyQuestions} câu)</span>
         </button>
         ${mockExams.map((me, i) => `
-        <button id="qset-${me.id}" class="mode-btn exam-mode" onclick="switchQuestionSet('${me.id}')" style="font-size:0.82rem;">
+        <button id="qset-${me.id}" class="mode-btn exam-mode" onclick="switchQuestionSet('${me.id}')">
           <span class="mode-dot"></span>
           <span>🎯 ${me.name} (${me.totalQuestions} câu)</span>
         </button>`).join('')}
