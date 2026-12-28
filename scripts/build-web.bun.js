@@ -14,6 +14,27 @@ marked.use({
 
 const BASE_DIR = path.resolve("aif-c01-study-guide");
 
+// Preserve existing English definitions & keywords from data.json when domain markdown uses 2-column glossary tables
+const existingSteMeta = new Map();
+const EXISTING_DATA_PATH = path.join(BASE_DIR, "data.json");
+if (fs.existsSync(EXISTING_DATA_PATH)) {
+  try {
+    const existing = JSON.parse(fs.readFileSync(EXISTING_DATA_PATH, "utf8"));
+    (existing.domains || []).forEach(d => {
+      (d.steTerms || []).forEach(t => {
+        if (t && t.term) {
+          existingSteMeta.set(`${d.domainId}:${t.term.trim().toLowerCase()}`, {
+            definition: t.definition || "",
+            keywords: t.keywords || ""
+          });
+        }
+      });
+    });
+  } catch (e) {
+    console.warn("Failed to read existing data.json metadata:", e.message);
+  }
+}
+
 const THEORY_MANIFEST_PATH = path.resolve("audio/theory/manifest.json");
 let theoryManifest = {};
 if (fs.existsSync(THEORY_MANIFEST_PATH)) {
@@ -79,6 +100,15 @@ function parseDomainFile(filename) {
           definition: cleanMath(parts[2]),
           keywords: cleanMath(parts[3]),
           note: cleanMath(parts[4])
+        });
+      } else if (parts.length === 4 && parts[1] && parts[2]) {
+        const termText = cleanMath(parts[1].replace(/\*\*/g, ""));
+        const meta = existingSteMeta.get(`${domainId}:${termText.trim().toLowerCase()}`) || {};
+        steTerms.push({
+          term: termText,
+          definition: meta.definition || "",
+          keywords: meta.keywords || "",
+          note: cleanMath(parts[2])
         });
       }
     } else if (inTable && line.trim() === "") {
@@ -1619,6 +1649,7 @@ const htmlContent = `<!DOCTYPE html>
       color: #e2e8f0;
     }
     .matrix-table tr:hover td { background: #162238; }
+    .matrix-table.ste-glossary-table { min-width: 0; }
     
     /* Topic Study Styles */
     .topic-domain-nav {
@@ -5707,7 +5738,7 @@ const htmlContent = `<!DOCTYPE html>
       <div style="margin-bottom: 2rem;">
         <div class="ste-title-header" style="margin-bottom: 1rem;">
           <h2 class="section-title-heading">Bộ Từ Điển Thuật Ngữ Cốt Lõi (${totalSTETerms} Thuật Ngữ)</h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">${totalSTETerms} định nghĩa tiếng Anh kỹ thuật đơn giản (&le; 25 từ/câu, thể chủ động, một ý/câu) kèm từ khóa đề thi và chú giải tiếng Việt.</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">${totalSTETerms} thuật ngữ đối chiếu nhanh Anh – Việt. Chuyển sang tab 3D Flashcards để xem định nghĩa tiếng Anh và từ khóa đề thi.</p>
         </div>
 
         <!-- Subtab View Switcher: Table vs 3D Flashcards -->
@@ -5748,13 +5779,11 @@ const htmlContent = `<!DOCTYPE html>
           </div>
           
           <div class="table-container">
-            <table class="matrix-table">
+            <table class="matrix-table ste-glossary-table">
               <thead>
                 <tr>
-                  <th style="width: 20%; min-width: 150px;">Thuật ngữ (Term)</th>
-                  <th style="width: 36%; min-width: 250px;">Định nghĩa tiếng Anh (Definition)</th>
-                  <th style="width: 22%; min-width: 170px;">Exam Trigger Keywords</th>
-                  <th style="width: 22%; min-width: 180px;">Chú giải thực tế (Tiếng Việt)</th>
+                  <th style="width: 32%; min-width: 150px;">Thuật ngữ (English)</th>
+                  <th style="width: 68%; min-width: 220px;">Tiếng Việt</th>
                 </tr>
               </thead>
               <tbody id="ste-tbody">
@@ -5995,6 +6024,7 @@ const htmlContent = `<!DOCTYPE html>
     let isFlashcardFlipped = false;
     let masteredFlashcardIds = new Set();
     let allFlashcardsList = [];
+    let isFlashcardsInitialized = false;
     let activeFlashcardDeck = [];
     let isScrollspyManual = false;
     let currentInspectedNodeId = null;
@@ -8046,8 +8076,6 @@ const htmlContent = `<!DOCTYPE html>
       const steRows = d.steTerms.map(t => \`
         <tr>
           <td><strong class="ste-term-name">\${t.term}</strong></td>
-          <td class="ste-def-cell">\${t.definition}</td>
-          <td class="ste-kw-cell">\${t.keywords}</td>
           <td class="ste-note-cell">\${t.note}</td>
         </tr>
       \`).join('');
@@ -8123,17 +8151,15 @@ const htmlContent = `<!DOCTYPE html>
               <span class="reading-time-pill" style="margin-left:auto;">⏱️ ~\${p2Minutes} phút đọc</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;">
-              Định nghĩa tiếng Anh kỹ thuật đơn giản kèm từ khóa kích hoạt câu hỏi trong đề thi.
+              Đối chiếu nhanh thuật ngữ tiếng Anh và giải thích tiếng Việt.
             </p>
           </div>
           <div class="table-container">
-            <table class="matrix-table">
+            <table class="matrix-table ste-glossary-table">
               <thead>
                 <tr>
-                  <th style="width: 20%; min-width: 150px;">Thuật ngữ (Term)</th>
-                  <th style="width: 36%; min-width: 250px;">Định nghĩa tiếng Anh (Definition)</th>
-                  <th style="width: 22%; min-width: 170px;">Exam Trigger Keywords</th>
-                  <th style="width: 22%; min-width: 180px;">Chú giải thực tế (Tiếng Việt)</th>
+                  <th style="width: 32%; min-width: 150px;">Thuật ngữ (English)</th>
+                  <th style="width: 68%; min-width: 220px;">Tiếng Việt</th>
                 </tr>
               </thead>
               <tbody>
@@ -8299,7 +8325,7 @@ const htmlContent = `<!DOCTYPE html>
       if (filtered.length === 0) {
         tbody.innerHTML = \`
           <tr>
-            <td colspan="4" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
+            <td colspan="2" style="text-align:center; padding:2.5rem; color:var(--text-dim);">
               Không tìm thấy thuật ngữ nào phù hợp với từ khóa "\${steSearchQuery}".
             </td>
           </tr>
@@ -8315,8 +8341,6 @@ const htmlContent = `<!DOCTYPE html>
               <span class="q-domain-tag" style="align-self:flex-start; font-size:0.7rem; padding:0.15rem 0.45rem;">Domain \${t.domainId}</span>
             </div>
           </td>
-          <td class="ste-def-cell">\${t.definition}</td>
-          <td class="ste-kw-cell">\${t.keywords}</td>
           <td class="ste-note-cell">\${t.note}</td>
         </tr>
       \`).join('');
@@ -8402,12 +8426,16 @@ const htmlContent = `<!DOCTYPE html>
     }
 
     function initFlashcardData() {
-      if (allFlashcardsList.length > 0) return;
-      let counter = 1;
+      if (isFlashcardsInitialized || allFlashcardsList.length > 0) return;
+      isFlashcardsInitialized = true;
+      const validIds = new Set();
       APP_DATA.domains.forEach(function(d) {
         d.steTerms.forEach(function(t) {
+          const slug = t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          const cardId = 'fc-' + d.domainId + '-' + slug;
+          validIds.add(cardId);
           allFlashcardsList.push({
-            id: 'fc-' + d.domainId + '-' + (counter++),
+            id: cardId,
             term: t.term,
             definition: t.definition,
             keywords: t.keywords,
@@ -8416,6 +8444,15 @@ const htmlContent = `<!DOCTYPE html>
           });
         });
       });
+      // Drop stale sequential IDs from older versions so mastery stats stay accurate
+      let pruned = false;
+      Array.from(masteredFlashcardIds).forEach(function(id) {
+        if (!validIds.has(id)) {
+          masteredFlashcardIds.delete(id);
+          pruned = true;
+        }
+      });
+      if (pruned) saveStateToStorage();
       applyFlashcardFilter();
     }
 

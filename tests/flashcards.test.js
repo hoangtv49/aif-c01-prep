@@ -57,7 +57,7 @@ function setupDomMocks() {
   };
 }
 
-test("Flashcard deck data from index.html loads all 111 terms across 5 domains", () => {
+test("Flashcard deck data from index.html loads all 220 terms across 5 domains without recursion crash", () => {
   setupDomMocks();
   const html = fs.readFileSync("index.html", "utf8");
   const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
@@ -80,8 +80,8 @@ test("Flashcard deck data from index.html loads all 111 terms across 5 domains",
   `);
   const app = fn();
 
-  expect(app.allFlashcardsList.length).toBe(111);
-  expect(app.activeFlashcardDeck.length).toBe(111);
+  expect(app.allFlashcardsList.length).toBe(220);
+  expect(app.activeFlashcardDeck.length).toBe(220);
 
   // Check domain distribution
   const d1 = app.allFlashcardsList.filter(t => t.domainId === 1);
@@ -90,11 +90,12 @@ test("Flashcard deck data from index.html loads all 111 terms across 5 domains",
   const d4 = app.allFlashcardsList.filter(t => t.domainId === 4);
   const d5 = app.allFlashcardsList.filter(t => t.domainId === 5);
 
-  expect(d1.length).toBe(33);
-  expect(d2.length).toBe(20);
-  expect(d3.length).toBe(23);
-  expect(d4.length).toBe(15);
-  expect(d5.length).toBe(20);
+  expect(d1.length).toBe(63);
+  expect(d2.length).toBe(42);
+  expect(d3.length).toBe(40);
+  expect(d4.length).toBe(30);
+  expect(d5.length).toBe(45);
+  expect(html).toContain("isFlashcardsInitialized");
 });
 
 test("Flashcard navigation bounds and index wrapping", () => {
