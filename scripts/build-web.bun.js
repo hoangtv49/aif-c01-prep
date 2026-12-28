@@ -1415,14 +1415,6 @@ const htmlContent = `<!DOCTYPE html>
       display: block;
       animation: expandDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .exp-quick-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #38bdf8;
-      margin-bottom: 0.25rem;
-    }
     .exp-quick-text {
       font-size: 0.92rem;
       font-weight: 600;
@@ -3963,7 +3955,6 @@ const htmlContent = `<!DOCTYPE html>
       border-color: #bae6fd;
       border-left-color: #0284c7;
     }
-    [data-theme="light"] .exp-quick-label { color: #0284c7; }
     [data-theme="light"] .exp-quick-text { color: #0f172a; }
     [data-theme="light"] .exp-quick-text .qt-service { color: #059669; }
     [data-theme="light"] .exp-quick-text .qt-distractor { color: #dc2626; }
@@ -6589,6 +6580,10 @@ const htmlContent = `<!DOCTYPE html>
           const parsed = JSON.parse(savedSubmitted);
           submittedExamSets = new Set(parsed);
         }
+        const savedQuizMode = localStorage.getItem('aif_quiz_mode');
+        if (savedQuizMode === 'exam' || savedQuizMode === 'study') {
+          quizMode = savedQuizMode;
+        }
       } catch (e) {
         console.warn('localStorage read error:', e);
       }
@@ -6607,6 +6602,7 @@ const htmlContent = `<!DOCTYPE html>
         }
         localStorage.setItem('aif_flashcard_mastered', JSON.stringify(Array.from(masteredFlashcardIds)));
         localStorage.setItem('aif_submitted_sets', JSON.stringify(Array.from(submittedExamSets)));
+        localStorage.setItem('aif_quiz_mode', quizMode);
       } catch (e) {
         console.warn('localStorage save error:', e);
       }
@@ -7746,6 +7742,7 @@ const htmlContent = `<!DOCTYPE html>
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       loadStoredState();
+      syncQuizModeUI();
       syncHeaderHeight();
       renderTopicDomain(currentTopicDomain);
       renderQuiz();
@@ -8953,15 +8950,13 @@ const htmlContent = `<!DOCTYPE html>
       }
     }
 
-    // Quiz Mode Switcher
-    function setQuizMode(mode) {
-      quizMode = mode;
+    function syncQuizModeUI() {
       const examBtn = document.getElementById('mode-exam-btn');
       const studyBtn = document.getElementById('mode-study-btn');
       const timerWidget = document.getElementById('exam-timer-widget');
       const submitBtn = document.getElementById('submit-exam-btn');
       if (examBtn && studyBtn) {
-        if (mode === 'exam') {
+        if (quizMode === 'exam') {
           examBtn.classList.add('active');
           studyBtn.classList.remove('active');
           if (timerWidget) timerWidget.style.display = 'inline-flex';
@@ -8973,6 +8968,13 @@ const htmlContent = `<!DOCTYPE html>
           if (submitBtn) submitBtn.style.display = 'none';
         }
       }
+    }
+
+    // Quiz Mode Switcher
+    function setQuizMode(mode) {
+      quizMode = mode === 'study' ? 'study' : 'exam';
+      syncQuizModeUI();
+      saveStateToStorage();
       updateSubmitBtnUI();
       updateStats();
       renderQuiz();
@@ -9280,8 +9282,7 @@ const htmlContent = `<!DOCTYPE html>
             <!-- Explanation Drawer -->
             <div class="explanation-drawer \${shouldShowExplanation ? 'revealed' : ''}">
               \${q.quickTakeaway ? \`<div class="exp-quick-takeaway">
-                <div class="exp-quick-label">⚡ Nhớ nhanh</div>
-                <div class="exp-quick-text">\${formatQuickTakeaway(q.quickTakeaway)}</div>
+                <div class="exp-quick-text">⚡ \${formatQuickTakeaway(q.quickTakeaway)}</div>
               </div>\` : ''}
               <div class="exp-detail-wrap \${isDetailExpanded ? 'expanded' : ''}" data-detail-wrap="\${q.id}">
                 <button type="button" class="exp-detail-toggle" aria-expanded="\${isDetailExpanded}" onclick="toggleDetailedExplanation('\${q.id}', event)">\${isDetailExpanded ? 'Ẩn giải thích chi tiết' : 'Xem giải thích chi tiết'}</button>

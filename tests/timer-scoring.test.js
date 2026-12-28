@@ -185,10 +185,18 @@ test("Exam mode hides answers until submission and locks answers after submissio
     // Trap Alert section is removed from rendered explanation drawer
     expect(html).not.toContain("Cảnh báo bẫy phòng thi (Trap Alert):");
 
-    // Quick takeaway ("Nhớ nhanh") box is styled for both dark and light modes
+    // Quick takeaway box puts ⚡ inline at start of line (no separate label row)
     expect(html).toContain('class="exp-quick-takeaway"');
-    expect(html).toContain("⚡ Nhớ nhanh");
+    expect(html).not.toContain('class="exp-quick-label"');
+    expect(html).not.toContain("⚡ Nhớ nhanh");
+    expect(html).toContain('<div class="exp-quick-text">⚡ ${formatQuickTakeaway(q.quickTakeaway)}</div>');
     expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.exp-quick-takeaway\s*\{[^}]*background:\s*#f0f9ff/);
+
+    // Quiz mode persists across reload via localStorage
+    expect(html).toContain("localStorage.getItem('aif_quiz_mode')");
+    expect(html).toContain("localStorage.setItem('aif_quiz_mode', quizMode)");
+    expect(html).toContain("function syncQuizModeUI()");
+    expect(html).toContain("loadStoredState();\n      syncQuizModeUI();");
 
     // Detailed explanation block is collapsed by default behind a clickable text toggle
     expect(html).toContain("const expandedDetailCards = new Set();");
