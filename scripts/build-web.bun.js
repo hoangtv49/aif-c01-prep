@@ -14,6 +14,17 @@ marked.use({
 
 const BASE_DIR = path.resolve("aif-c01-study-guide");
 
+// Load quick takeaway summaries (Requirement => Service: Key differentiator ≠ Common distractor.)
+let quickTakeaways = {};
+const QUICK_TAKEAWAYS_PATH = path.join(BASE_DIR, "quick-takeaways.json");
+if (fs.existsSync(QUICK_TAKEAWAYS_PATH)) {
+  try {
+    quickTakeaways = JSON.parse(fs.readFileSync(QUICK_TAKEAWAYS_PATH, "utf8"));
+  } catch (e) {
+    console.warn("Failed to load quick-takeaways.json:", e.message);
+  }
+}
+
 // Preserve existing English definitions & keywords from data.json when domain markdown uses 2-column glossary tables
 const existingSteMeta = new Map();
 const EXISTING_DATA_PATH = path.join(BASE_DIR, "data.json");
@@ -163,6 +174,7 @@ function parseDomainFile(filename) {
         return { key, text };
       }),
       correctAnswer: cleanMath(correctAnswer),
+      quickTakeaway: quickTakeaways[qId] || "",
       reason: cleanMath(reason),
       distractor: cleanMath(distractor),
       trap: cleanMath(trap)
@@ -292,8 +304,9 @@ if (fs.existsSync(MOCK_EXAMS_DIR)) {
         const rawDistractors = (q.explanation && q.explanation.incorrect) ? q.explanation.incorrect : [];
         const distractorParts = sortDistractors(rawDistractors, q.options || []);
         const tips = (q.explanation && q.explanation.tips) ? q.explanation.tips : '';
+        const qId = `mock${examId}-q${q.number}`;
         return {
-          id: `mock${examId}-q${q.number}`,
+          id: qId,
           domainId: 0,
           number: q.number,
           isMultiple: correctKeys.length > 1,
@@ -301,6 +314,7 @@ if (fs.existsSync(MOCK_EXAMS_DIR)) {
           stem: cleanMath(q.stem || ''),
           options: (q.options || []).map(o => ({ key: o.key, text: cleanMath(o.text || '') })),
           correctAnswer: correctText,
+          quickTakeaway: quickTakeaways[qId] || '',
           reason: cleanMath(reasonParts.join('\n\n')),
           distractor: cleanMath(distractorParts.join('\n\n')),
           trap: cleanMath(tips)
@@ -1362,6 +1376,31 @@ const htmlContent = `<!DOCTYPE html>
     .exp-title.reason { color: #60a5fa; }
     .exp-title.distractor { color: #f87171; }
     .exp-title.trap { color: #fbbf24; }
+    .exp-quick-takeaway {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .exp-quick-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      margin-bottom: 0.25rem;
+    }
+    .exp-quick-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .exp-quick-text .qt-service { color: #34d399; font-weight: 700; }
+    .exp-quick-text .qt-distractor { color: #f87171; font-weight: 600; }
+    .exp-quick-text .qt-sep { color: #38bdf8; font-weight: 700; margin: 0 0.2rem; }
 
     .exp-body {
       font-size: 0.885rem;
@@ -3887,6 +3926,16 @@ const htmlContent = `<!DOCTYPE html>
     [data-theme="light"] .exp-body { color: #334155; }
     [data-theme="light"] .exp-body strong { color: #0f172a; }
     [data-theme="light"] .exp-body em { color: #1e293b; }
+    [data-theme="light"] .exp-quick-takeaway {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      border-left-color: #0284c7;
+    }
+    [data-theme="light"] .exp-quick-label { color: #0284c7; }
+    [data-theme="light"] .exp-quick-text { color: #0f172a; }
+    [data-theme="light"] .exp-quick-text .qt-service { color: #059669; }
+    [data-theme="light"] .exp-quick-text .qt-distractor { color: #dc2626; }
+    [data-theme="light"] .exp-quick-text .qt-sep { color: #0284c7; }
 
     [data-theme="light"] .playlist-toolbar {
       background: #ffffff !important;
@@ -5566,9 +5615,9 @@ const htmlContent = `<!DOCTYPE html>
             <span class="mode-dot"></span>
             <span>📝 Chế độ Thi (Ẩn đáp án)</span>
           </button>
-          <button id="mode-study-btn" class="mode-btn study-mode" onclick="setQuizMode('study')" title="Mở sẵn tất cả đáp án và giải thích để ôn tập nhanh">
+          <button id="mode-study-btn" class="mode-btn study-mode" onclick="setQuizMode('study')" title="Chọn đáp án để xem ngay đúng/sai và giải thích">
             <span class="mode-dot"></span>
-            <span>👁️ Chế độ Ôn tập (Hiện tất cả)</span>
+            <span>👁️ Chế độ Ôn tập (Chấm ngay)</span>
           </button>
         </div>
         <!-- Timed Exam Simulator Widget -->
@@ -8924,6 +8973,29 @@ const htmlContent = `<!DOCTYPE html>
       showToast('🔄 Đã làm mới kết quả bài thi!');
     }
 
+    function formatQuickTakeaway(text) {
+      if (!text) return '';
+      const escaped = String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      const arrowParts = escaped.split(' =&gt; ');
+      if (arrowParts.length < 2) return escaped;
+      const req = arrowParts[0].trim();
+      const rest = arrowParts.slice(1).join(' =&gt; ');
+      const neqIdx = rest.indexOf(' ≠ ');
+      if (neqIdx === -1) return escaped;
+      const beforeNeq = rest.slice(0, neqIdx).trim();
+      const distractor = rest.slice(neqIdx + 3).trim();
+      const colonIdx = beforeNeq.indexOf(': ');
+      if (colonIdx === -1) {
+        return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + beforeNeq + '</span> <span class="qt-sep">≠</span> <span class="qt-distractor">' + distractor + '</span>';
+      }
+      const service = beforeNeq.slice(0, colonIdx).trim();
+      const diff = beforeNeq.slice(colonIdx + 2).trim();
+      return req + ' <span class="qt-sep">=&gt;</span> <span class="qt-service">' + service + '</span>: ' + diff + ' <span class="qt-sep">≠</span> <span class="qt-distractor">' + distractor + '</span>';
+    }
+
     function formatMarkdown(text) {
       if (!text) return '';
       return text
@@ -9038,7 +9110,7 @@ const htmlContent = `<!DOCTYPE html>
         const isRevealedByCard = revealedCards.has(q.id);
         const shouldShowExplanation = hideAnswersInExam
           ? false
-          : ((quizMode === 'study') || lockOptionsInExam || isRevealedByCard || (q.isMultiple ? userSel.length === 2 : userSel.length === 1));
+          : (lockOptionsInExam || isRevealedByCard || (q.isMultiple ? userSel.length === 2 : userSel.length === 1));
         const isBookmarked = bookmarkedQuestions.has(q.id);
         const curSpeed = (typeof questionAudioManager !== 'undefined' && questionAudioManager.speed) ? questionAudioManager.speed : 1.0;
 
@@ -9058,7 +9130,7 @@ const htmlContent = `<!DOCTYPE html>
             if (isCorrect) stateClass = 'selected-correct';
             else if (isSelected && !isCorrect) stateClass = 'selected-wrong';
           } else if (isSelected) {
-            stateClass = hideAnswersInExam ? 'selected-neutral' : 'highlight-correct';
+            stateClass = 'selected-neutral';
           }
           if (lockOptionsInExam) stateClass += ' locked';
 
@@ -9122,6 +9194,10 @@ const htmlContent = `<!DOCTYPE html>
 
             <!-- Explanation Drawer -->
             <div class="explanation-drawer \${shouldShowExplanation ? 'revealed' : ''}">
+              \${q.quickTakeaway ? \`<div class="exp-quick-takeaway">
+                <div class="exp-quick-label">⚡ Nhớ nhanh</div>
+                <div class="exp-quick-text">\${formatQuickTakeaway(q.quickTakeaway)}</div>
+              </div>\` : ''}
               <div class="exp-section">
                 <div class="exp-title correct">✅ Đáp án đúng: \${q.correctAnswer.replace(/\\n/g, '<br>')}</div>
               </div>
@@ -9132,10 +9208,6 @@ const htmlContent = `<!DOCTYPE html>
               <div class="exp-section">
                 <div class="exp-title distractor">🔍 Phân tích bẫy (Distractor Analysis):</div>
                 <div class="exp-body">\${formatMarkdown(q.distractor)}</div>
-              </div>
-              <div class="exp-section">
-                <div class="exp-title trap">⚠️ Cảnh báo bẫy phòng thi (Trap Alert):</div>
-                <div class="exp-body">\${formatMarkdown(q.trap)}</div>
               </div>
             </div>
           </div>

@@ -172,10 +172,49 @@ test("Exam mode hides answers until submission and locks answers after submissio
     // Functional simulation of handleOptionClick locking and reveal logic
     expect(html).toContain("if (prefix === 'quiz' && isExamLocked())");
     expect(html).toContain("if (prefix === 'quiz' && isExamInProgress())");
-    expect(html).toContain("hideAnswersInExam ? 'selected-neutral' : 'highlight-correct'");
+    expect(html).toContain("stateClass = 'selected-neutral';");
     expect(html).toContain("if (lockOptionsInExam) stateClass += ' locked';");
     expect(html).toContain("submittedExamSets.delete(currentQuestionSet);");
     expect(html).toContain("submittedExamSets.clear();");
     expect(html).toContain("Xem các câu làm sai");
+
+    // Study mode must NOT auto-reveal correct answers until user clicks an option
+    expect(html).not.toContain("(quizMode === 'study') || lockOptionsInExam");
+    expect(html).toContain("Chế độ Ôn tập (Chấm ngay)");
+
+    // Trap Alert section is removed from rendered explanation drawer
+    expect(html).not.toContain("Cảnh báo bẫy phòng thi (Trap Alert):");
+
+    // Quick takeaway ("Nhớ nhanh") box is styled for both dark and light modes
+    expect(html).toContain('class="exp-quick-takeaway"');
+    expect(html).toContain("⚡ Nhớ nhanh");
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.exp-quick-takeaway\s*\{[^}]*background:\s*#f0f9ff/);
   }
+});
+
+test("All 473 questions include formatted quickTakeaway lines (=> : ≠)", () => {
+  const fs = require("fs");
+  const data = JSON.parse(fs.readFileSync("aif-c01-study-guide/data.json", "utf8"));
+  const allQs = [
+    ...data.domains.flatMap(d => d.questions),
+    ...data.mockExams.flatMap(m => m.questions)
+  ];
+  expect(allQs.length).toBe(473);
+  for (const q of allQs) {
+    expect(typeof q.quickTakeaway).toBe("string");
+    expect(q.quickTakeaway).toContain(" => ");
+    expect(q.quickTakeaway).toContain(": ");
+    expect(q.quickTakeaway).toContain(" ≠ ");
+  }
+
+  // Test formatQuickTakeaway HTML output directly
+  const html = fs.readFileSync("index.html", "utf8");
+  const fnMatch = html.match(/function formatQuickTakeaway\(text\) \{[\s\S]*?\n    \}/);
+  expect(fnMatch).not.toBeNull();
+  const formatQuickTakeaway = new Function(fnMatch[0] + "\nreturn formatQuickTakeaway;")();
+  const rendered = formatQuickTakeaway("Yêu cầu A => Amazon Bedrock: Serverless ≠ SageMaker AI.");
+  expect(rendered).toContain('class="qt-service">Amazon Bedrock</span>');
+  expect(rendered).toContain('class="qt-distractor">SageMaker AI.</span>');
+  expect(rendered).toContain('class="qt-sep">=&gt;</span>');
+  expect(rendered).toContain('class="qt-sep">≠</span>');
 });
