@@ -1,0 +1,1493 @@
+{
+  "extractedAt": "2026-12-28T16:27:23.000Z",
+  "sourceUrl": "https://www.youtube.com/watch?v=YGYr-zMIwdw",
+  "examName": "Practice Test 04 - AWS AIF-C01 (KodeKloud)",
+  "totalQuestions": 40,
+  "questions": [
+    {
+      "number": 1,
+      "status": "Skipped",
+      "stem": "A healthcare technology company is automating its document processing workflow. They receive 50,000 medical claim documents daily, including scanned PDFs and photographed receipts with varying image quality. The team needs to extract structured data such as patient names, procedure codes, and bill amounts. They also need to detect and mask any personally identifiable information (PII) before it is stored for HIPAA compliance. The team has limited machine learning expertise and prefers managed services that do not require model training. Which combination of AWS AI services should the solutions architect recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Build a custom pipeline with Amazon SageMaker AI JumpStart using pre-trained document models."
+        },
+        {
+          "key": "B",
+          "text": "Use Amazon Textract for document extraction and Amazon Comprehend for PII detection."
+        },
+        {
+          "key": "C",
+          "text": "Deploy Amazon Rekognition Custom Labels to classify medical documents and extract text."
+        },
+        {
+          "key": "D",
+          "text": "Use Amazon Macie to scan documents for PII and apply classification labels."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty công nghệ y tế tự động hóa xử lý 50.000 hồ sơ yêu cầu bồi thường y tế mỗi ngày (PDF scan và ảnh chụp hóa đơn có chất lượng hình ảnh khác nhau).\n\nYêu cầu chính:\n- Trích xuất dữ liệu có cấu trúc (structured data): cần OCR kết hợp hiểu biểu mẫu/bảng (forms & tables).\n- Xử lý tài liệu scan PDF và ảnh chụp.\n- Phát hiện và che giấu PII (personally identifiable information): cần nhận dạng thực thể cho dữ liệu nhạy cảm.\n- Ít kinh nghiệm ML → dịch vụ được quản lý hoàn toàn (fully managed), không cần huấn luyện mô hình.\n- Tuân thủ HIPAA (HIPAA compliance) cho lĩnh vực y tế.",
+        "correct": "Use Amazon Textract for document extraction and Amazon Comprehend for PII detection.\n\n→ Amazon Textract được thiết kế chuyên biệt để trích xuất dữ liệu có cấu trúc từ tài liệu như biểu mẫu (forms), bảng biểu (tables) và chữ viết tay (handwriting). Amazon Comprehend cung cấp tính năng phát hiện và che giấu (redaction) PII sẵn có (out of the box). Cả hai đều là dịch vụ fully managed, không yêu cầu huấn luyện mô hình ML và đều đạt tiêu chuẩn HIPAA-eligible.",
+        "incorrect": [
+          "❌ A. Build a custom pipeline with Amazon SageMaker AI JumpStart using pre-trained document models.\n→ Sai. Amazon SageMaker AI JumpStart đòi hỏi nhiều kiến thức ML hơn và tăng độ phức tạp không cần thiết, trong khi đội ngũ có ít kinh nghiệm ML và muốn tối thiểu hóa công sức vận hành.",
+          "❌ C. Deploy Amazon Rekognition Custom Labels to classify medical documents and extract text.\n→ Sai. Amazon Rekognition chuyên về phân tích hình ảnh (nhận diện khuôn mặt, phát hiện đối tượng), không được thiết kế cho việc trích xuất tài liệu có cấu trúc gồm biểu mẫu và bảng.",
+          "❌ D. Use Amazon Macie to scan documents for PII and apply classification labels.\n→ Sai. Amazon Macie dùng để phát hiện dữ liệu nhạy cảm lưu trữ trong các Amazon S3 bucket, không được thiết kế cho quy trình xử lý tài liệu thời gian thực và che giấu PII."
+        ],
+        "tips": "Quy trình xử lý tài liệu có chứa PII (document processing + PII handling) + ít kinh nghiệm ML + HIPAA:\n→ Amazon Textract trích xuất (extracts) dữ liệu có cấu trúc → Amazon Comprehend phát hiện và che giấu PII (detects & masks PII).\n\nThấy 'limited ML expertise' → loại bỏ các phương án dùng Amazon SageMaker vì thêm độ phức tạp không cần thiết."
+      },
+      "type": "single"
+    },
+    {
+      "number": 2,
+      "status": "Skipped",
+      "stem": "A mid-size insurance company has built a classification model to predict customer churn. During deployment, the model achieved 98.7% accuracy on training data, but only 71.2% accuracy on the validation set. When the team increased the training epochs from 50 to 200, training accuracy improved to 99.8%, but validation accuracy dropped further to 62.1%. The model needs at least 85% accuracy on unseen data to meet business requirements. Which approach would be most effective in addressing this performance issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Implement L2 regularization, apply early stopping, and use k-fold cross-validation."
+        },
+        {
+          "key": "B",
+          "text": "Increase model complexity by adding more hidden layers and train for additional epochs."
+        },
+        {
+          "key": "C",
+          "text": "Remove the validation dataset and combine it with training data to give the model more examples."
+        },
+        {
+          "key": "D",
+          "text": "Increase the training dataset size and retrain with the same hyperparameters."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Mô hình phân loại dự đoán rời bỏ khách hàng (customer churn) có độ chính xác trên tập training là 98.7% nhưng tập validation chỉ đạt 71.2%. Khi tăng epochs từ 50 lên 200, training accuracy tăng lên 99.8% còn validation accuracy giảm xuống 62.1%.\n\nDấu hiệu chính:\n- Khoảng cách rất lớn giữa training (98.7%) và validation (71.2%) → overfitting (học vẹt).\n- Huấn luyện thêm càng làm kết quả tệ hơn (validation giảm thêm) → mô hình đang ghi nhớ dữ liệu thay vì học tổng quát.\n- Mục tiêu đạt tối thiểu 85% trên dữ liệu chưa thấy (unseen data) → cần cải thiện khả năng tổng quát hóa (generalization).",
+        "correct": "Implement L2 regularization, apply early stopping, and use k-fold cross-validation.\n\n→ Ba kỹ thuật này trực tiếp giải quyết overfitting: L2 regularization phạt các trọng số (weights) lớn để ngăn mô hình phụ thuộc quá mức vào một số đặc trưng cụ thể; early stopping dừng huấn luyện ngay khi validation loss bắt đầu tăng; k-fold cross-validation mang lại ước lượng hiệu năng ổn định và đáng tin cậy hơn.",
+        "incorrect": [
+          "❌ B. Increase model complexity by adding more hidden layers and train for additional epochs.\n→ Sai. Mô hình hiện đã quá phức tạp và đang ghi nhớ dữ liệu (memorizing). Thêm hidden layers và tăng epochs sẽ khiến tình trạng overfitting trầm trọng hơn.",
+          "❌ C. Remove the validation dataset and combine it with training data to give the model more examples.\n→ Sai. Không bao giờ được loại bỏ tập validation vì đây là công cụ giúp phát hiện overfitting. Nếu bỏ đi, đội ngũ sẽ không biết mô hình có đang hoạt động kém trên dữ liệu mới hay không.",
+          "❌ D. Increase the training dataset size and retrain with the same hyperparameters.\n→ Sai. Thêm dữ liệu có thể hỗ trợ, nhưng nếu bản thân mô hình đã dễ bị overfitting với các hyperparameters hiện tại thì vấn đề vẫn tái diễn. Cần khắc phục mô hình trước."
+        ],
+        "tips": "Training accuracy cao vượt trội so với validation accuracy + huấn luyện thêm càng làm validation tệ đi = Overfitting.\n\n→ Xử lý bằng regularization (như L2 regularization), early stopping và k-fold cross-validation — KHÔNG tăng độ phức tạp hay huấn luyện thêm epochs."
+      },
+      "type": "single"
+    },
+    {
+      "number": 3,
+      "status": "Skipped",
+      "stem": "A pharmaceutical research company is building an AI assistant to help scientists query their database of 2.3 million research documents. Scientists ask complex questions that require multi-document synthesis, such as comparing drug efficacy across multiple clinical trials. The team has already implemented a basic RAG architecture using Amazon Bedrock Knowledge Bases. During testing, simple factual queries work well, but complex analytical questions often produce incomplete answers that miss relevant information. Which approach would most effectively improve response quality for complex queries?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the number of retrieved chunks from 5 to 50 for comprehensive coverage."
+        },
+        {
+          "key": "B",
+          "text": "Fine-tune the foundation model on pharmaceutical research data."
+        },
+        {
+          "key": "C",
+          "text": "Implement chain-of-thought prompting to break down complex queries into reasoning steps."
+        },
+        {
+          "key": "D",
+          "text": "Switch to a larger model with an extended context window."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Trợ lý AI truy vấn 2,3 triệu tài liệu nghiên cứu dược phẩm bằng kiến trúc RAG cơ bản trên Amazon Bedrock Knowledge Bases. Câu hỏi sự thật đơn giản hoạt động tốt, nhưng câu hỏi phân tích phức tạp (tổng hợp nhiều tài liệu, so sánh hiệu quả thuốc qua nhiều thử nghiệm lâm sàng) thường trả lời thiếu thông tin.\n\nDấu hiệu chính:\n- Câu hỏi phức tạp, cần tổng hợp đa tài liệu → cần suy luận có cấu trúc (structured reasoning).\n- Truy vấn đơn giản chạy tốt, câu hỏi phức tạp thất bại → điểm nghẽn là suy luận (reasoning), KHÔNG phải truy xuất (retrieval).\n- Đã sử dụng RAG nên cơ chế retrieval đang hoạt động tốt.",
+        "correct": "Implement chain-of-thought prompting to break down complex queries into reasoning steps.\n\n→ Chain-of-thought (CoT) prompting hướng dẫn mô hình suy luận từng bước (step-by-step). Với câu hỏi tổng hợp nhiều tài liệu, mô hình sẽ tách thành các câu hỏi con, phân tích từng nguồn rồi tổng hợp kết quả, giúp kết nối những thông tin liên quan mà trước đó bị bỏ sót.",
+        "incorrect": [
+          "❌ A. Increase the number of retrieved chunks from 5 to 50 for comprehensive coverage.\n→ Sai. Truy xuất tới 50 chunks sẽ làm tràn ngữ cảnh (context dilution), khiến câu trả lời có thể tệ hơn vì mô hình khó tập trung vào thông tin thực sự quan trọng.",
+          "❌ B. Fine-tune the foundation model on pharmaceutical research data.\n→ Sai. Fine-tuning phức tạp, tốn thời gian và không giải quyết trực tiếp bài toán suy luận. Kết hợp RAG với kỹ thuật prompting phù hợp hiệu quả hơn nhiều trong trường hợp này.",
+          "❌ D. Switch to a larger model with an extended context window.\n→ Sai. Cửa sổ ngữ cảnh (context window) lớn hơn không giúp ích nếu mô hình không thực hiện suy luận đúng cách trên thông tin đã truy xuất."
+        ],
+        "tips": "Trong hệ thống RAG, nếu truy vấn đơn giản hoạt động tốt (retrieval ổn) nhưng câu hỏi phức tạp/tổng hợp đa tài liệu bị thiếu ý (reasoning kém):\n→ Bổ sung chain-of-thought prompting để chia nhỏ bước suy luận."
+      },
+      "type": "single"
+    },
+    {
+      "number": 4,
+      "status": "Skipped",
+      "stem": "A multinational insurance company is deploying a customer service chatbot using Amazon Bedrock. Analysis shows that 65% of the queries are simple FAQ questions, 25% require customer data lookups, and about 10% involve complex claim disputes. The team tested Claude Sonnet 4.5 for all queries, achieving excellent quality, but projected monthly costs of $180,000 are well over their anticipated $75,000 budget. Which approach would most cost-effectively meet quality requirements while staying within budget?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Implement batch inference for non-urgent tickets to reduce costs by 50%."
+        },
+        {
+          "key": "B",
+          "text": "Implement a tiered model routing strategy using Amazon Nova Pro for simple queries and Claude Sonnet 4.5 only for complex disputes."
+        },
+        {
+          "key": "C",
+          "text": "Switch entirely to Llama 4 Scout for lower costs across all query types."
+        },
+        {
+          "key": "D",
+          "text": "Use Claude Sonnet 4.5 with aggressive prompt optimization and reduced output tokens for all responses."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Chatbot chăm sóc khách hàng trên Amazon Bedrock có 65% câu hỏi FAQ đơn giản, 25% tra cứu dữ liệu khách hàng, và 10% tranh chấp bồi thường phức tạp. Dùng Claude Sonnet 4.5 cho tất cả cho chất lượng tốt nhưng chi phí dự kiến $180,000/tháng vượt xa ngân sách $75,000.\n\nDấu hiệu chính:\n- 65% truy vấn đơn giản → không cần suy luận nâng cao.\n- Chỉ 10% tranh chấp phức tạp → chỉ nhóm nhỏ cần mô hình mạnh nhất.\n- Dùng Claude cho toàn bộ quá đắt → cần chiến lược phân tầng (tiered approach).\n- Vẫn phải duy trì chất lượng, không hy sinh độ chính xác.",
+        "correct": "Implement a tiered model routing strategy using Amazon Nova Pro for simple queries and Claude Sonnet 4.5 only for complex disputes.\n\n→ Chiến lược tiered model routing điều hướng 65% câu hỏi đơn giản sang Amazon Nova Pro (nhanh và tiết kiệm chi phí), và chỉ dành Claude Sonnet 4.5 cho 10% tranh chấp phức tạp thực sự cần suy luận nâng cao. Cách khớp năng lực mô hình với độ phức tạp tác vụ này có thể giảm 60–70% chi phí mà vẫn giữ vững chất lượng ở những nơi quan trọng.",
+        "incorrect": [
+          "❌ A. Implement batch inference for non-urgent tickets to reduce costs by 50%.\n→ Sai. Batch inference làm tăng độ trễ (latency) lên nhiều giờ, trong khi khách hàng dùng chatbot kỳ vọng phản hồi gần như theo thời gian thực.",
+          "❌ C. Switch entirely to Llama 4 Scout for lower costs across all query types.\n→ Sai. Dù Llama 4 Scout có năng lực tốt, việc dùng duy nhất một mô hình cho mọi loại truy vấn không tối ưu theo mức độ phức tạp; các tranh chấp bồi thường phức tạp vẫn cần khả năng suy luận của Claude Sonnet 4.5.",
+          "❌ D. Use Claude Sonnet 4.5 with aggressive prompt optimization and reduced output tokens for all responses.\n→ Sai. Tối ưu prompt có giúp giảm chi phí phần nào, nhưng dùng Claude Sonnet 4.5 cho các câu hỏi FAQ cơ bản vẫn là quá dư thừa và tốn chi phí cao."
+        ],
+        "tips": "Ứng dụng AI lưu lượng lớn có cả câu hỏi đơn giản lẫn phức tạp + áp lực chi phí nhưng vẫn cần chất lượng:\n→ Tiered model routing: dùng mô hình rẻ/nhanh (Amazon Nova Pro) cho lưu lượng đơn giản, chỉ gọi mô hình đắt/mạnh (Claude Sonnet 4.5) khi thực sự cần."
+      },
+      "type": "single"
+    },
+    {
+      "number": 5,
+      "status": "Skipped",
+      "stem": "A company is building an AI research assistant using Amazon Bedrock. During testing, the system occasionally generates confident-sounding citations that reference non-existent scientific papers. The team needs to ensure that all AI responses are grounded in the verified research database stored in Amazon S3. Which approach will best mitigate the hallucination issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tune the foundation model on the company's research papers."
+        },
+        {
+          "key": "B",
+          "text": "Use prompt engineering to instruct the model to only cite approved sources."
+        },
+        {
+          "key": "C",
+          "text": "Implement Amazon Bedrock Knowledge Bases with RAG to ground responses in verified documents."
+        },
+        {
+          "key": "D",
+          "text": "Add a disclaimer that AI responses may contain inaccuracies."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Trợ lý nghiên cứu AI trên Amazon Bedrock đôi khi tự tin tạo ra trích dẫn của những bài báo khoa học không tồn tại. Công ty đã có sẵn cơ sở dữ liệu nghiên cứu đã xác thực lưu trong Amazon S3 và cần neo (ground) toàn bộ câu trả lời vào nguồn này.\n\nDấu hiệu chính:\n- Trích dẫn không tồn tại nhưng nghe rất tự tin → biểu hiện điển hình của ảo giác (hallucination).\n- Đã có sẵn kho dữ liệu đã xác thực (ground truth) trong Amazon S3.\n- Cần ground câu trả lời → cần cơ chế truy xuất thông tin (information retrieval).",
+        "correct": "Implement Amazon Bedrock Knowledge Bases with RAG to ground responses in verified documents.\n\n→ RAG truy xuất các tài liệu thực tế trước khi sinh câu trả lời, nên mô hình trả lời dựa trên nội dung đã truy xuất thay vì tự bịa đặt. Nhờ đó câu trả lời được neo chặt vào nguồn đã xác thực và có sẵn khả năng trích dẫn (built-in citation) chỉ rõ nguồn gốc thông tin.",
+        "incorrect": [
+          "❌ A. Fine-tune the foundation model on the company's research papers.\n→ Sai. Fine-tuning không ngăn chặn được hallucination; mô hình chỉ học các mẫu (patterns) và vẫn có thể tạo ra thông tin sai lệch nghe có vẻ hợp lý.",
+          "❌ B. Use prompt engineering to instruct the model to only cite approved sources.\n→ Sai. Chỉ dẫn trong prompt có thể bị mô hình bỏ qua hoặc lách qua, nên mô hình vẫn có thể ảo giác ra các trích dẫn giả.",
+          "❌ D. Add a disclaimer that AI responses may contain inaccuracies.\n→ Sai. Thông báo miễn trừ trách nhiệm không giải quyết gốc rễ vấn đề mà chỉ cảnh báo người dùng. Mục tiêu là ngăn chặn hallucination, không phải biện minh cho nó."
+        ],
+        "tips": "Chống hallucination khi đã có sẵn kho tài liệu xác thực (trong Amazon S3):\n→ Sử dụng RAG (Amazon Bedrock Knowledge Bases) để mô hình sinh nội dung từ tài liệu truy xuất được và kèm trích dẫn nguồn, không tự suy diễn."
+      },
+      "type": "single"
+    },
+    {
+      "number": 6,
+      "status": "Skipped",
+      "stem": "A healthcare analytics company is building a patient risk assessment platform. They need to accomplish three goals: predict hospital readmission probability as a continuous score between 0 and 1, identify natural groupings of patients with similar health profiles without predefined categories, and classify patients into three urgency tiers for care prioritization. Which three machine learning approaches correctly match these specific requirements? (Choose three.)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apply supervised clustering for patient groupings."
+        },
+        {
+          "key": "B",
+          "text": "Apply unsupervised clustering for patient segmentation."
+        },
+        {
+          "key": "C",
+          "text": "Use unsupervised regression for readmission scoring."
+        },
+        {
+          "key": "D",
+          "text": "Implement supervised classification for urgency tier assignment."
+        },
+        {
+          "key": "E",
+          "text": "Use supervised regression for readmission probability prediction."
+        }
+      ],
+      "correctAnswer": [
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Nền tảng đánh giá rủi ro bệnh nhân cần thực hiện 3 mục tiêu học máy khác nhau:\n1. Dự đoán xác suất tái nhập viện dưới dạng điểm liên tục (continuous score) từ 0 đến 1 → regression (supervised).\n2. Tìm các nhóm bệnh nhân tự nhiên có hồ sơ sức khỏe tương đồng mà không có danh mục định sẵn (no predefined categories) → unsupervised learning (clustering).\n3. Phân loại bệnh nhân vào 3 mức độ khẩn cấp (three urgency tiers) → supervised classification với nhãn rõ ràng.",
+        "correct": "A. Use supervised regression for readmission probability prediction.\nB. Apply unsupervised clustering for patient segmentation.\nC. Implement supervised classification for urgency tier assignment.\n\n→ Xác suất tái nhập viện là giá trị số liên tục học từ dữ liệu lịch sử có nhãn nên dùng supervised regression (A). Tìm nhóm bệnh nhân tự nhiên không có danh mục định sẵn đúng là định nghĩa của unsupervised clustering (B). Gán bệnh nhân vào 3 mức độ khẩn cấp từ dữ liệu huấn luyện có nhãn thuộc về supervised classification (C).",
+        "incorrect": [
+          "❌ A. Apply supervised clustering for patient groupings.\n→ Sai. 'Supervised clustering' tự mâu thuẫn; clustering dùng để khám phá cấu trúc dữ liệu khi không có nhãn (unsupervised). Nếu đã có nhãn thì bài toán là classification, không phải clustering.",
+          "❌ C. Use unsupervised regression for readmission scoring.\n→ Sai. 'Unsupervised regression' không tồn tại như một khái niệm hợp lệ; bài toán hồi quy dự đoán giá trị số mục tiêu bắt buộc cần dữ liệu huấn luyện có nhãn (supervised learning)."
+        ],
+        "tips": "Phân biệt nhanh 3 bài toán ML cốt lõi:\n- Giá trị liên tục (continuous score) + có nhãn → Supervised regression.\n- Nhóm tự nhiên không có nhãn/danh mục trước → Unsupervised clustering.\n- Chia vào các nhóm/mức độ rời rạc đã có nhãn → Supervised classification.\n\nCẩn thận với các thuật ngữ ghép sai như 'unsupervised regression' và 'supervised clustering'."
+      },
+      "type": "multiple"
+    },
+    {
+      "number": 7,
+      "status": "Skipped",
+      "stem": "A multinational insurance company is deploying an AI claims processing assistant using Amazon Bedrock with Claude Sonnet 4.5. The system will serve 50,000 concurrent users during peak hours, and the company requires responses within 2 seconds. They are also seeing throttling during peak periods despite having provisioned throughput. The team needs to optimize for both latency and reliability. Which approach should the solutions architect implement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Amazon Bedrock batch inference to process requests more efficiently."
+        },
+        {
+          "key": "B",
+          "text": "Configure provisioned throughput for Claude Sonnet 4.5 with cross-region inference profiles for traffic distribution."
+        },
+        {
+          "key": "C",
+          "text": "Implement request queuing with Amazon SQS to handle peak loads."
+        },
+        {
+          "key": "D",
+          "text": "Switch from Claude Sonnet 4.5 to Amazon Nova Pro for faster inference times."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Trợ lý xử lý bồi thường AI trên Amazon Bedrock dùng Claude Sonnet 4.5, phục vụ 50.000 người dùng đồng thời vào giờ cao điểm với yêu cầu phản hồi trong vòng 2 giây. Hệ thống đang bị throttling vào giờ cao điểm dù đã có provisioned throughput.\n\nDấu hiệu chính:\n- 50.000 concurrent users → yêu cầu mở rộng quy mô lớn.\n- Thời gian phản hồi 2 giây → SLA độ trễ (latency) nghiêm ngặt.\n- Throttling dù đã bật provisioned throughput → điểm nghẽn về năng lực xử lý (capacity), cần tối ưu thêm.",
+        "correct": "Configure provisioned throughput for Claude Sonnet 4.5 with cross-region inference profiles for traffic distribution.\n\n→ Kết hợp provisioned throughput với cross-region inference profiles giúp phân phối lưu lượng truy cập giữa nhiều AWS Region, vừa giữ nguyên năng lực suy luận của Claude Sonnet 4.5 vừa giảm throttling và đảm bảo SLA độ trễ dưới 2 giây trong giờ cao điểm.",
+        "incorrect": [
+          "❌ A. Use Amazon Bedrock batch inference to process requests more efficiently.\n→ Sai. Batch inference dành cho xử lý ngoại tuyến (offline) bất đồng bộ và trả kết quả về Amazon S3, hoàn toàn không phù hợp cho chatbot/trợ lý thời gian thực.",
+          "❌ C. Implement request queuing with Amazon SQS to handle peak loads.\n→ Sai. Đưa yêu cầu vào hàng đợi Amazon SQS khiến các truy vấn phải xếp hàng chờ đợi, làm tăng độ trễ thay vì giảm, vi phạm SLA 2 giây.",
+          "❌ D. Switch from Claude Sonnet 4.5 to Amazon Nova Pro for faster inference times.\n→ Sai. Đổi mô hình làm thay đổi năng lực xử lý chứ không chỉ tốc độ. Claude Sonnet 4.5 được chọn vì khả năng suy luận; Amazon Nova Pro có thể không đảm bảo chất lượng tương đương cho các hồ sơ bồi thường phức tạp."
+        ],
+        "tips": "Thấy yêu cầu phản hồi nghiêm ngặt (real-time, ví dụ ≤ 2 giây) + lưu lượng lớn bị throttling dù đã có provisioned throughput:\n→ Loại ngay Amazon SQS (xếp hàng tăng latency) và batch inference (offline).\n→ Chọn provisioned throughput kết hợp cross-region inference profiles để phân phối lưu lượng."
+      },
+      "type": "single"
+    },
+    {
+      "number": 8,
+      "status": "Skipped",
+      "stem": "A clinical decision support system built on Amazon Bedrock is recommending clinical trials at significantly lower rates for patients from certain ethnic backgrounds, even when controlling for medical eligibility criteria. The development team has traced this to historical biases in the foundation model's training data. The company must achieve demographic parity within a 5% variance threshold across all ethnic groups before production deployment. Which approach will most effectively address this bias requirement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tune the foundation model on a balanced demographic dataset."
+        },
+        {
+          "key": "B",
+          "text": "Add a disclaimer that AI recommendations may contain bias."
+        },
+        {
+          "key": "C",
+          "text": "Implement random sampling to ensure equal recommendation rates and achieve parity."
+        },
+        {
+          "key": "D",
+          "text": "Use Amazon Bedrock model evaluation to monitor demographic parity metrics and implement guardrails for fairness-aware responses."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Hệ thống hỗ trợ quyết định lâm sàng trên Amazon Bedrock gợi ý thử nghiệm lâm sàng với tỷ lệ thấp hơn đáng kể cho bệnh nhân thuộc một số nhóm sắc tộc dù đã kiểm soát tiêu chí y khoa. Nguyên nhân đến từ thiên lệch lịch sử (historical bias) trong dữ liệu huấn luyện của mô hình nền tảng.\n\nDấu hiệu chính:\n- Tỷ lệ thấp hơn cho một số nhóm → có sự chênh lệch nhân khẩu học (demographic disparity).\n- Thiên lệch lịch sử trong dữ liệu huấn luyện → vấn đề có tính hệ thống.\n- Ngưỡng sai lệch 5% → cần chỉ số công bằng đo lường được (measurable fairness metrics).\n- Trước khi đưa lên production → cần chủ động khắc phục/can thiệp, không chỉ giám sát thụ động.",
+        "correct": "Use Amazon Bedrock model evaluation to monitor demographic parity metrics and implement guardrails for fairness-aware responses.\n\n→ Sử dụng Amazon Bedrock model evaluation để theo dõi định lượng các chỉ số demographic parity (kiểm soát ngưỡng sai lệch 5%), kết hợp Amazon Bedrock Guardrails để thực thi các phản hồi công bằng (fairness-aware responses) trước khi triển khai production.",
+        "incorrect": [
+          "❌ A. Fine-tune the foundation model on a balanced demographic dataset.\n→ Sai. Fine-tuning đòi hỏi chuyên môn ML cao và có thể không loại bỏ hiệu quả các thiên lệch ăn sâu trong foundation model.",
+          "❌ B. Add a disclaimer that AI recommendations may contain bias.\n→ Sai. Thông báo miễn trừ không sửa được thiên lệch mà chỉ cảnh báo người dùng. Các quyết định y tế đòi hỏi sự công bằng thực sự chứ không phải lời cảnh báo về sự thiếu công bằng.",
+          "❌ C. Implement random sampling to ensure equal recommendation rates and achieve parity.\n→ Sai. Lấy mẫu ngẫu nhiên sẽ bỏ qua tiêu chí đủ điều kiện y khoa (medical eligibility), dẫn đến gợi ý thử nghiệm không phù hợp và gây nguy hiểm cho bệnh nhân."
+        ],
+        "tips": "Yêu cầu đạt demographic parity / ngưỡng đo lường công bằng (fairness metrics) trước khi lên production:\n→ Kết hợp Amazon Bedrock model evaluation (đo lường, theo dõi chỉ số) + guardrails (chủ động kiểm soát, đảm bảo phản hồi công bằng)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 9,
+      "status": "Skipped",
+      "stem": "A pharmaceutical company is deploying a drug discovery AI solution on Amazon Bedrock. The system processes proprietary molecular compound data worth billions of dollars. The security team requires that all model invocations be logged with full request and response content, encrypted with customer-managed keys, and traceable to individual researchers for FDA audits. Which combination of controls best meets these security requirements?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Implement custom AWS Lambda logging functions, use client-side encryption, and manage researcher access through API keys."
+        },
+        {
+          "key": "B",
+          "text": "Enable VPC flow logs for network traffic, configure encryption at rest with default settings, and use IAM groups for access control."
+        },
+        {
+          "key": "C",
+          "text": "Enable Amazon Bedrock model invocation logging with Amazon CloudWatch, configure AWS KMS customer-managed keys (CMKs), and use AWS IAM Identity Center for individual permission sets."
+        },
+        {
+          "key": "D",
+          "text": "Use AWS CloudTrail for API logging, enable Amazon S3 server-side encryption with AWS managed keys, and create shared IAM roles for the entire department."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty dược phẩm triển khai AI khám phá thuốc trên Amazon Bedrock, xử lý dữ liệu hợp chất phân tử độc quyền trị giá hàng tỷ USD.\n\nYêu cầu bảo mật phục vụ kiểm toán FDA (FDA audits):\n- Ghi log toàn bộ nội dung request và response của mọi lần gọi mô hình.\n- Mã hóa bằng khóa do khách hàng quản lý (customer-managed keys → AWS KMS CMK, không phải AWS managed).\n- Truy vết được đến từng nhà nghiên cứu cụ thể (individual researchers → cần tích hợp định danh cá nhân).",
+        "correct": "Enable Amazon Bedrock model invocation logging with Amazon CloudWatch, configure AWS KMS customer-managed keys (CMKs), and use AWS IAM Identity Center for individual permission sets.\n\n→ Ba dịch vụ gốc (native) của AWS này đáp ứng trọn vẹn yêu cầu với công sức triển khai tối thiểu: Bedrock model invocation logging lưu đầy đủ prompts và responses (vào CloudWatch), AWS KMS CMKs trao toàn quyền kiểm soát mã hóa cho khách hàng, và AWS IAM Identity Center (trước đây là AWS SSO) giúp truy vết chính xác hành động tới từng nhà nghiên cứu cá nhân.",
+        "incorrect": [
+          "❌ A. Implement custom AWS Lambda logging functions, use client-side encryption, and manage researcher access through API keys.\n→ Sai. Xây dựng hàm AWS Lambda tùy chỉnh làm tăng chi phí vận hành (operational overhead), và API keys không thể truy vết rõ ràng đến danh tính từng cá nhân cho kiểm toán FDA.",
+          "❌ B. Enable VPC flow logs for network traffic, configure encryption at rest with default settings, and use IAM groups for access control.\n→ Sai. VPC flow logs chỉ ghi nhận lưu lượng mạng (network traffic), không ghi lại input hay output của mô hình. Mã hóa mặc định sử dụng AWS managed keys nên không đạt yêu cầu CMK.",
+          "❌ D. Use AWS CloudTrail for API logging, enable Amazon S3 server-side encryption with AWS managed keys, and create shared IAM roles for the entire department.\n→ Sai. AWS managed keys không cung cấp quyền kiểm soát khóa cho khách hàng. AWS CloudTrail chỉ ghi log các cuộc gọi API chứ không lưu đầy đủ nội dung prompt/response của mô hình, và shared IAM roles không truy vết được từng cá nhân."
+        ],
+        "tips": "Bộ ba kiểm soát tuân thủ & kiểm toán AI trên Amazon Bedrock:\n- Nội dung request/response đầy đủ → Bedrock model invocation logging (Amazon CloudWatch).\n- Mã hóa do khách hàng kiểm soát → AWS KMS CMK.\n- Truy vết danh tính từng cá nhân → AWS IAM Identity Center."
+      },
+      "type": "single"
+    },
+    {
+      "number": 10,
+      "status": "Skipped",
+      "stem": "A company wants to build an AI assistant that can analyze uploaded insurance documents, query their customer database, and calculate premium adjustments. The system needs to handle multiple tools, maintain conversation context, and integrate with existing REST APIs. The development team has limited ML expertise and wants to minimize custom code. Which Amazon Bedrock feature best enables this multi-tool orchestration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Amazon Bedrock Knowledge Bases with multiple data sources."
+        },
+        {
+          "key": "B",
+          "text": "Implement prompt chaining with separate Amazon Bedrock API calls for each tool."
+        },
+        {
+          "key": "C",
+          "text": "Build a custom orchestration layer using AWS Step Functions and AWS Lambda."
+        },
+        {
+          "key": "D",
+          "text": "Deploy Amazon Bedrock Agents with action groups connected to AWS Lambda functions."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Xây dựng trợ lý AI có thể phân tích tài liệu bảo hiểm được tải lên, truy vấn cơ sở dữ liệu khách hàng và tính toán điều chỉnh phí bảo hiểm. Đội ngũ có ít kinh nghiệm ML và muốn tối thiểu hóa mã tùy chỉnh.\n\nYêu cầu chính:\n- Điều phối nhiều công cụ (multiple tools).\n- Duy trì ngữ cảnh hội thoại (stateful interactions).\n- Tích hợp với các REST APIs hiện có (external system connections).\n- Tối thiểu hóa custom code → cần cơ chế điều phối được quản lý (managed orchestration).",
+        "correct": "Deploy Amazon Bedrock Agents with action groups connected to AWS Lambda functions.\n\n→ Amazon Bedrock Agents với action groups được thiết kế chuyên biệt cho điều phối đa công cụ (multi-tool orchestration): tự quản lý tương tác có trạng thái (stateful interactions/duy trì ngữ cảnh hội thoại) và gọi các AWS Lambda functions để kết nối REST APIs, truy vấn cơ sở dữ liệu hay thực hiện tính toán với lượng code tùy chỉnh tối thiểu.",
+        "incorrect": [
+          "❌ A. Use Amazon Bedrock Knowledge Bases with multiple data sources.\n→ Sai. Amazon Bedrock Knowledge Bases chỉ phục vụ truy xuất tài liệu theo mô hình RAG, không điều phối việc gọi công cụ (tool calling) hay tích hợp REST APIs.",
+          "❌ B. Implement prompt chaining with separate Amazon Bedrock API calls for each tool.\n→ Sai. Prompt chaining buộc phải tự viết mã điều phối thủ công và dễ làm mất ngữ cảnh hội thoại giữa các lần gọi API.",
+          "❌ C. Build a custom orchestration layer using AWS Step Functions and AWS Lambda.\n→ Sai. AWS Step Functions mạnh mẽ nhưng đòi hỏi phải tự xây dựng logic điều phối tùy chỉnh, đi ngược lại yêu cầu tối thiểu hóa công sức phát triển và custom code."
+        ],
+        "tips": "Thấy từ khóa: nhiều công cụ (multi-tool) + duy trì ngữ cảnh hội thoại (stateful interactions) + tích hợp REST APIs + tối thiểu custom code:\n→ Amazon Bedrock Agents với action groups (kết nối AWS Lambda)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 11,
+      "status": "Skipped",
+      "stem": "A company built a model to predict customer churn. The model correctly identifies 95% of customers who will churn, but it also incorrectly flags many customers who won't actually leave. Which metric measures how many of the model's churn predictions were actually correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recall"
+        },
+        {
+          "key": "B",
+          "text": "Accuracy"
+        },
+        {
+          "key": "C",
+          "text": "F1 score"
+        },
+        {
+          "key": "D",
+          "text": "Precision"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty xây dựng mô hình dự đoán khách hàng rời bỏ (customer churn). Mô hình nhận diện đúng 95% khách hàng thực sự rời bỏ (Recall cao), nhưng cũng gắn cờ nhầm nhiều khách hàng không rời bỏ (nhiều false positives).\n\nCâu hỏi: Chỉ số (metric) nào đo lường tỷ lệ các dự đoán churn của mô hình là thực sự chính xác?",
+        "correct": "Precision\n\n→ Precision trả lời câu hỏi: \"Trong tất cả các khách hàng mà mô hình dự đoán sẽ churn, có bao nhiêu người thực sự churn?\" Công thức: Precision = True Positives / (True Positives + False Positives). Recall cao nhưng Precision thấp đồng nghĩa với việc có nhiều cảnh báo giả (false alarms).",
+        "incorrect": [
+          "❌ A. Recall\n→ Sai. Recall đo lường tỷ lệ các trường hợp churn thực tế mà mô hình đã bắt được (đề bài đã nêu rõ là 95%).",
+          "❌ B. Accuracy\n→ Sai. Accuracy đo lường độ chính xác tổng thể (overall correctness), không phân biệt giữa false positives và false negatives.",
+          "❌ C. F1 score\n→ Sai. F1 score kết hợp cả Precision và Recall, nhưng câu hỏi chỉ hỏi cụ thể về độ chính xác của các dự đoán dương tính (prediction correctness)."
+        ],
+        "tips": "Precision = chất lượng dự đoán dương tính (trong số những ca dự đoán churn, bao nhiêu ca đúng thực tế?). Công thức: TP / (TP + FP).\n\nRecall = độ bao phủ các ca dương tính thực tế (bắt được bao nhiêu % trong tổng số ca churn thật?)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 12,
+      "status": "Skipped",
+      "stem": "A company wants to prevent users from asking a chatbot about competitors' products. The chatbot uses Amazon Bedrock. Which Amazon Bedrock feature should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Model Customization"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Bedrock Guardrails"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Bedrock Agents"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Bedrock Knowledge Bases"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn ngăn người dùng hỏi chatbot về sản phẩm của đối thủ cạnh tranh (competitors' products). Chatbot chạy trên Amazon Bedrock.\n\nTừ khóa: Ngăn chặn chủ đề nhất định (prevent certain topics / denied topic) → lọc nội dung (content filtering) bằng tính năng native của Bedrock.",
+        "correct": "Amazon Bedrock Guardrails\n\n→ Amazon Bedrock Guardrails thực hiện lọc nội dung (content filtering), cho phép cấu hình các chủ đề bị cấm (denied topics) như sản phẩm của đối thủ để chặn các câu hỏi/phản hồi không mong muốn.",
+        "incorrect": [
+          "❌ A. Amazon Bedrock Model Customization\n→ Sai. Model Customization thay đổi hành vi mô hình thông qua huấn luyện; cách này tốn kém hơn và không đảm bảo chặn được các chủ đề cụ thể.",
+          "❌ C. Amazon Bedrock Agents\n→ Sai. Agents điều phối các tác vụ nhiều bước (multi-step tasks), không chuyên dùng để lọc nội dung.",
+          "❌ D. Amazon Bedrock Knowledge Bases\n→ Sai. Knowledge Bases bổ sung nguồn thông tin/tri thức cho mô hình, không có chức năng chặn chủ đề."
+        ],
+        "tips": "Ngăn chặn chủ đề cụ thể / lọc nội dung (prevent topics / denied topics / content filtering) trên Bedrock → Amazon Bedrock Guardrails."
+      },
+      "type": "single"
+    },
+    {
+      "number": 13,
+      "status": "Skipped",
+      "stem": "A company wants its AI chatbot to generate more creative and varied responses. Which inference parameter should the company increase?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Max tokens"
+        },
+        {
+          "key": "B",
+          "text": "Stop sequences"
+        },
+        {
+          "key": "C",
+          "text": "Top-K with a lower value"
+        },
+        {
+          "key": "D",
+          "text": "Temperature"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn chatbot AI tạo ra các phản hồi sáng tạo hơn (more creative) và đa dạng hơn (varied responses).\n\nTừ khóa: Tăng tính ngẫu nhiên (randomness), ít mang tính tất định (less deterministic) → điều chỉnh tham số suy luận (inference parameter) như Temperature hoặc Top-P.",
+        "correct": "Temperature\n\n→ Tăng Temperature làm tăng tính ngẫu nhiên trong quá trình lựa chọn token đầu ra của mô hình, giúp câu trả lời trở nên sáng tạo và đa dạng hơn.",
+        "incorrect": [
+          "❌ A. Max tokens\n→ Sai. Max tokens kiểm soát độ dài phản hồi (response length), không ảnh hưởng đến độ sáng tạo.",
+          "❌ B. Stop sequences\n→ Sai. Stop sequences báo cho mô hình biết khi nào cần dừng tạo văn bản, không tác động đến tính sáng tạo.",
+          "❌ C. Top-K with a lower value\n→ Sai. Giảm giá trị Top-K sẽ thu hẹp các lựa chọn token, khiến phản hồi ít đa dạng hơn."
+        ],
+        "tips": "Cần phản hồi sáng tạo và đa dạng hơn (creative & varied / more randomness) → tăng Temperature (hoặc Top-P).\n\nMax tokens = độ dài đầu ra. Stop sequences = điều kiện dừng. Top-K thấp = giảm lựa chọn, ít đa dạng."
+      },
+      "type": "single"
+    },
+    {
+      "number": 14,
+      "status": "Skipped",
+      "stem": "A company is using a large language model to answer questions about its products. The model sometimes provides confident answers that contain incorrect information. What is this behavior called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Overfitting"
+        },
+        {
+          "key": "B",
+          "text": "Hallucinations"
+        },
+        {
+          "key": "C",
+          "text": "Bias"
+        },
+        {
+          "key": "D",
+          "text": "Underfitting"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty dùng LLM để trả lời câu hỏi về sản phẩm. Mô hình đôi khi đưa ra câu trả lời rất tự tin (confident) nhưng chứa thông tin sai lệch (incorrect information), không dựa trên sự thật.\n\nCâu hỏi: Hiện tượng/hành vi này được gọi là gì?",
+        "correct": "Hallucinations\n\n→ Hallucination (ảo giác AI) là định nghĩa chuẩn cho việc mô hình tạo ra thông tin nghe có vẻ hợp lý và tự tin nhưng hoàn toàn sai sự thật (plausible-sounding but non-factual/false). LLM không thực sự \"biết\" sự thật mà chỉ dự đoán token tiếp theo có xác suất cao nhất; hiện tượng này phổ biến trong GenAI và cần các biện pháp giảm thiểu như RAG.",
+        "incorrect": [
+          "❌ A. Overfitting\n→ Sai. Overfitting xảy ra khi mô hình ghi nhớ dữ liệu huấn luyện (memorized training data) và hoạt động kém trên dữ liệu mới.",
+          "❌ C. Bias\n→ Sai. Bias (thiên vị) là khi mô hình đối xử bất công với một số nhóm hoặc kết quả nhất định.",
+          "❌ D. Underfitting\n→ Sai. Underfitting xảy ra khi mô hình không học đủ từ dữ liệu huấn luyện nên hoạt động kém trong mọi ngữ cảnh."
+        ],
+        "tips": "Trả lời tự tin nhưng sai sự thật (confident but incorrect) → Hallucination (giảm thiểu bằng RAG / grounding)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 15,
+      "status": "Skipped",
+      "stem": "A company wants to build a chatbot that answers questions using information from the company's internal documents stored in Amazon S3. Which approach should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Retrieval-Augmented Generation (RAG)"
+        },
+        {
+          "key": "B",
+          "text": "Transfer learning"
+        },
+        {
+          "key": "C",
+          "text": "Model fine-tuning"
+        },
+        {
+          "key": "D",
+          "text": "Prompt engineering"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn xây dựng chatbot trả lời câu hỏi dựa trên thông tin từ tài liệu nội bộ (internal documents) được lưu trữ trong Amazon S3.\n\nTừ khóa: Trả lời từ tài liệu (answer from documents) → cần truy xuất (retrieval) dữ liệu nội bộ tại thời điểm truy vấn.",
+        "correct": "Retrieval-Augmented Generation (RAG)\n\n→ RAG truy xuất các tài liệu liên quan tại thời điểm người dùng đặt câu hỏi (at query time) và đưa ngữ cảnh đó vào prompt để mô hình trả lời chính xác dựa trên tài liệu nội bộ.",
+        "incorrect": [
+          "❌ B. Transfer learning\n→ Sai. Transfer learning điều chỉnh một mô hình đã huấn luyện cho một tác vụ sang tác vụ khác, không truy xuất tài liệu hay tăng độ chính xác từ tài liệu nội bộ.",
+          "❌ C. Model fine-tuning\n→ Sai. Fine-tuning thay đổi trọng số mô hình (model weights), tốn kém và không truy xuất động (dynamically pull) thông tin từ tài liệu S3.",
+          "❌ D. Prompt engineering\n→ Sai. Prompt engineering chỉ cải thiện cách đặt câu hỏi, không kết nối được với kho lưu trữ tài liệu."
+        ],
+        "tips": "Trả lời câu hỏi từ tài liệu nội bộ / lưu trữ trên Amazon S3 (query-time retrieval) → Retrieval-Augmented Generation (RAG)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 16,
+      "status": "Skipped",
+      "stem": "A company needs to ensure that prompts and responses from Amazon Bedrock are logged for compliance audits. Which feature should the company enable for this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Config"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Bedrock Model Invocation Logging"
+        },
+        {
+          "key": "C",
+          "text": "Amazon CloudWatch metrics"
+        },
+        {
+          "key": "D",
+          "text": "AWS CloudTrail"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty cần ghi log toàn bộ prompt và phản hồi (prompts and responses) từ Amazon Bedrock phục vụ kiểm toán tuân thủ (compliance audits).\n\nTừ khóa: Ghi log nội dung gọi mô hình (model invocation content logging) bằng tính năng native của Bedrock.",
+        "correct": "Amazon Bedrock Model Invocation Logging\n\n→ Model Invocation Logging ghi lại đầy đủ nội dung các prompt gửi đi và phản hồi nhận về từ Amazon Bedrock, rồi gửi log tới Amazon CloudWatch Logs hoặc Amazon S3. Đây là dữ liệu thiết yếu đáp ứng yêu cầu kiểm toán và tuân thủ.",
+        "incorrect": [
+          "❌ A. AWS Config\n→ Sai. AWS Config theo dõi danh mục tài nguyên (inventory) và thay đổi cấu hình tài nguyên, không theo dõi tương tác với mô hình.",
+          "❌ C. Amazon CloudWatch metrics\n→ Sai. CloudWatch metrics hiển thị số liệu đếm và hiệu năng (counts & performance), không hiển thị nội dung prompt/response.",
+          "❌ D. AWS CloudTrail\n→ Sai. CloudTrail ghi lại các lệnh gọi API (API calls) tới AWS, nhưng không lưu nội dung prompt và phản hồi bên trong các lần gọi mô hình."
+        ],
+        "tips": "Cần ghi log nội dung prompt & response trên Bedrock (compliance/audit) → bật Amazon Bedrock Model Invocation Logging (đích đến: CloudWatch Logs hoặc Amazon S3).\n\nCloudTrail chỉ ghi API call, không ghi nội dung prompt/response."
+      },
+      "type": "single"
+    },
+    {
+      "number": 17,
+      "status": "Skipped",
+      "stem": "A company is concerned that customer data sent to Amazon Bedrock might be used to train foundation models. Which statement is true about how Amazon Bedrock handles customer data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Customer inputs and outputs are not used to train Amazon Bedrock base models."
+        },
+        {
+          "key": "B",
+          "text": "Customer data is shared with third-party model providers for training."
+        },
+        {
+          "key": "C",
+          "text": "Customer data is used to improve models unless the customer opts out."
+        },
+        {
+          "key": "D",
+          "text": "Customer data is anonymized and used for model training."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty lo ngại dữ liệu khách hàng gửi tới Amazon Bedrock có thể bị dùng để huấn luyện các mô hình nền tảng (foundation models).\n\nCâu hỏi: Chính sách xử lý dữ liệu khách hàng (data usage policy) nào của Amazon Bedrock là đúng?",
+        "correct": "Customer inputs and outputs are not used to train Amazon Bedrock base models.\n\n→ Theo tài liệu chính sách của AWS, Amazon Bedrock cam kết rõ ràng rằng dữ liệu đầu vào và đầu ra của khách hàng không bao giờ được sử dụng để huấn luyện các base models. Dữ liệu được mã hóa cả khi truyền tải (in transit) và khi lưu trữ (at rest), đảm bảo tính riêng tư.",
+        "incorrect": [
+          "❌ B. Customer data is shared with third-party model providers for training.\n→ Sai. Dữ liệu khách hàng tuyệt đối không được chia sẻ cho các nhà cung cấp mô hình bên thứ ba.",
+          "❌ C. Customer data is used to improve models unless the customer opts out.\n→ Sai. Không có cơ chế opt-out vì dữ liệu ngay từ đầu đã không được dùng để huấn luyện.",
+          "❌ D. Customer data is anonymized and used for model training.\n→ Sai. AWS không ẩn danh hóa dữ liệu khách hàng để đem đi huấn luyện mô hình."
+        ],
+        "tips": "Chính sách bảo mật cốt lõi của Amazon Bedrock: Dữ liệu đầu vào/đầu ra (inputs & outputs) KHÔNG bao giờ được dùng để train base models và KHÔNG chia sẻ cho bên thứ ba; luôn được mã hóa in transit & at rest."
+      },
+      "type": "single"
+    },
+    {
+      "number": 18,
+      "status": "Skipped",
+      "stem": "A company is building a loan approval model, and testing shows that the model approves loans at different rates for different demographic groups, even when all other factors are equal. What type of issue does this represent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Overfitting"
+        },
+        {
+          "key": "B",
+          "text": "Bias"
+        },
+        {
+          "key": "C",
+          "text": "Hallucination"
+        },
+        {
+          "key": "D",
+          "text": "Underfitting"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Mô hình phê duyệt khoản vay (loan approval model) duyệt vay với tỷ lệ khác nhau giữa các nhóm nhân khẩu học (demographic groups), dù mọi yếu tố khác đều như nhau (all other factors equal).\n\nTừ khóa: Đối xử không công bằng (unequal treatment) dựa trên đặc điểm nhân khẩu học được bảo vệ.",
+        "correct": "Bias\n\n→ Bias (thiên vị) xảy ra khi mô hình đối xử bất công với một số nhóm nhất định. Nguyên nhân có thể từ dữ liệu huấn luyện bị thiên vị hoặc thiết kế mô hình, và cần được phát hiện, giảm thiểu trước khi triển khai. Công cụ phù hợp nhất để phát hiện bias là Amazon SageMaker Clarify (ngoài ra còn có Model Monitor, nhưng Clarify là lựa chọn lý tưởng).",
+        "incorrect": [
+          "❌ A. Overfitting\n→ Sai. Overfitting là khả năng khái quát hóa kém trên dữ liệu mới, không phải đối xử bất công.",
+          "❌ C. Hallucination\n→ Sai. Hallucination là tự tin tạo ra thông tin sai sự thật, không phải phân biệt đối xử.",
+          "❌ D. Underfitting\n→ Sai. Underfitting nghĩa là mô hình không học được các mẫu (patterns) trong dữ liệu, chứ không phải học các mẫu thiên vị."
+        ],
+        "tips": "Đối xử khác biệt / bất công giữa các nhóm nhân khẩu học (unequal treatment across demographic groups) → Bias.\n\nCông cụ phát hiện bias lý tưởng trên AWS → Amazon SageMaker Clarify."
+      },
+      "type": "single"
+    },
+    {
+      "number": 19,
+      "status": "Skipped",
+      "stem": "A company wants to keep all traffic to Amazon Bedrock within the AWS network without traversing the public internet. Which AWS feature should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Direct Connect"
+        },
+        {
+          "key": "B",
+          "text": "VPC endpoint using AWS PrivateLink"
+        },
+        {
+          "key": "C",
+          "text": "Internet Gateway"
+        },
+        {
+          "key": "D",
+          "text": "NAT Gateway"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn giữ toàn bộ lưu lượng truy cập tới Amazon Bedrock bên trong mạng AWS (within the AWS network) và không đi qua internet công cộng (no traversing the public internet).\n\nTừ khóa: Kết nối riêng tư (private connectivity) từ VPC tới dịch vụ AWS → cần private endpoint.",
+        "correct": "VPC endpoint using AWS PrivateLink\n\n→ AWS PrivateLink là công nghệ tạo các VPC interface endpoints, cung cấp kết nối riêng tư tới các dịch vụ AWS như Amazon Bedrock. Lưu lượng hoàn toàn đi trên hạ tầng mạng xương sống (backbone) của AWS, không cần địa chỉ IP công cộng hay định tuyến qua internet.",
+        "incorrect": [
+          "❌ A. AWS Direct Connect\n→ Sai. Direct Connect tạo kết nối riêng tư tới AWS, nhưng không tự giải quyết bài toán định tuyến endpoint riêng tư tới Bedrock bên trong VPC.",
+          "❌ C. Internet Gateway\n→ Sai. Internet Gateway trực tiếp cung cấp truy cập internet công cộng cho tài nguyên trong VPC.",
+          "❌ D. NAT Gateway\n→ Sai. NAT Gateway định tuyến lưu lượng từ private subnet đi ra internet công cộng."
+        ],
+        "tips": "Truy cập Amazon Bedrock riêng tư từ trong VPC, không đi qua public internet → VPC endpoint (interface endpoint) sử dụng AWS PrivateLink."
+      },
+      "type": "single"
+    },
+    {
+      "number": 20,
+      "status": "Skipped",
+      "stem": "A company wants to extract text from scanned invoices and identify the vendor name, the invoice number, and the total amount. Which AWS service should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Transcribe"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Textract"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn trích xuất văn bản từ hóa đơn quét (scanned invoices) và xác định các trường cụ thể như tên nhà cung cấp (vendor name), số hóa đơn (invoice number), và tổng tiền (total amount).\n\nTừ khóa: OCR + hiểu biểu mẫu/cấu trúc tài liệu (form understanding & structured document processing).",
+        "correct": "Amazon Textract\n\n→ Amazon Textract trích xuất văn bản từ tài liệu quét và hiểu cả biểu mẫu (forms) lẫn bảng biểu (tables), không chỉ là OCR thô. Nó tự động nhận diện các cặp khóa-giá trị (key-value pairs) như \"Invoice Number: 12345\".",
+        "incorrect": [
+          "❌ A. Amazon Transcribe\n→ Sai. Transcribe chuyển đổi giọng nói thành văn bản (speech-to-text), không làm việc với tài liệu.",
+          "❌ C. Amazon Rekognition\n→ Sai. Rekognition phân tích hình ảnh để nhận diện đối tượng, khuôn mặt và bối cảnh (objects, faces, scenes), không chuyên trích xuất văn bản từ tài liệu.",
+          "❌ D. Amazon Comprehend\n→ Sai. Comprehend phân tích văn bản có sẵn (cảm xúc, thực thể - sentiment & entities), không trích xuất văn bản từ hình ảnh/tài liệu quét."
+        ],
+        "tips": "Trích xuất văn bản / biểu mẫu / bảng từ tài liệu quét (invoices, forms, tables) → Amazon Textract.\n\nPhân tích hình ảnh (vật thể, khuôn mặt) → Amazon Rekognition.\n\nChuyển giọng nói thành văn bản → Amazon Transcribe."
+      },
+      "type": "single"
+    },
+    {
+      "number": 21,
+      "status": "Skipped",
+      "stem": "A company has thousands of customer support call recordings and wants to convert them to text so they can analyze common complaints. Which AWS service should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Transcribe"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty có hàng nghìn bản ghi âm cuộc gọi hỗ trợ khách hàng (call recordings - dữ liệu âm thanh) và muốn chuyển đổi sang văn bản (convert to text - speech-to-text) để phân tích các khiếu nại phổ biến.\n\nTừ khóa: call recordings (audio files), convert to text (speech-to-text), transcription trước khi phân tích.\n\nCâu hỏi: Công ty nên sử dụng dịch vụ AWS nào?",
+        "correct": "Amazon Transcribe\n\n→ Amazon Transcribe là dịch vụ chuyển giọng nói thành văn bản (speech-to-text). Dịch vụ này hỗ trợ cả file âm thanh và video, nhiều ngôn ngữ khác nhau và thậm chí có thể phân biệt các người nói khác nhau trong cuộc hội thoại.",
+        "incorrect": [
+          "❌ A. Amazon Comprehend\n→ Sai. Amazon Comprehend phân tích văn bản để tìm cảm xúc (sentiment) và thực thể (entities), không có chức năng chuyển đổi âm thanh thành văn bản (transcribe).",
+          "❌ C. Amazon Polly\n→ Sai. Amazon Polly làm điều ngược lại: chuyển văn bản thành giọng nói (text-to-speech), không phải chuyển giọng nói thành văn bản.",
+          "❌ D. Amazon Translate\n→ Sai. Amazon Translate dịch văn bản giữa các ngôn ngữ và không xử lý trực tiếp file âm thanh."
+        ],
+        "tips": "Ghi nhớ nhanh để tránh nhầm lẫn:\n- Speech-to-text (giọng nói → văn bản) → Amazon Transcribe.\n- Text-to-speech (văn bản → giọng nói) → Amazon Polly.\n- Dịch văn bản giữa các ngôn ngữ → Amazon Translate.\n- Phân tích cảm xúc/thực thể từ văn bản → Amazon Comprehend."
+      },
+      "type": "single"
+    },
+    {
+      "number": 22,
+      "status": "Skipped",
+      "stem": "A data science team trained a machine learning model to detect fraudulent transactions. The model scores 99% accuracy on the training data, but only 58% accuracy when tested on new transactions it has not seen before. What is this problem called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Underfitting"
+        },
+        {
+          "key": "B",
+          "text": "Overfitting"
+        },
+        {
+          "key": "C",
+          "text": "Hallucination"
+        },
+        {
+          "key": "D",
+          "text": "Data drift"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Nhóm khoa học dữ liệu huấn luyện mô hình ML phát hiện gian lận đạt 99% độ chính xác trên dữ liệu huấn luyện (training data), nhưng chỉ đạt 58% trên dữ liệu mới chưa từng thấy (validation/test data).\n\nTừ khóa: 99% training accuracy, 58% new data accuracy, khoảng cách lớn giữa dữ liệu huấn luyện và kiểm thử (không tổng quát hóa được).\n\nCâu hỏi: Vấn đề này được gọi là gì?",
+        "correct": "Overfitting\n\n→ Overfitting (quá khớp) xảy ra khi mô hình học thuộc lòng dữ liệu huấn luyện thay vì học các mẫu tổng quát, dẫn đến hiệu suất rất cao trên dữ liệu train nhưng kém trên dữ liệu mới — giống như học sinh học thuộc đáp án đề luyện tập nhưng không giải được bài mới khi đi thi. Cách khắc phục gồm regularization, early stopping và dùng dữ liệu huấn luyện đa dạng hơn.",
+        "incorrect": [
+          "❌ A. Underfitting\n→ Sai. Underfitting (chưa khớp) là vấn đề ngược lại: mô hình hoạt động kém trên cả dữ liệu huấn luyện lẫn dữ liệu mới vì chưa học đủ mẫu.",
+          "❌ C. Hallucination\n→ Sai. Hallucination (ảo giác) là thuật ngữ của Generative AI chỉ việc mô hình tạo ra thông tin sai lệch nhưng nghe rất tự tin, không liên quan đến khoảng cách train/test này.",
+          "❌ D. Data drift\n→ Sai. Data drift xảy ra khi phân phối dữ liệu thay đổi theo thời gian sau khi triển khai (post-deployment). Vấn đề trong câu hỏi xuất hiện ngay trong giai đoạn kiểm thử ban đầu."
+        ],
+        "tips": "Rất tốt trên training data + rất tệ trên dữ liệu mới/validation → Overfitting (cách sửa: regularization, early stopping, thêm dữ liệu đa dạng).\nKém trên cả training và new data → Underfitting.\nGiảm hiệu suất sau khi deploy do dữ liệu thực tế thay đổi theo thời gian → Data drift."
+      },
+      "type": "single"
+    },
+    {
+      "number": 23,
+      "status": "Skipped",
+      "stem": "A startup wants to build an AI-powered chatbot using foundation models. They do not want to manage any infrastructure or train their own models. They just need access to multiple foundation models from different providers through a single API. Which AWS service should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Lex"
+        },
+        {
+          "key": "B",
+          "text": "Amazon SageMaker AI"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Q"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Bedrock"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Một startup muốn xây dựng chatbot AI dùng foundation models (FMs), không muốn quản lý hạ tầng hay tự huấn luyện mô hình, chỉ cần truy cập nhiều FM từ các nhà cung cấp khác nhau qua một API duy nhất.\n\nTừ khóa: foundation models, no infrastructure management (fully managed/serverless), multiple providers through a single API.\n\nCâu hỏi: Họ nên dùng dịch vụ AWS nào?",
+        "correct": "Amazon Bedrock\n\n→ Amazon Bedrock cung cấp quyền truy cập serverless tới các foundation models từ nhiều nhà cung cấp như Anthropic, Meta, Mistral, Amazon và các bên khác thông qua một API duy nhất. Không cần quản lý hạ tầng và không cần tự huấn luyện mô hình.",
+        "incorrect": [
+          "❌ A. Amazon Lex\n→ Sai. Amazon Lex chuyên dùng để xây dựng giao diện chatbot hội thoại, không cung cấp quyền truy cập nhiều foundation models từ các nhà cung cấp khác nhau.",
+          "❌ B. Amazon SageMaker AI\n→ Sai. Amazon SageMaker AI dành cho việc xây dựng, huấn luyện và triển khai mô hình ML riêng, đòi hỏi nhiều kiến thức về hạ tầng và chuyên môn ML hơn nhu cầu của startup này.",
+          "❌ C. Amazon Q\n→ Sai. Amazon Q là trợ lý AI (AI assistant) phục vụ cho các tác vụ doanh nghiệp hoặc lập trình viên, không phải nền tảng cung cấp API truy cập nhiều foundation models."
+        ],
+        "tips": "Thấy cụm từ: foundation models + multiple providers + single API + serverless/fully managed (không quản lý hạ tầng) → Amazon Bedrock."
+      },
+      "type": "single"
+    },
+    {
+      "number": 24,
+      "status": "Skipped",
+      "stem": "A developer is building a customer support bot using a foundation model. To improve response accuracy, the developer includes three examples of ideal question and answer pairs in the prompt before asking the model to respond to a new customer question. What is this prompting technique called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tuning"
+        },
+        {
+          "key": "B",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "C",
+          "text": "Few-shot prompting"
+        },
+        {
+          "key": "D",
+          "text": "Chain-of-thought prompting"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Lập trình viên xây dựng bot hỗ trợ khách hàng bằng FM và đưa thêm 3 cặp câu hỏi – trả lời mẫu lý tưởng vào trong prompt trước khi đặt câu hỏi mới để tăng độ chính xác và định hướng câu trả lời.\n\nTừ khóa: three examples included in the prompt, improve response accuracy, guide output format.\n\nCâu hỏi: Kỹ thuật prompting này gọi là gì?",
+        "correct": "Few-shot prompting\n\n→ Few-shot prompting là việc cung cấp một vài ví dụ mẫu (từ 2 ví dụ trở lên) ngay trong prompt để định hướng cách mô hình trả lời. Zero-shot là không có ví dụ, one-shot là 1 ví dụ, còn few-shot là từ 2 ví dụ trở lên (càng thêm ví dụ phù hợp thì mô hình thường hiểu yêu cầu tốt hơn, đến một giới hạn nhất định).",
+        "incorrect": [
+          "❌ A. Fine-tuning\n→ Sai. Fine-tuning là huấn luyện lại hoặc điều chỉnh các trọng số toán học bên trong mô hình bằng dữ liệu mới, hoàn toàn khác với việc chỉ thêm ví dụ vào prompt.",
+          "❌ B. Reinforcement learning\n→ Sai. Reinforcement learning (học tăng cường) là kỹ thuật huấn luyện mô hình học từ phần thưởng và hình phạt (rewards/penalties) khi tương tác với môi trường, không phải kỹ thuật prompting.",
+          "❌ D. Chain-of-thought prompting\n→ Sai. Chain-of-thought prompting yêu cầu mô hình trình bày từng bước suy luận (reasoning steps), không phải kỹ thuật cung cấp các cặp ví dụ hỏi – đáp mẫu."
+        ],
+        "tips": "Cách nhớ nhanh:\n- Ví dụ nằm ngay trong prompt: 0 ví dụ = Zero-shot, 1 ví dụ = One-shot, ≥2 ví dụ = Few-shot prompting.\n- Huấn luyện lại trọng số mô hình = Fine-tuning.\n- Yêu cầu mô hình giải thích từng bước suy luận = Chain-of-thought prompting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 25,
+      "status": "Skipped",
+      "stem": "An e-commerce company receives thousands of product reviews daily. They want to automatically determine whether each review expresses a positive, negative, or neutral opinion about the products. Which AWS service should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Personalize"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Kendra"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Rekognition"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty thương mại điện tử nhận hàng nghìn đánh giá sản phẩm (text data) mỗi ngày và muốn tự động phân loại cảm xúc tích cực (positive), tiêu cực (negative) hoặc trung lập (neutral).\n\nTừ khóa: product reviews (text), positive/negative/neutral (sentiment classification), managed service.\n\nCâu hỏi: Công ty nên dùng dịch vụ AWS nào?",
+        "correct": "Amazon Comprehend\n\n→ Amazon Comprehend là dịch vụ xử lý ngôn ngữ tự nhiên (NLP) được quản lý hoàn toàn của AWS. Dịch vụ này phân tích văn bản để xác định cảm xúc (sentiment), thực thể (entities), cụm từ khóa (key phrases) và phát hiện ngôn ngữ — chỉ cần gửi văn bản vào là nhận được kết quả sentiment.",
+        "incorrect": [
+          "❌ A. Amazon Personalize\n→ Sai. Amazon Personalize xây dựng hệ thống gợi ý (recommendation systems) sản phẩm dựa trên hành vi người dùng, không phân tích cảm xúc đánh giá.",
+          "❌ B. Amazon Kendra\n→ Sai. Amazon Kendra là dịch vụ tìm kiếm thông minh (intelligent search) giúp tìm thông tin trong tài liệu, không phải để phân loại cảm xúc.",
+          "❌ D. Amazon Rekognition\n→ Sai. Amazon Rekognition phân tích hình ảnh và video (nhận diện khuôn mặt, vật thể, bối cảnh), không xử lý văn bản."
+        ],
+        "tips": "Phân tích văn bản tìm cảm xúc (sentiment: positive/negative/neutral), entities, key phrases → luôn nghĩ tới Amazon Comprehend."
+      },
+      "type": "single"
+    },
+    {
+      "number": 26,
+      "status": "Skipped",
+      "stem": "A company is building an AI assistant that needs to look up customer records in a database, check order status through an API, and send confirmation emails all within a single conversation. The team wants to minimize custom orchestration code. Which Amazon Bedrock feature should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Guardrails"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Bedrock Agents"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Bedrock Knowledge Bases"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Bedrock Model Evaluation"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty xây dựng trợ lý AI cần tra cứu cơ sở dữ liệu khách hàng, kiểm tra trạng thái đơn hàng qua API và gửi email xác nhận trong cùng một cuộc hội thoại, đồng thời giảm thiểu code điều phối tự viết.\n\nTừ khóa: multiple tools (DB, API, email), single conversation (giữ ngữ cảnh qua nhiều hành động), minimize custom orchestration code.\n\nCâu hỏi: Nên dùng tính năng nào của Amazon Bedrock?",
+        "correct": "Amazon Bedrock Agents\n\n→ Amazon Bedrock Agents có thể điều phối nhiều công cụ thông qua action groups. Mỗi action group kết nối tới một hàm AWS Lambda xử lý một tác vụ cụ thể (truy vấn database, gọi API, gửi email). Agent tự quyết định khi nào và cách dùng từng công cụ trong suốt cuộc hội thoại.",
+        "incorrect": [
+          "❌ A. Amazon Bedrock Guardrails\n→ Sai. Guardrails áp đặt các chính sách an toàn và lọc nội dung đầu vào/đầu ra của mô hình, không điều phối việc gọi tool.",
+          "❌ C. Amazon Bedrock Knowledge Bases\n→ Sai. Knowledge Bases dùng cho RAG (Retrieval-Augmented Generation) để truy xuất thông tin từ tài liệu nhằm bổ sung ngữ cảnh, không dùng để điều phối nhiều công cụ hành động.",
+          "❌ D. Amazon Bedrock Model Evaluation\n→ Sai. Model Evaluation giúp so sánh và đánh giá benchmark giữa các foundation models, không liên quan đến điều phối công cụ."
+        ],
+        "tips": "Trợ lý AI cần sử dụng nhiều công cụ/hành động (DB, API, email) trong một cuộc hội thoại với ít code điều phối → Amazon Bedrock Agents (kết hợp action groups & AWS Lambda)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 27,
+      "status": "Skipped",
+      "stem": "A machine learning engineer is building a semantic search system and needs to convert text documents into numerical representations so that mathematically similar documents can be found based on meaning rather than exact keyword matches. What are these numerical mathematical representations called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Features"
+        },
+        {
+          "key": "B",
+          "text": "Tokens"
+        },
+        {
+          "key": "C",
+          "text": "Embeddings"
+        },
+        {
+          "key": "D",
+          "text": "Parameters"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Kỹ sư ML xây dựng hệ thống tìm kiếm ngữ nghĩa (semantic search), cần chuyển tài liệu văn bản thành biểu diễn số học để tìm các tài liệu giống nhau về ý nghĩa thay vì khớp chính xác từ khóa.\n\nTừ khóa: convert text to numerical representations, semantic similarity (tương đồng về nghĩa), not exact keyword matches.\n\nCâu hỏi: Các biểu diễn toán học dạng số này gọi là gì?",
+        "correct": "Embeddings\n\n→ Embeddings là các vector (danh sách các con số) nắm bắt ý nghĩa của văn bản và mối quan hệ ngữ nghĩa giữa chúng. Những đoạn văn bản có nghĩa tương tự nhau sẽ tạo ra các vector gần nhau trong không gian vector, rất phù hợp cho semantic search.",
+        "incorrect": [
+          "❌ A. Features\n→ Sai. Features là các biến đầu vào cho mô hình. Dù embeddings có thể được dùng làm features, bản thân thuật ngữ features không chỉ riêng biểu diễn số học cho độ tương đồng ngữ nghĩa.",
+          "❌ B. Tokens\n→ Sai. Tokens là các mảnh/đoạn nhỏ mà văn bản được tách ra (từng phần của từ hoặc từ) để mô hình xử lý, không phải biểu diễn số học của ý nghĩa.",
+          "❌ D. Parameters\n→ Sai. Parameters là các trọng số học được nằm bên trong mô hình (internal learned weights) được điều chỉnh trong quá trình huấn luyện, không phải biểu diễn số học của ngữ nghĩa văn bản."
+        ],
+        "tips": "Embeddings biến ý nghĩa thành toán học (vector số): nghĩa tương tự → vector gần nhau trong không gian vector → dùng cho semantic search / RAG."
+      },
+      "type": "single"
+    },
+    {
+      "number": 28,
+      "status": "Skipped",
+      "stem": "A bank built an AI model that approves or denies loan applications. Regulators require the bank to explain why any individual application was denied so that applicants understand the decision. What is this requirement called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model explainability"
+        },
+        {
+          "key": "B",
+          "text": "Model robustness"
+        },
+        {
+          "key": "C",
+          "text": "Model accuracy"
+        },
+        {
+          "key": "D",
+          "text": "Model fairness"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Ngân hàng dùng mô hình AI phê duyệt/từ chối hồ sơ vay. Cơ quan quản lý yêu cầu ngân hàng giải thích lý do vì sao từng hồ sơ cụ thể bị từ chối để người nộp đơn hiểu rõ quyết định.\n\nTừ khóa: explain why a decision was made, individual applications (giải thích theo từng quyết định), regulatory requirement (tuân thủ & minh bạch).\n\nCâu hỏi: Yêu cầu này gọi là gì?",
+        "correct": "Model explainability\n\n→ Model explainability (khả năng giải thích của mô hình) là năng lực hiểu và truyền đạt lý do vì sao mô hình đưa ra một dự đoán cụ thể. Với ngành được quản lý chặt như ngân hàng, đây là yêu cầu bắt buộc. Các công cụ như SHAP values và điểm quan trọng của đặc trưng (feature importance scores) hỗ trợ cung cấp các giải thích này.",
+        "incorrect": [
+          "❌ B. Model robustness\n→ Sai. Robustness (độ bền vững) thể hiện mô hình hoạt động ổn định ngay cả khi dữ liệu đầu vào nhiễu hoặc mang tính đối kháng (adversarial), không phải để giải thích quyết định.",
+          "❌ C. Model accuracy\n→ Sai. Accuracy (độ chính xác) chỉ đo lường tần suất mô hình dự đoán đúng, không giải thích lý do đằng sau một quyết định cụ thể.",
+          "❌ D. Model fairness\n→ Sai. Fairness (tính công bằng) đảm bảo mô hình đối xử bình đẳng giữa các nhóm đối tượng khác nhau. Dù quan trọng, câu hỏi đang tập trung vào việc giải thích lý do từng quyết định cá nhân."
+        ],
+        "tips": "Cơ quan quản lý hỏi: \"Vì sao mô hình lại từ chối/chấp thuận trường hợp này?\" → Model explainability (thường nhắc kèm SHAP values, feature importance)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 29,
+      "status": "Skipped",
+      "stem": "A company has a dataset of 10,000 emails that have been manually labeled as either spam or not spam. They want to train a model that can automatically classify new incoming emails into those same two categories. What type of machine learning is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Self-supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "C",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "D",
+          "text": "Unsupervised learning"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty có tập dữ liệu 10.000 email đã được gắn nhãn thủ công là spam hoặc không spam, và muốn huấn luyện mô hình tự động phân loại email mới vào hai nhóm này.\n\nTừ khóa: manually labeled data (đã có đáp án đúng), two categories (spam/not spam), train a model to classify.\n\nCâu hỏi: Đây là loại học máy nào?",
+        "correct": "Supervised learning\n\n→ Supervised learning (học có giám sát) là huấn luyện mô hình trên dữ liệu đã được gắn nhãn sẵn đáp án đúng. Sau khi học các mẫu từ dữ liệu đã gắn nhãn, mô hình sẽ áp dụng để phân loại hoặc dự đoán dữ liệu mới.",
+        "incorrect": [
+          "❌ A. Self-supervised learning\n→ Sai. Self-supervised learning tự tạo nhãn từ chính dữ liệu (ví dụ che một số từ trong câu để dự đoán), không sử dụng nhãn do con người gán thủ công.",
+          "❌ B. Reinforcement learning\n→ Sai. Reinforcement learning (học tăng cường) là khi tác nhân (agent) học qua thử – sai dựa trên phần thưởng và hình phạt (rewards/penalties) khi tương tác với môi trường, không dùng tập dữ liệu gắn nhãn.",
+          "❌ D. Unsupervised learning\n→ Sai. Unsupervised learning (học không giám sát) làm việc với dữ liệu chưa gắn nhãn (unlabeled data) để tự tìm ra các mẫu hoặc cụm ẩn, trong khi đề bài đã có sẵn nhãn."
+        ],
+        "tips": "Quy tắc vàng phân biệt loại ML:\n- Dữ liệu có nhãn (labeled data) → Supervised learning.\n- Dữ liệu không nhãn (unlabeled data) → Unsupervised learning.\n- Thử – sai với phần thưởng/hình phạt (rewards & penalties) → Reinforcement learning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 30,
+      "status": "Skipped",
+      "stem": "A company deployed a fraud detection model six months ago. Recently, they noticed the model's accuracy has dropped significantly because customer purchasing patterns have changed since the holiday season. Which AWS feature helps detect this kind of performance degradation for models in production?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon SageMaker Model Monitor"
+        },
+        {
+          "key": "B",
+          "text": "Amazon SageMaker Autopilot"
+        },
+        {
+          "key": "C",
+          "text": "Amazon SageMaker Feature Store"
+        },
+        {
+          "key": "D",
+          "text": "Amazon SageMaker Ground Truth"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Mô hình phát hiện gian lận đã triển khai 6 tháng trước gần đây bị giảm mạnh độ chính xác do hành vi mua sắm của khách hàng thay đổi sau mùa lễ hội.\n\nTừ khóa: deployed model performing worse (giám sát production), purchasing patterns changed (data drift), detect performance degradation.\n\nCâu hỏi: Tính năng AWS nào giúp phát hiện sự suy giảm hiệu suất này trên production?",
+        "correct": "Amazon SageMaker Model Monitor\n\n→ Amazon SageMaker Model Monitor liên tục theo dõi các mô hình đã triển khai để phát hiện data drift (lệch dữ liệu), suy giảm chất lượng mô hình (model quality degradation) và thiên lệch (bias). Khi hành vi khách hàng thay đổi sau kỳ nghỉ lễ, Model Monitor phát hiện dữ liệu đầu vào không còn khớp với dữ liệu huấn luyện để cảnh báo sớm.",
+        "incorrect": [
+          "❌ B. Amazon SageMaker Autopilot\n→ Sai. Autopilot tự động xây dựng và huấn luyện mô hình (tạo mô hình), không dùng để giám sát mô hình trên môi trường production.",
+          "❌ C. Amazon SageMaker Feature Store\n→ Sai. Feature Store dùng để lưu trữ và chia sẻ các đặc trưng ML (features) giữa các nhóm, không phải công cụ giám sát hiệu suất.",
+          "❌ D. Amazon SageMaker Ground Truth\n→ Sai. Ground Truth là dịch vụ gắn nhãn dữ liệu (data labeling) giúp tạo tập dữ liệu huấn luyện, không giám sát mô hình đã triển khai."
+        ],
+        "tips": "Mô hình đang chạy trên production bị giảm độ chính xác theo thời gian do dữ liệu thay đổi (data drift) → Amazon SageMaker Model Monitor."
+      },
+      "type": "single"
+    },
+    {
+      "number": 31,
+      "status": "Skipped",
+      "stem": "A data science team is preparing training data for a sentiment analysis model. They have 100,000 customer reviews that need to be labeled as positive, negative, or neutral. The team wants to reduce labeling costs while maintaining high accuracy. Which AWS service should the team use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend custom classification with auto labeling"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Mechanical Turk integrated directly with Amazon S3"
+        },
+        {
+          "key": "C",
+          "text": "Amazon SageMaker Ground Truth with automated labeling workflows"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Rekognition Custom Labels for text classification"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Nhóm khoa học dữ liệu cần chuẩn bị dữ liệu huấn luyện cho mô hình phân tích cảm xúc (sentiment analysis) từ 100,000 đánh giá khách hàng (positive, negative, neutral).\n\nMục tiêu: Giảm chi phí gán nhãn (reduce labeling costs) nhưng vẫn duy trì độ chính xác cao (high accuracy).\n\nCâu hỏi: Nên sử dụng dịch vụ AWS nào?",
+        "correct": "Amazon SageMaker Ground Truth with automated labeling workflows\n\n→ Amazon SageMaker Ground Truth quản lý toàn bộ quy trình gán nhãn dữ liệu. Dịch vụ sử dụng active learning để tự động gán nhãn các mẫu có độ tin cậy cao và chỉ chuyển các mẫu chưa chắc chắn cho người duyệt (human reviewers), giúp giảm chi phí gán nhãn lên đến 70%.",
+        "incorrect": [
+          "❌ A. Amazon Comprehend custom classification with auto labeling\n→ Sai. Amazon Comprehend custom classification yêu cầu dữ liệu đã được gán nhãn sẵn để huấn luyện, không hỗ trợ gán nhãn dữ liệu thô ban đầu.",
+          "❌ B. Amazon Mechanical Turk integrated directly with Amazon S3\n→ Sai. Amazon Mechanical Turk chỉ là nền tảng crowdsourcing thô, không có tính năng tự động hóa để tối ưu chi phí gán nhãn.",
+          "❌ D. Amazon Rekognition Custom Labels for text classification\n→ Sai. Amazon Rekognition Custom Labels dành cho phân loại hình ảnh (image classification), không phải văn bản (text)."
+        ],
+        "tips": "Cần gán nhãn dữ liệu huấn luyện quy mô lớn (label training data at scale) + giảm chi phí → Amazon SageMaker Ground Truth (tự động gán nhãn những gì có độ tin cậy cao, phần còn lại giao cho con người)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 32,
+      "status": "Skipped",
+      "stem": "A company is building a customer support chatbot using Amazon Bedrock. They want the chatbot to refuse to discuss topics unrelated to their products, block responses that contain profanity, and prevent prompt injection attempts. Which Amazon Bedrock feature should the team implement to meet these goals?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend content moderation on model outputs"
+        },
+        {
+          "key": "B",
+          "text": "A custom AWS Lambda function to post-process all model responses"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Bedrock Guardrails with denied topics, word filters, and content policies"
+        },
+        {
+          "key": "D",
+          "text": "Prompt engineering with system instructions to restrict topics"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Xây dựng chatbot hỗ trợ khách hàng trên Amazon Bedrock cần đáp ứng 3 lớp an toàn: từ chối chủ đề không liên quan (refuse unrelated topics), chặn từ ngữ thô tục (block profanity), và ngăn chặn tấn công prompt injection.\n\nCâu hỏi: Tính năng nào của Amazon Bedrock đáp ứng các mục tiêu này?",
+        "correct": "Amazon Bedrock Guardrails with denied topics, word filters, and content policies\n\n→ Amazon Bedrock Guardrails cung cấp chính sách denied topics để chặn các cuộc trò chuyện lạc đề, word filters để lọc từ ngữ thô tục/không mong muốn, và content policies để lọc đầu ra độc hại hoặc không phù hợp (bao gồm chống prompt injection) — tất cả đều được quản lý sẵn trong Bedrock mà không cần viết code tùy chỉnh.",
+        "incorrect": [
+          "❌ A. Amazon Comprehend content moderation on model outputs\n→ Sai. Amazon Comprehend dùng để phát hiện cảm xúc và thực thể (sentiment & entities), không thực thi giới hạn chủ đề hay ngăn chặn prompt injection.",
+          "❌ B. A custom AWS Lambda function to post-process all model responses\n→ Sai. Dùng Lambda tùy chỉnh làm tăng chi phí phát triển và độ trễ (latency), trong khi Amazon Bedrock đã có sẵn tính năng chuyên biệt cho việc này.",
+          "❌ D. Prompt engineering with system instructions to restrict topics\n→ Sai. System prompt vẫn có thể bị vượt qua bằng các cuộc tấn công prompt injection — đúng là mối đe dọa mà công ty muốn phòng chống."
+        ],
+        "tips": "An toàn cho chatbot trên Bedrock (chặn chủ đề ngoài phạm vi + lọc từ thô tục + chống prompt injection) → Amazon Bedrock Guardrails (tất cả trong một cấu hình được quản lý sẵn)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 33,
+      "status": "Skipped",
+      "stem": "A marketing team wants to generate product descriptions in multiple languages using Amazon Bedrock. They have noticed that the model sometimes produces text that is too long, includes competitors' names, and occasionally hallucinates product features that do not exist. Which combination of techniques should the team use to address all three issues?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tune the foundation model on company product catalogs"
+        },
+        {
+          "key": "B",
+          "text": "Switch to a smaller model with shorter default outputs"
+        },
+        {
+          "key": "C",
+          "text": "Use Amazon Bedrock Guardrails for word filtering, set max tokens in inference parameters, and implement RAG with a product database"
+        },
+        {
+          "key": "D",
+          "text": "Add system prompts instructing the model to avoid competitors and limit length"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Nhóm marketing tạo mô tả sản phẩm đa ngôn ngữ trên Amazon Bedrock và gặp 3 vấn đề: văn bản quá dài (too long), nhắc tên đối thủ (competitors' names), và ảo giác tính năng không có thật (hallucinates product features).\n\nCâu hỏi: Tổ hợp kỹ thuật nào giải quyết cả 3 vấn đề?",
+        "correct": "Use Amazon Bedrock Guardrails for word filtering, set max tokens in inference parameters, and implement RAG with a product database\n\n→ Ba vấn đề riêng biệt được giải quyết bằng ba công cụ chuyên biệt: thiết lập max tokens kiểm soát độ dài đầu ra ở cấp độ API; Guardrails word filters chặn đáng tin cậy tên đối thủ cạnh tranh; và RAG (Retrieval Augmented Generation) neo (ground) mô hình vào dữ liệu sản phẩm thực tế để tránh ảo giác tính năng.",
+        "incorrect": [
+          "❌ A. Fine-tune the foundation model on company product catalogs\n→ Sai. Fine-tuning tốn kém và không giải quyết trực tiếp việc kiểm soát độ dài đầu ra hay lọc tên đối thủ.",
+          "❌ B. Switch to a smaller model with shorter default outputs\n→ Sai. Chuyển sang mô hình nhỏ hơn không giải quyết được ảo giác (hallucination) hay lọc tên đối thủ, và còn có thể làm giảm chất lượng nội dung.",
+          "❌ D. Add system prompts instructing the model to avoid competitors and limit length\n→ Sai. System prompt chỉ mang tính hướng dẫn và không đáng tin cậy để thực thi nghiêm ngặt; mô hình vẫn có thể bỏ qua giới hạn độ dài hoặc nhắc tên đối thủ."
+        ],
+        "tips": "3 vấn đề → 3 công cụ chuyên biệt: độ dài → inference parameters (`max tokens`), lọc từ/tên đối thủ → Bedrock Guardrails, chống ảo giác → RAG với dữ liệu thực tế."
+      },
+      "type": "single"
+    },
+    {
+      "number": 34,
+      "status": "Skipped",
+      "stem": "A company trained a machine learning model to predict equipment failures, and the model achieved 95% overall accuracy. However, when the maintenance team deployed it, they found it was missing 40% of actual equipment failures, which led to costly unplanned downtime. Which evaluation metric should the team prioritize to fix this issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accuracy — the percentage of all predictions that were correct"
+        },
+        {
+          "key": "B",
+          "text": "F1 score — the harmonic mean of precision and recall"
+        },
+        {
+          "key": "C",
+          "text": "Recall — the percentage of actual failures that were correctly predicted"
+        },
+        {
+          "key": "D",
+          "text": "Precision — the percentage of predicted failures that were actual failures"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Mô hình dự đoán hỏng hóc thiết bị đạt accuracy tổng thể 95%, nhưng bỏ sót 40% trường hợp hỏng hóc thực tế (false negatives), gây dừng máy ngoài kế hoạch tốn kém.\n\nCâu hỏi: Nên ưu tiên chỉ số đánh giá (evaluation metric) nào để khắc phục?",
+        "correct": "Recall — the percentage of actual failures that were correctly predicted\n\n→ Recall đo lường tỷ lệ các trường hợp hỏng hóc thực tế mà mô hình phát hiện được. Bỏ sót 40% nghĩa là recall chỉ đạt 60%. Trong bài toán mà việc bỏ lọt ca dương tính (false negative) gây thiệt hại lớn như hỏng thiết bị nghiêm trọng, recall là chỉ số quan trọng nhất cần tối ưu.",
+        "incorrect": [
+          "❌ A. Accuracy — the percentage of all predictions that were correct\n→ Sai. Accuracy đã ở mức 95% và đang che giấu vấn đề; khi sự cố hỏng hóc là sự kiện hiếm gặp (dữ liệu mất cân bằng), accuracy dễ gây hiểu lầm.",
+          "❌ B. F1 score — the harmonic mean of precision and recall\n→ Sai. F1 cân bằng đều giữa precision và recall, nhưng khi việc bỏ sót hỏng hóc gây chi phí dừng máy rất cao thì recall quan trọng hơn sự cân bằng.",
+          "❌ D. Precision — the percentage of predicted failures that were actual failures\n→ Sai. Precision đo độ chính xác của các cảnh báo hỏng hóc (kiểm soát báo động giả), trong khi vấn đề ở đây là bỏ sót lỗi thực tế."
+        ],
+        "tips": "Khi chi phí bỏ sót ca dương tính (false negative) rất cao (hỏng thiết bị, gian lận, bệnh nghiêm trọng) → ưu tiên Recall. Đừng tin Accuracy khi dữ liệu mất cân bằng (imbalanced data)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 35,
+      "status": "Skipped",
+      "stem": "A retail company wants to use AI to forecast inventory demand for 10,000 products across 200 store locations. They have 3 years of historical sales data including seasonality patterns, promotions, and weather data. Which AWS service is best suited for this use case?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon SageMaker with a custom neural network"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Comprehend to analyze sales trends from reports"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Personalize for product demand prediction"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Forecast with related time series datasets"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty bán lẻ muốn dự báo nhu cầu tồn kho (forecast inventory demand) cho 10,000 sản phẩm tại 200 cửa hàng dựa trên 3 năm dữ liệu bán hàng lịch sử (có tính mùa vụ, khuyến mãi, thời tiết).\n\nCâu hỏi: Dịch vụ AWS nào phù hợp nhất?",
+        "correct": "Amazon Forecast with related time series datasets\n\n→ Amazon Forecast là dịch vụ được xây dựng chuyên biệt cho dự báo chuỗi thời gian (time series forecasting). Dịch vụ tự động xử lý tính mùa vụ, khuyến mãi, và các biến ngoại lai như thời tiết, mở rộng tới hàng triệu sản phẩm mà không cần chuyên môn ML sâu, đồng thời dùng AutoML để chọn thuật toán tốt nhất.",
+        "incorrect": [
+          "❌ A. Amazon SageMaker with a custom neural network\n→ Sai. Tự xây mạng nơ-ron trên SageMaker có thể làm được nhưng đòi hỏi chuyên môn ML; dịch vụ được quản lý sẵn hiệu quả vận hành và nhanh hơn.",
+          "❌ B. Amazon Comprehend to analyze sales trends from reports\n→ Sai. Amazon Comprehend dành cho xử lý ngôn ngữ tự nhiên (NLP), không phải dự báo chuỗi thời gian bằng dữ liệu số.",
+          "❌ C. Amazon Personalize for product demand prediction\n→ Sai. Amazon Personalize dùng cho hệ thống gợi ý cá nhân hóa (recommendation engines), không phải dự báo nhu cầu tồn kho."
+        ],
+        "tips": "Dự báo nhu cầu/doanh số dựa trên dữ liệu lịch sử theo thời gian + mùa vụ/khuyến mãi/thời tiết (time series forecasting) → Amazon Forecast."
+      },
+      "type": "single"
+    },
+    {
+      "number": 36,
+      "status": "Skipped",
+      "stem": "An e-commerce company is using a foundation model on Amazon Bedrock to generate product recommendations. The model's temperature parameter is currently set to 0.9. Users are complaining that recommendations are inconsistent, receiving wildly different suggestions each time they ask the same question. What should the team adjust to make responses more consistent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the top-P parameter to allow more token diversity"
+        },
+        {
+          "key": "B",
+          "text": "Increase the temperature to 1.0 for maximum creativity"
+        },
+        {
+          "key": "C",
+          "text": "Increase max tokens to give the model more room to reason"
+        },
+        {
+          "key": "D",
+          "text": "Lower the temperature closer to 0 for more deterministic outputs"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Ứng dụng gợi ý sản phẩm trên Amazon Bedrock đang đặt temperature = 0.9 khiến người dùng nhận được kết quả thiếu nhất quán, khác biệt hoàn toàn mỗi lần hỏi cùng một câu hỏi.\n\nCâu hỏi: Cần điều chỉnh tham số nào để phản hồi nhất quán hơn?",
+        "correct": "Lower the temperature closer to 0 for more deterministic outputs\n\n→ Giảm temperature từ 0.9 xuống gần 0 khiến mô hình chọn các token có xác suất cao hơn. Ở mức temperature 0, đầu ra gần như tất định (deterministic): cùng đầu vào sẽ cho cùng đầu ra — lý tưởng cho các tác vụ thực tế như gợi ý sản phẩm.",
+        "incorrect": [
+          "❌ A. Increase the top-P parameter to allow more token diversity\n→ Sai. Tăng top-P làm tăng độ đa dạng khi chọn token, khiến sự thiếu nhất quán càng nghiêm trọng hơn.",
+          "❌ B. Increase the temperature to 1.0 for maximum creativity\n→ Sai. Tăng temperature làm đầu ra càng ngẫu nhiên và thiếu nhất quán hơn, ngược với mục tiêu cần đạt.",
+          "❌ C. Increase max tokens to give the model more room to reason\n→ Sai. Tham số max tokens chỉ kiểm soát độ dài phản hồi, không kiểm soát độ ngẫu nhiên hay tính nhất quán."
+        ],
+        "tips": "Temperature kiểm soát độ ngẫu nhiên (randomness): muốn nhất quán/chính xác/thực tế → giảm gần 0; muốn sáng tạo/đa dạng (viết truyện) → tăng lên."
+      },
+      "type": "single"
+    },
+    {
+      "number": 37,
+      "status": "Skipped",
+      "stem": "A media company wants to automatically generate captions for their video content library. The videos contain spoken dialogue in English and Spanish, and the company needs text transcriptions with speaker identification and timestamps. Which AWS service should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Transcribe with speaker diarization and language identification"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Translate with automatic language detection"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly with speech synthesis and multilingual support"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend with entity recognition and language detection"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty truyền thông cần tự động tạo phụ đề (captions) cho thư viện video có lời thoại tiếng Anh và Tây Ban Nha, kèm nhận diện người nói (speaker identification) và dấu thời gian (timestamps).\n\nCâu hỏi: Nên dùng dịch vụ AWS nào?",
+        "correct": "Amazon Transcribe with speaker diarization and language identification\n\n→ Amazon Transcribe chuyển giọng nói thành văn bản (speech-to-text) với độ chính xác cao, có tính năng speaker diarization để xác định ai đang nói, hỗ trợ tự động nhận diện ngôn ngữ cho nội dung đa ngôn ngữ (Anh, Tây Ban Nha), và cung cấp timestamps ở cấp độ từ để đồng bộ phụ đề.",
+        "incorrect": [
+          "❌ B. Amazon Translate with automatic language detection\n→ Sai. Amazon Translate dịch giữa các ngôn ngữ văn bản, không chuyển đổi âm thanh thành văn bản trước.",
+          "❌ C. Amazon Polly with speech synthesis and multilingual support\n→ Sai. Amazon Polly chuyển văn bản thành giọng nói (text-to-speech), ngược chiều với yêu cầu bài toán.",
+          "❌ D. Amazon Comprehend with entity recognition and language detection\n→ Sai. Amazon Comprehend phân tích văn bản có sẵn, không thể xử lý trực tiếp file âm thanh/video."
+        ],
+        "tips": "Âm thanh → văn bản (speech-to-text) + nhận diện người nói (speaker diarization) + timestamps → Amazon Transcribe. Đừng nhầm với Polly (text-to-speech)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 38,
+      "status": "Skipped",
+      "stem": "A financial services company is evaluating foundation models on Amazon Bedrock for their compliance document analysis application. They need to compare model performance across accuracy, latency, and cost before selecting one for production. Which Amazon Bedrock feature should the team use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock Playground to manually test each model"
+        },
+        {
+          "key": "B",
+          "text": "Amazon CloudWatch metrics to monitor model performance"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Bedrock model evaluation to compare models across metrics"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Bedrock Knowledge Bases to test retrieval accuracy"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty dịch vụ tài chính cần đánh giá và so sánh các foundation model trên Amazon Bedrock theo nhiều tiêu chí (accuracy, latency, cost) trước khi chọn triển khai production.\n\nCâu hỏi: Nên dùng tính năng nào của Amazon Bedrock?",
+        "correct": "Amazon Bedrock model evaluation to compare models across metrics\n\n→ Amazon Bedrock model evaluation thực hiện so sánh có cấu trúc giữa nhiều mô hình dựa trên độ chính xác, độ trễ và chi phí với chính dữ liệu/use case thực tế. Tính năng hỗ trợ cả đánh giá tự động (automatic metrics) lẫn đánh giá bởi con người (human evaluation), hiển thị kết quả song song để chọn mô hình phù hợp.",
+        "incorrect": [
+          "❌ A. Amazon Bedrock Playground to manually test each model\n→ Sai. Playground chỉ dùng để thử nghiệm thủ công đơn lẻ (ad-hoc), không cung cấp bảng so sánh chỉ số có cấu trúc giữa accuracy, latency và cost.",
+          "❌ B. Amazon CloudWatch metrics to monitor model performance\n→ Sai. CloudWatch giám sát mô hình sau khi đã triển khai (post-deployment), không phải công cụ đánh giá để lựa chọn trước khi lên production.",
+          "❌ D. Amazon Bedrock Knowledge Bases to test retrieval accuracy\n→ Sai. Knowledge Bases dùng để kiểm tra chất lượng truy xuất dữ liệu (retrieval), không dùng để so sánh toàn diện các foundation model."
+        ],
+        "tips": "So sánh có cấu trúc nhiều foundation model trước khi lên production (accuracy, latency, cost) → Amazon Bedrock model evaluation."
+      },
+      "type": "single"
+    },
+    {
+      "number": 39,
+      "status": "Skipped",
+      "stem": "A team is building a generative AI application and wants to understand the difference between model fine-tuning and Retrieval Augmented Generation (RAG). In which scenario is RAG a better choice than fine-tuning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the model needs to learn a completely new writing style or tone of voice"
+        },
+        {
+          "key": "B",
+          "text": "When the model needs to produce outputs in a specific format consistently"
+        },
+        {
+          "key": "C",
+          "text": "When the model needs to perform a task it was never trained to do, like code generation in a niche language"
+        },
+        {
+          "key": "D",
+          "text": "When the model needs to reference frequently updated information from external data sources"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Nhóm phát triển ứng dụng GenAI muốn phân biệt khi nào nên chọn RAG (Retrieval Augmented Generation) thay vì fine-tuning mô hình.\n\nCâu hỏi: Kịch bản nào RAG là lựa chọn tốt hơn fine-tuning?",
+        "correct": "When the model needs to reference frequently updated information from external data sources\n\n→ RAG truy xuất dữ liệu mới nhất tại thời điểm truy vấn (query time) mà không cần huấn luyện lại mô hình. Ngược lại, fine-tuning nhúng tri thức vào trọng số mô hình tại thời điểm huấn luyện nên dữ liệu nhanh chóng lỗi thời. Khi dữ liệu thay đổi hàng ngày, hàng tuần hoặc hàng tháng, RAG giúp câu trả lời luôn cập nhật.",
+        "incorrect": [
+          "❌ A. When the model needs to learn a completely new writing style or tone of voice\n→ Sai. Học phong cách viết hoặc giọng điệu mới đòi hỏi thay đổi hành vi của mô hình — đó là bài toán của fine-tuning.",
+          "❌ B. When the model needs to produce outputs in a specific format consistently\n→ Sai. Đầu ra theo định dạng nhất quán là hành vi đã học (learned behavior pattern), phù hợp để fine-tuning đưa vào mô hình.",
+          "❌ C. When the model needs to perform a task it was never trained to do, like code generation in a niche language\n→ Sai. Thực hiện một tác vụ hoàn toàn mới đòi hỏi thay đổi trọng số (weights) của mạng nơ-ron — cần fine-tuning, không phải RAG."
+        ],
+        "tips": "Quy tắc vàng: RAG cho tri thức (knowledge — dữ liệu bên ngoài thay đổi thường xuyên); Fine-tuning cho hành vi (behavior — giọng điệu, tác vụ mới, định dạng nhất quán)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 40,
+      "status": "Skipped",
+      "stem": "A company wants to automatically extract key-value pairs from thousands of scanned insurance claim forms. The scanned forms have different layouts across multiple insurance providers, with tables, checkboxes, and handwritten notes. Which AWS service should the company use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Rekognition for text detection in images"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Kendra for document search and indexing"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Textract with forms and tables features"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend Medical for entity extraction"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Ngữ cảnh: Công ty muốn tự động trích xuất cặp key-value từ hàng nghìn biểu mẫu yêu cầu bồi thường bảo hiểm dạng scan có bố cục khác nhau, chứa bảng (tables), ô chọn (checkboxes) và chữ viết tay (handwritten notes).\n\nCâu hỏi: Dịch vụ AWS nào phù hợp nhất?",
+        "correct": "Amazon Textract with forms and tables features\n\n→ Amazon Textract quét văn bản, biểu mẫu và bảng từ tài liệu scan, tự động nhận diện cặp key-value (ví dụ: patient name: John Smith), xử lý được checkboxes, chữ viết tay và nhiều bố cục biểu mẫu khác nhau qua một API được quản lý hoàn toàn mà không cần chuyên môn ML.",
+        "incorrect": [
+          "❌ A. Amazon Rekognition for text detection in images\n→ Sai. Amazon Rekognition phát hiện được chữ trong ảnh nhưng không hiểu cấu trúc biểu mẫu, bảng hay quan hệ key-value.",
+          "❌ B. Amazon Kendra for document search and indexing\n→ Sai. Amazon Kendra là dịch vụ tìm kiếm doanh nghiệp (enterprise search) dùng để tìm tài liệu, không dùng để trích xuất dữ liệu có cấu trúc.",
+          "❌ D. Amazon Comprehend Medical for entity extraction\n→ Sai. Amazon Comprehend Medical trích xuất thực thể y tế từ văn bản, không trích xuất cặp key-value từ biểu mẫu scan."
+        ],
+        "tips": "Trích xuất dữ liệu có cấu trúc từ tài liệu scan (key-value pairs, tables, checkboxes, handwriting) → Amazon Textract (hiểu bố cục tài liệu, không chỉ đọc chữ thô như Rekognition)."
+      },
+      "type": "single"
+    }
+  ]
+}
