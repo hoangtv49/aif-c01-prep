@@ -230,7 +230,14 @@ function sortDistractors(incorrectItems, options) {
 const MOCK_EXAMS_DIR = path.join(BASE_DIR, "mock-exams");
 const mockExams = [];
 if (fs.existsSync(MOCK_EXAMS_DIR)) {
-  const mockFiles = fs.readdirSync(MOCK_EXAMS_DIR).filter(f => f.startsWith('raw-exam-') && f.endsWith('.json'));
+  const mockFiles = fs.readdirSync(MOCK_EXAMS_DIR)
+    .filter(f => f.startsWith('raw-exam-') && f.endsWith('.json'))
+    .sort((a, b) => {
+      const na = Number(a.replace('raw-exam-', '').replace('.json', ''));
+      const nb = Number(b.replace('raw-exam-', '').replace('.json', ''));
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    });
   mockFiles.forEach(file => {
     try {
       const raw = JSON.parse(fs.readFileSync(path.join(MOCK_EXAMS_DIR, file), 'utf8'));
