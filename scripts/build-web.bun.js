@@ -90,7 +90,7 @@ function parseDomainFile(filename) {
     const qNum = qIdx + 1;
     const stemAndOpts = block.split(/\*\*Đáp án đúng:\*\*/);
     const stemRaw = stemAndOpts[0].trim();
-    
+
     const optionLines = [];
     const stemLines = [];
     stemRaw.split("\n").forEach(l => {
@@ -195,7 +195,7 @@ function sortDistractors(incorrectItems, options) {
     const firstLine = item.replace(/^❌\s*/, '').split('\n')[0].trim();
     const letterMatch = firstLine.match(/^([a-f])[\.\:\s\-]/i);
     let matchedKey = letterMatch ? letterMatch[1].toUpperCase() : null;
-    
+
     if (!matchedKey) {
       const normFirstLine = normalizeDistractorText(firstLine);
       let bestScore = 0;
@@ -214,7 +214,7 @@ function sortDistractors(incorrectItems, options) {
         }
       }
     }
-    
+
     let formattedItem = item;
     if (matchedKey) {
       const rest = item.replace(/^❌\s*([A-F][\.\:\s\-]\s*)?/i, '').trim();
@@ -1276,6 +1276,26 @@ const htmlContent = `<!DOCTYPE html>
       color: #fff;
     }
 
+    .option-item.selected-neutral {
+      background: rgba(56, 189, 248, 0.12) !important;
+      border-color: #38bdf8 !important;
+    }
+    .option-item.selected-neutral .opt-key {
+      background: #0284c7;
+      color: #fff;
+    }
+    .option-item.selected-neutral .opt-text {
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+    .option-item.locked {
+      cursor: default;
+    }
+    .option-item.locked:hover {
+      background: #0d1522;
+      border-color: var(--border);
+    }
+
     /* Explanation Drawer */
     .explanation-drawer {
       display: none;
@@ -2038,6 +2058,11 @@ const htmlContent = `<!DOCTYPE html>
       color: #fff;
       transform: translateY(-2px);
     }
+    .palette-pill.answered {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
     .palette-pill.correct {
       background: rgba(16, 185, 129, 0.2);
       border-color: #10b981;
@@ -2747,6 +2772,7 @@ const htmlContent = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.85rem;
@@ -2758,6 +2784,27 @@ const htmlContent = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 0.5rem;
+    }
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #131d31;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-close-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #f87171;
     }
     .score-hero {
       text-align: center;
@@ -2808,7 +2855,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     .score-stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
@@ -3778,6 +3825,22 @@ const htmlContent = `<!DOCTYPE html>
       color: #065f46 !important;
       font-weight: 600;
     }
+    [data-theme="light"] .option-item.selected-neutral {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+    }
+    [data-theme="light"] .option-item.selected-neutral .opt-key {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    [data-theme="light"] .option-item.selected-neutral .opt-text {
+      color: #0c4a6e !important;
+      font-weight: 600;
+    }
+    [data-theme="light"] .option-item.locked:hover {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
 
     [data-theme="light"] .explanation-drawer {
       background: #f8fafc;
@@ -4258,6 +4321,16 @@ const htmlContent = `<!DOCTYPE html>
       border-bottom-color: #e2e8f0;
       color: #0f172a;
     }
+    [data-theme="light"] .modal-close-btn {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    [data-theme="light"] .modal-close-btn:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
     [data-theme="light"] .score-hero {
       background: #f8fafc;
       border-color: #e2e8f0;
@@ -4678,6 +4751,21 @@ const htmlContent = `<!DOCTYPE html>
       .score-stats-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 0.4rem;
+      }
+      .score-stat-box.time-box {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 0.9rem;
+      }
+      .score-stat-box.time-box .label {
+        margin-top: 0;
+        font-size: 0.82rem;
+      }
+      .score-stat-box.time-box .num {
+        font-size: 1.15rem;
       }
       .cram-header {
         padding: 1.1rem 0.95rem;
@@ -5854,6 +5942,7 @@ const htmlContent = `<!DOCTYPE html>
     const userAnswers = {}; // { qId: ['A', 'B'] }
     let bookmarkedQuestions = new Set();
     const retryingQuestionIds = new Set();
+    let submittedExamSets = new Set();
     let examTimeRemaining = 85 * 60; // 85 mins in seconds = 5100
     let timerInterval = null;
     let isTimerPaused = true;
@@ -6339,6 +6428,11 @@ const htmlContent = `<!DOCTYPE html>
           const parsed = JSON.parse(savedFcMastered);
           masteredFlashcardIds = new Set(parsed);
         }
+        const savedSubmitted = localStorage.getItem('aif_submitted_sets');
+        if (savedSubmitted) {
+          const parsed = JSON.parse(savedSubmitted);
+          submittedExamSets = new Set(parsed);
+        }
       } catch (e) {
         console.warn('localStorage read error:', e);
       }
@@ -6356,6 +6450,7 @@ const htmlContent = `<!DOCTYPE html>
           localStorage.removeItem('aif_exam_timer_started');
         }
         localStorage.setItem('aif_flashcard_mastered', JSON.stringify(Array.from(masteredFlashcardIds)));
+        localStorage.setItem('aif_submitted_sets', JSON.stringify(Array.from(submittedExamSets)));
       } catch (e) {
         console.warn('localStorage save error:', e);
       }
@@ -6513,15 +6608,48 @@ const htmlContent = `<!DOCTYPE html>
         return;
       }
       retryingQuestionIds.clear();
+      submittedExamSets.delete(currentQuestionSet);
       wrongQs.forEach(q => {
         retryingQuestionIds.add(q.id);
         delete userAnswers[q.id];
         revealedCards.delete(q.id);
       });
       saveStateToStorage();
+      updateSubmitBtnUI();
       updateStats();
       filterDomain('wrong');
+      renderPalette();
       showToast('🔄 Đã mở lại ' + wrongQs.length + ' câu hỏi sai để bạn luyện lại!');
+    }
+
+    function isExamInProgress() {
+      return quizMode === 'exam' && !submittedExamSets.has(currentQuestionSet);
+    }
+
+    function isExamLocked() {
+      return quizMode === 'exam' && submittedExamSets.has(currentQuestionSet);
+    }
+
+    function updateSubmitBtnUI() {
+      const submitBtn = document.getElementById('submit-exam-btn');
+      if (!submitBtn) return;
+      if (isExamLocked()) {
+        submitBtn.innerHTML = '<span>📊 Xem bảng điểm</span>';
+        submitBtn.title = 'Xem lại bảng điểm đã nộp của bộ đề này';
+      } else {
+        submitBtn.innerHTML = '<span>🚀 Nộp bài thi</span>';
+        submitBtn.title = 'Nộp bài thi và nhận bảng điểm chuẩn hóa AWS 100-1000';
+      }
+    }
+
+    function formatElapsedTime(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const h = Math.floor(safe / 3600);
+      const m = Math.floor((safe % 3600) / 60);
+      const s = safe % 60;
+      const pad = n => String(n).padStart(2, '0');
+      if (h > 0) return pad(h) + ':' + pad(m) + ':' + pad(s);
+      return pad(m) + ':' + pad(s);
     }
 
     function submitExam() {
@@ -6558,6 +6686,10 @@ const htmlContent = `<!DOCTYPE html>
 
       const scaledScore = allQs.length > 0 ? (100 + Math.round((correctCount / allQs.length) * 900)) : 100;
       const isPassed = scaledScore >= 700;
+      const EXAM_TOTAL_SECONDS = 85 * 60;
+      const elapsedSeconds = Math.max(0, EXAM_TOTAL_SECONDS - examTimeRemaining);
+      const elapsedLabel = formatElapsedTime(elapsedSeconds);
+      const timeBoxLabel = (elapsedSeconds > 0 || isTimerStarted) ? 'Thời gian làm' : 'Chưa bật giờ';
 
       const modalBody = document.getElementById('scoreboard-body');
       if (!modalBody) return;
@@ -6634,12 +6766,16 @@ const htmlContent = `<!DOCTYPE html>
             <div class="num" style="color:#94a3b8;">\${unattemptedCount}</div>
             <div class="label">Chưa làm</div>
           </div>
+          <div class="score-stat-box time-box">
+            <div class="num" style="color:#38bdf8;">\${elapsedLabel}</div>
+            <div class="label">⏱️ \${timeBoxLabel}</div>
+          </div>
         </div>
 
         \${breakdownHtml}
 
         <div class="modal-actions">
-          \${wrongCount > 0 ? '<button class="modal-btn primary" onclick="reviewWrongFromModal()">🔴 Xem và sửa các câu làm sai</button>' : ''}
+          \${wrongCount > 0 ? '<button class="modal-btn primary" onclick="reviewWrongFromModal()">🔴 Xem các câu làm sai</button>' : ''}
           <button class="modal-btn secondary" onclick="restartExamFromModal()">🔄 Thi lại bài mới</button>
           <button class="modal-btn secondary" onclick="closeScoreboardModal()">✕ Đóng bảng điểm</button>
         </div>
@@ -6648,10 +6784,15 @@ const htmlContent = `<!DOCTYPE html>
       const modal = document.getElementById('scoreboard-modal');
       if (modal) modal.style.display = 'flex';
 
+      submittedExamSets.add(currentQuestionSet);
       isTimerStarted = false;
       isTimerPaused = true;
       updateTimerControlsUI();
+      updateSubmitBtnUI();
       saveStateToStorage();
+      updateStats();
+      renderQuiz();
+      renderPalette();
     }
 
     function closeScoreboardModal() {
@@ -7734,9 +7875,14 @@ const htmlContent = `<!DOCTYPE html>
       if (!drawer || !isPaletteOpen) return;
 
       const allQs = getAllQuestions();
+      const hideExamAnswers = isExamInProgress();
       let answeredCount = 0;
       let correctCount = 0;
       let wrongCount = 0;
+
+      if (hideExamAnswers && (paletteFilter === 'wrong' || paletteFilter === 'correct')) {
+        paletteFilter = 'all';
+      }
 
       const items = allQs.map((q, idx) => {
         const userSel = userAnswers[q.id] || [];
@@ -7745,7 +7891,9 @@ const htmlContent = `<!DOCTYPE html>
         let status = 'unanswered';
         if (isAttempted) {
           answeredCount++;
-          if (isQuestionCorrect(q)) {
+          if (hideExamAnswers) {
+            status = 'answered';
+          } else if (isQuestionCorrect(q)) {
             status = 'correct';
             correctCount++;
           } else {
@@ -7775,12 +7923,19 @@ const htmlContent = `<!DOCTYPE html>
         </button>
       \`).join('');
 
-      drawer.innerHTML = \`
-        <div class="palette-header">
-          <div class="palette-title">
-            <span>🔢 Bản đồ câu hỏi (\${answeredCount}/\${allQs.length} đã làm)</span>
-          </div>
-          <div class="palette-filters">
+      const filterBtnsHtml = hideExamAnswers
+        ? \`
+            <button class="palette-filter-btn \${paletteFilter === 'all' ? 'active' : ''}" onclick="setPaletteFilter('all')">
+              Tất cả (\${allQs.length})
+            </button>
+            <button class="palette-filter-btn \${paletteFilter === 'unanswered' ? 'active' : ''}" onclick="setPaletteFilter('unanswered')">
+              Chưa làm (\${unansweredCount})
+            </button>
+            <button class="palette-filter-btn \${paletteFilter === 'answered' ? 'active' : ''}" style="color:#38bdf8;" onclick="setPaletteFilter('answered')">
+              Đã làm (\${answeredCount})
+            </button>
+          \`
+        : \`
             <button class="palette-filter-btn \${paletteFilter === 'all' ? 'active' : ''}" onclick="setPaletteFilter('all')">
               Tất cả (\${allQs.length})
             </button>
@@ -7793,6 +7948,15 @@ const htmlContent = `<!DOCTYPE html>
             <button class="palette-filter-btn \${paletteFilter === 'correct' ? 'active' : ''}" style="color:#34d399;" onclick="setPaletteFilter('correct')">
               ✅ Đúng (\${correctCount})
             </button>
+          \`;
+
+      drawer.innerHTML = \`
+        <div class="palette-header">
+          <div class="palette-title">
+            <span>🔢 Bản đồ câu hỏi (\${answeredCount}/\${allQs.length} đã làm)</span>
+          </div>
+          <div class="palette-filters">
+            \${filterBtnsHtml}
           </div>
         </div>
         <div class="palette-grid">
@@ -8587,6 +8751,10 @@ const htmlContent = `<!DOCTYPE html>
 
     // Filter Logic
     function filterDomain(domainId) {
+      if (domainId === 'wrong' && isExamInProgress()) {
+        showToast('🔒 Đang ở Chế độ Thi — hãy nộp bài trước khi lọc câu sai!');
+        return;
+      }
       currentDomainFilter = domainId;
       document.querySelectorAll('.filter-chip').forEach(c => {
         const dFilter = c.getAttribute('data-filter');
@@ -8638,11 +8806,18 @@ const htmlContent = `<!DOCTYPE html>
           if (submitBtn) submitBtn.style.display = 'none';
         }
       }
+      updateSubmitBtnUI();
+      updateStats();
       renderQuiz();
+      renderPalette();
     }
 
-    function toggleCardExplanation(qId, event) {
+    function toggleCardExplanation(qId, event, prefix = 'quiz') {
       if (event) event.stopPropagation();
+      if (prefix === 'quiz' && isExamInProgress()) {
+        showToast('🔒 Đang ở Chế độ Thi — hãy nộp bài để xem đáp án & giải thích!');
+        return;
+      }
       if (revealedCards.has(qId)) {
         revealedCards.delete(qId);
       } else {
@@ -8657,6 +8832,7 @@ const htmlContent = `<!DOCTYPE html>
       for (const k in userAnswers) delete userAnswers[k];
       revealedCards.clear();
       retryingQuestionIds.clear();
+      submittedExamSets.clear();
       isTimerStarted = false;
       isTimerPaused = true;
       examTimeRemaining = 85 * 60;
@@ -8693,7 +8869,11 @@ const htmlContent = `<!DOCTYPE html>
     }
 
     // Option Click Handler
-    function handleOptionClick(qId, key, isMultiple) {
+    function handleOptionClick(qId, key, isMultiple, prefix = 'quiz') {
+      if (prefix === 'quiz' && isExamLocked()) {
+        showToast('🔒 Bài đã nộp — không thể thay đổi đáp án!');
+        return;
+      }
       if (!userAnswers[qId]) userAnswers[qId] = [];
       
       if (isMultiple) {
@@ -8742,35 +8922,43 @@ const htmlContent = `<!DOCTYPE html>
         }
       });
 
+      const hideExamAnswers = isExamInProgress();
       const attEl = document.getElementById('stats-attempted');
       if (attEl) attEl.textContent = \`\${attemptedCount}/\${allQs.length}\`;
       const corEl = document.getElementById('stats-correct');
-      if (corEl) corEl.textContent = correctCount;
+      if (corEl) corEl.textContent = hideExamAnswers ? '—' : correctCount;
       const pct = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
       const accEl = document.getElementById('stats-accuracy');
-      if (accEl) accEl.textContent = pct + '%';
+      if (accEl) accEl.textContent = hideExamAnswers ? '—' : (pct + '%');
 
       // Badges on filter chips
       const wrongBadge = document.getElementById('wrong-count-badge');
-      if (wrongBadge) wrongBadge.textContent = wrongCount;
+      if (wrongBadge) wrongBadge.textContent = hideExamAnswers ? '—' : wrongCount;
       const starBadge = document.getElementById('star-count-badge');
       if (starBadge) starBadge.textContent = bookmarkedQuestions.size;
 
-      // Show retry wrong questions button if there are wrong answers
+      // Show retry wrong questions button if there are wrong answers (after submit or in study mode)
       const retryBtn = document.getElementById('retry-wrong-btn');
       if (retryBtn) {
-        retryBtn.style.display = wrongCount > 0 ? 'inline-flex' : 'none';
+        retryBtn.style.display = (!hideExamAnswers && wrongCount > 0) ? 'inline-flex' : 'none';
       }
+      updateSubmitBtnUI();
     }
 
     // Reusable Question Cards Renderer
     function renderQuestionsListHtml(questions, prefix = '') {
+      const isQuizPrefix = prefix === 'quiz';
+      const hideAnswersInExam = isQuizPrefix && isExamInProgress();
+      const lockOptionsInExam = isQuizPrefix && isExamLocked();
+
       return questions.map((q, idx) => {
         const userSel = userAnswers[q.id] || [];
         const isAttempted = userSel.length > 0;
         const correctLetters = getQuestionCorrectLetters(q);
         const isRevealedByCard = revealedCards.has(q.id);
-        const shouldShowExplanation = (quizMode === 'study') || isRevealedByCard || (q.isMultiple ? userSel.length === 2 : userSel.length === 1);
+        const shouldShowExplanation = hideAnswersInExam
+          ? false
+          : ((quizMode === 'study') || lockOptionsInExam || isRevealedByCard || (q.isMultiple ? userSel.length === 2 : userSel.length === 1));
         const isBookmarked = bookmarkedQuestions.has(q.id);
         const curSpeed = (typeof questionAudioManager !== 'undefined' && questionAudioManager.speed) ? questionAudioManager.speed : 1.0;
 
@@ -8790,11 +8978,12 @@ const htmlContent = `<!DOCTYPE html>
             if (isCorrect) stateClass = 'selected-correct';
             else if (isSelected && !isCorrect) stateClass = 'selected-wrong';
           } else if (isSelected) {
-            stateClass = 'highlight-correct';
+            stateClass = hideAnswersInExam ? 'selected-neutral' : 'highlight-correct';
           }
+          if (lockOptionsInExam) stateClass += ' locked';
 
           return \`
-            <div class="option-item \${stateClass}" onclick="handleOptionClick('\${q.id}', '\${opt.key}', \${q.isMultiple})">
+            <div class="option-item \${stateClass}" onclick="handleOptionClick('\${q.id}', '\${opt.key}', \${q.isMultiple}, '\${prefix}')">
               <span class="opt-key">\${opt.key}</span>
               <span class="opt-text">\${opt.text}</span>
             </div>
@@ -8815,9 +9004,9 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="q-type-tag">\${q.isMultiple ? '⚠️ Choose TWO' : 'Single Choice'}</span>
               </div>
               <div class="q-meta-actions">
-                <button class="q-toggle-btn" onclick="toggleCardExplanation('\${q.id}', event)" title="Bật/Tắt giải thích riêng cho câu này">
+                \${hideAnswersInExam ? '' : \`<button class="q-toggle-btn" onclick="toggleCardExplanation('\${q.id}', event, '\${prefix}')" title="Bật/Tắt giải thích riêng cho câu này">
                   \${shouldShowExplanation ? '🙈 Ẩn giải thích' : '👁️ Xem giải thích'}
-                </button>
+                </button>\`}
                 \${hasAudio ? \`<button class="q-audio-btn" id="btn-audio-\${q.id}" onclick="toggleQuestionAudio('\${q.id}', event)" title="Nghe audio giải thích tình huống (\${qDurLabel})"><span class="q-audio-icon">🔊</span><span class="q-audio-text">Nghe (\${qDurLabel})</span></button>\` : ''}
                 <button class="q-bookmark-btn \${isBookmarked ? 'active' : ''}" onclick="toggleBookmark('\${q.id}', event)" title="\${isBookmarked ? 'Bỏ đánh dấu sao câu hỏi này' : 'Đánh dấu sao câu hỏi này để ôn lại'}">
                   <span>\${isBookmarked ? '⭐' : '☆'}</span>

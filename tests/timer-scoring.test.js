@@ -117,3 +117,65 @@ test("isQuestionCorrect and isQuestionWrong accurately identify correct and wron
   expect(isQuestionCorrect(qSingle)).toBe(false);
   expect(isQuestionWrong(qSingle)).toBe(false);
 });
+
+test("Scoreboard report calculates and displays elapsed exam time", () => {
+  const fs = require("fs");
+  for (const filePath of ["index.html", "aif-c01-study-guide/index.html"]) {
+    const html = fs.readFileSync(filePath, "utf8");
+
+    // Extract and test formatElapsedTime directly
+    const fnMatch = html.match(/function formatElapsedTime\(sec\) \{[\s\S]*?\n    \}/);
+    expect(fnMatch).not.toBeNull();
+    const formatElapsedTime = new Function(fnMatch[0] + "\nreturn formatElapsedTime;")();
+
+    expect(formatElapsedTime(0)).toBe("00:00");
+    expect(formatElapsedTime(754)).toBe("12:34");
+    expect(formatElapsedTime(3600)).toBe("01:00:00");
+    expect(formatElapsedTime(5100)).toBe("01:25:00");
+    expect(formatElapsedTime(-10)).toBe("00:00");
+
+    // submitExam renders elapsed time into .score-stat-box.time-box
+    expect(html).toContain("const elapsedSeconds = Math.max(0, EXAM_TOTAL_SECONDS - examTimeRemaining);");
+    expect(html).toContain('class="score-stat-box time-box"');
+    expect(html).toContain("Chưa bật giờ");
+    expect(html).toContain("Thời gian làm");
+
+    // Desktop uses 4-column grid; mobile puts time-box full-width cleanly
+    expect(html).toMatch(/\.score-stats-grid\s*\{[^}]*repeat\(4,\s*1fr\)/);
+    expect(html).toMatch(/\.score-stat-box\.time-box\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+
+    // Scoreboard modal close button is properly styled and never squishes
+    expect(html).toMatch(/\.modal-close-btn\s*\{[^}]*width:\s*32px/);
+    expect(html).toMatch(/\.modal-close-btn\s*\{[^}]*flex-shrink:\s*0/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.modal-close-btn\s*\{[^}]*background:\s*#f1f5f9/);
+  }
+});
+
+test("Exam mode hides answers until submission and locks answers after submission", () => {
+  const fs = require("fs");
+  for (const filePath of ["index.html", "aif-c01-study-guide/index.html"]) {
+    const html = fs.readFileSync(filePath, "utf8");
+
+    // Tracks submitted exam sets in state & localStorage
+    expect(html).toContain("let submittedExamSets = new Set();");
+    expect(html).toContain("aif_submitted_sets");
+    expect(html).toContain("function isExamInProgress()");
+    expect(html).toContain("function isExamLocked()");
+    expect(html).toContain("submittedExamSets.add(currentQuestionSet);");
+
+    // Neutral selection & locked CSS styles exist for both dark and light modes
+    expect(html).toMatch(/\.option-item\.selected-neutral\s*\{[^}]*border-color:\s*#38bdf8/);
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.option-item\.selected-neutral\s*\{[^}]*border-color:\s*#0284c7/);
+    expect(html).toMatch(/\.option-item\.locked\s*\{[^}]*cursor:\s*default/);
+    expect(html).toMatch(/\.palette-pill\.answered\s*\{/);
+
+    // Functional simulation of handleOptionClick locking and reveal logic
+    expect(html).toContain("if (prefix === 'quiz' && isExamLocked())");
+    expect(html).toContain("if (prefix === 'quiz' && isExamInProgress())");
+    expect(html).toContain("hideAnswersInExam ? 'selected-neutral' : 'highlight-correct'");
+    expect(html).toContain("if (lockOptionsInExam) stateClass += ' locked';");
+    expect(html).toContain("submittedExamSets.delete(currentQuestionSet);");
+    expect(html).toContain("submittedExamSets.clear();");
+    expect(html).toContain("Xem các câu làm sai");
+  }
+});
