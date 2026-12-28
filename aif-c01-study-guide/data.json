@@ -3479,7 +3479,7 @@
   "mockExams": [
     {
       "id": "mock1",
-      "name": "Practice Test 01 - AWS AIF-C01",
+      "name": "Practice Test 01 - AWS AIF-C01 (Dumps)",
       "totalQuestions": 65,
       "questions": [
         {
@@ -5444,7 +5444,7 @@
     },
     {
       "id": "mock2",
-      "name": "Practice Test 02 - AWS AIF-C01",
+      "name": "Practice Test 02 - AWS AIF-C01 (Dumps)",
       "totalQuestions": 65,
       "questions": [
         {
@@ -7417,7 +7417,7 @@
     },
     {
       "id": "mock3",
-      "name": "Practice Test 03 - AWS AIF-C01",
+      "name": "Practice Test 03 - AWS AIF-C01 (Dumps)",
       "totalQuestions": 65,
       "questions": [
         {
