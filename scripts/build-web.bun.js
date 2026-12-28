@@ -39,14 +39,17 @@ function cleanMath(text) {
   return text
     .replace(/\$\s*\\rightarrow\s*\$/g, " &rarr; ")
     .replace(/\$\s*\\to\s*\$/g, " &rarr; ")
+    .replace(/\$\s*\\approx\s*\$/g, " ≈ ")
     .replace(/\\rightarrow/g, " &rarr; ")
     .replace(/\\to\b/g, " &rarr; ")
+    .replace(/\\approx/g, "≈")
     .replace(/\$\\le\s*(\d+)\$/g, " &le; $1 ")
-    .replace(/\$([^\$]+)\$/g, (m, expr) => {
+    .replace(/\$\$?([^\$]+)\$\$?/g, (m, expr) => {
       let cleaned = expr
         .replace(/\\text\{([^}]+)\}/g, "$1")
         .replace(/\\rightarrow/g, " &rarr; ")
         .replace(/\\to\b/g, " &rarr; ")
+        .replace(/\\approx/g, "≈")
         .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)");
       return `<code class="math-tag">${cleaned}</code>`;
     });
@@ -8852,15 +8855,18 @@ const htmlContent = `<!DOCTYPE html>
       return text
         .replace(/\\$\\s*\\\\rightarrow\\s*\\$/g, ' &rarr; ')
         .replace(/\\$\\s*\\\\to\\s*\\$/g, ' &rarr; ')
+        .replace(/\\$\\s*\\\\approx\\s*\\$/g, ' ≈ ')
         .replace(/\\\\rightarrow/g, ' &rarr; ')
         .replace(/\\\\to\\b/g, ' &rarr; ')
+        .replace(/\\\\approx/g, '≈')
         .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')
         .replace(/\\*(.*?)\\*/g, '<em>$1</em>')
+        .replace(/\`([^\`]+)\`/g, '<code class="math-tag">$1</code>')
         .split('\\n')
         .map(line => {
           const trimmed = line.trim();
           if (!trimmed) return '';
-          if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          if (trimmed.startsWith('- ') || trimmed.startsWith('* ') || trimmed.startsWith('• ')) {
             return \`<div class="exp-bullet"><span class="exp-bullet-text">\${trimmed.substring(2)}</span></div>\`;
           }
           return \`<p style="margin-bottom:0.4rem;">\${trimmed}</p>\`;
@@ -8985,7 +8991,7 @@ const htmlContent = `<!DOCTYPE html>
           return \`
             <div class="option-item \${stateClass}" onclick="handleOptionClick('\${q.id}', '\${opt.key}', \${q.isMultiple}, '\${prefix}')">
               <span class="opt-key">\${opt.key}</span>
-              <span class="opt-text">\${opt.text}</span>
+              <span class="opt-text">\${opt.text.replace(/\\n/g, '<br>')}</span>
             </div>
           \`;
         }).join('');
@@ -9043,7 +9049,7 @@ const htmlContent = `<!DOCTYPE html>
             <!-- Explanation Drawer -->
             <div class="explanation-drawer \${shouldShowExplanation ? 'revealed' : ''}">
               <div class="exp-section">
-                <div class="exp-title correct">✅ Đáp án đúng: \${q.correctAnswer}</div>
+                <div class="exp-title correct">✅ Đáp án đúng: \${q.correctAnswer.replace(/\\n/g, '<br>')}</div>
               </div>
               <div class="exp-section">
                 <div class="exp-title reason">🎯 Lý do chọn (Keyword Triggers):</div>

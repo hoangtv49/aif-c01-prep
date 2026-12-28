@@ -1788,7 +1788,7 @@
     {
       "number": 49,
       "status": "Skipped",
-      "stem": "A company wants to deploy a conversational chatbot to answer customer questions. The chatbot is based on a ne-tuned Amazon SageMaker JumpStart model. The application must comply with multiple regulatory frameworks. Which capabilities can the company show compliance for? (Choose two.)",
+      "stem": "A company wants to deploy a conversational chatbot to answer customer questions. The chatbot is based on a fine-tuned Amazon SageMaker JumpStart model. The application must comply with multiple regulatory frameworks. Which capabilities can the company show compliance for? (Choose two.)",
       "options": [
         {
           "key": "A",
@@ -1938,23 +1938,23 @@
     {
       "number": 53,
       "status": "Skipped",
-      "stem": "A company is designing a customer service chatbot by using a ne-tuned large language model (LLM). The company wants to ensure that the chatbot uses responsible AI characteristics. Select the correct responsible AI characteristic from the following list for each application design action. Each responsible AI characteristic should be selected one time or not at all.",
+      "stem": "A company is designing a customer service chatbot by using a fine-tuned large language model (LLM). The company wants to ensure that the chatbot uses responsible AI characteristics. Select the correct responsible AI characteristic from the following list for each application design action. Each responsible AI characteristic should be selected one time or not at all.",
       "options": [
         {
           "key": "A",
-          "text": "Anonymize personal information during training data preparation: Safety Design the customer service chatbot to provide explainable decisions: Privacy and security Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Transparency"
+          "text": "Anonymize personal information during training data preparation: Safety\nDesign the customer service chatbot to provide explainable decisions: Privacy and security\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Transparency"
         },
         {
           "key": "B",
-          "text": "Anonymize personal information during training data preparation: Safety Design the customer service chatbot to provide explainable decisions: Transparency Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Privacy and security"
+          "text": "Anonymize personal information during training data preparation: Safety\nDesign the customer service chatbot to provide explainable decisions: Transparency\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Privacy and security"
         },
         {
           "key": "C",
-          "text": "Anonymize personal information during training data preparation: Transparency Design the customer service chatbot to provide explainable decisions: Privacy and security Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
+          "text": "Anonymize personal information during training data preparation: Transparency\nDesign the customer service chatbot to provide explainable decisions: Privacy and security\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
         },
         {
           "key": "D",
-          "text": "Anonymize personal information during training data preparation: Privacy and security Design the customer service chatbot to provide explainable decisions: Transparency Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
+          "text": "Anonymize personal information during training data preparation: Privacy and security\nDesign the customer service chatbot to provide explainable decisions: Transparency\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
         }
       ],
       "correctAnswer": [
@@ -1975,15 +1975,15 @@
       "options": [
         {
           "key": "A",
-          "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning The company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning The company wants to retrain the model by using more unlabeled data over time : Continued pre-training"
+          "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\nThe company wants to retrain the model by using more unlabeled data over time : Continued pre-training"
         },
         {
           "key": "B",
-          "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning The company wants to improve the model's domain knowledge by providing specific documents : Continued pre-training The company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
+          "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning\nThe company wants to improve the model's domain knowledge by providing specific documents : Continued pre-training\nThe company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
         },
         {
           "key": "C",
-          "text": "The company wants to improve the model's performance on specific tasks and examples : Continued pre-training The company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning The company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
+          "text": "The company wants to improve the model's performance on specific tasks and examples : Continued pre-training\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\nThe company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
         }
       ],
       "correctAnswer": [
@@ -2004,19 +2004,19 @@
       "options": [
         {
           "key": "A",
-          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Few-shot learning"
+          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Few-shot learning"
         },
         {
           "key": "B",
-          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
+          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
         },
         {
           "key": "C",
-          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Zero-shot learning"
+          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Zero-shot learning"
         },
         {
           "key": "D",
-          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Few-shot learning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
+          "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Few-shot learning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
         }
       ],
       "correctAnswer": [
@@ -2037,19 +2037,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Binary classification : Supervised learning Multi-class classification : Supervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+          "text": "Binary classification : Supervised learning\nMulti-class classification : Supervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
         },
         {
           "key": "B",
-          "text": "Binary classification : Supervised learning Multi-class classification : Unsupervised learning K-means clustering : Supervised learning Dimensionality reduction : Unsupervised learning"
+          "text": "Binary classification : Supervised learning\nMulti-class classification : Unsupervised learning\nK-means clustering : Supervised learning\nDimensionality reduction : Unsupervised learning"
         },
         {
           "key": "C",
-          "text": "Binary classification : Supervised learning Multi-class classification : Unsupervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+          "text": "Binary classification : Supervised learning\nMulti-class classification : Unsupervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
         },
         {
           "key": "D",
-          "text": "Binary classification : Unsupervised learning Multi-class classification : Supervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+          "text": "Binary classification : Unsupervised learning\nMulti-class classification : Supervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
         }
       ],
       "correctAnswer": [
@@ -2070,19 +2070,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters Avoid subjects related to illegal investment advice or legal advice : Word filters Detect and block specific offensive terms : Contextual grounding check Detect and filter out information in the model's responses that is not grounded in the provided source information: Denied topics"
+          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\nAvoid subjects related to illegal investment advice or legal advice : Word filters\nDetect and block specific offensive terms : Contextual grounding check\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Denied topics"
         },
         {
           "key": "B",
-          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Denied topics Avoid subjects related to illegal investment advice or legal advice : Content filters Detect and block specific offensive terms : Word filters Detect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
+          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Denied topics\nAvoid subjects related to illegal investment advice or legal advice : Content filters\nDetect and block specific offensive terms : Word filters\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
         },
         {
           "key": "C",
-          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Contextual grounding check Avoid subjects related to illegal investment advice or legal advice : Content filters Detect and block specific offensive terms : Denied topics Detect and filter out information in the model's responses that is not grounded in the provided source information: Word filters"
+          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Contextual grounding check\nAvoid subjects related to illegal investment advice or legal advice : Content filters\nDetect and block specific offensive terms : Denied topics\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Word filters"
         },
         {
           "key": "D",
-          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters Avoid subjects related to illegal investment advice or legal advice : Denied topics Detect and block specific offensive terms : Word filters Detect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
+          "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\nAvoid subjects related to illegal investment advice or legal advice : Denied topics\nDetect and block specific offensive terms : Word filters\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
         }
       ],
       "correctAnswer": [
@@ -2103,19 +2103,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Batch transform"
+          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Batch transform"
         },
         {
           "key": "B",
-          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
         },
         {
           "key": "C",
-          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
         },
         {
           "key": "D",
-          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference A data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+          "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
         }
       ],
       "correctAnswer": [
@@ -2136,19 +2136,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The models must be taught a new domain-specific task : Data augmentation A limited amount of labeled data is available and more data is needed : Model fine-tuning Only unlabeled data is available : Continued pre-training"
+          "text": "The models must be taught a new domain-specific task : Data augmentation\nA limited amount of labeled data is available and more data is needed : Model fine-tuning\nOnly unlabeled data is available : Continued pre-training"
         },
         {
           "key": "B",
-          "text": "The models must be taught a new domain-specific task : Model fine-tuning A limited amount of labeled data is available and more data is needed : Data augmentation Only unlabeled data is available : Continued pre-training"
+          "text": "The models must be taught a new domain-specific task : Model fine-tuning\nA limited amount of labeled data is available and more data is needed : Data augmentation\nOnly unlabeled data is available : Continued pre-training"
         },
         {
           "key": "C",
-          "text": "The models must be taught a new domain-specific task : Continued pre-training A limited amount of labeled data is available and more data is needed : Data augmentation Only unlabeled data is available : Model fine-tuning"
+          "text": "The models must be taught a new domain-specific task : Continued pre-training\nA limited amount of labeled data is available and more data is needed : Data augmentation\nOnly unlabeled data is available : Model fine-tuning"
         },
         {
           "key": "D",
-          "text": "The models must be taught a new domain-specific task : Data augmentation A limited amount of labeled data is available and more data is needed : Continued pre-training Only unlabeled data is available : Model fine-tuning"
+          "text": "The models must be taught a new domain-specific task : Data augmentation\nA limited amount of labeled data is available and more data is needed : Continued pre-training\nOnly unlabeled data is available : Model fine-tuning"
         }
       ],
       "correctAnswer": [
@@ -2169,19 +2169,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Step 1 : Define business goal and frame ML problem Step 2 : Develop model Step 3 : Deploy model Step 4 : Monitor model"
+          "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Develop model\nStep 3 : Deploy model\nStep 4 : Monitor model"
         },
         {
           "key": "B",
-          "text": "Step 1 : Develop model Step 2 : Deploy model Step 3 : Monitor model Step 4 : Define business goal and frame ML problem"
+          "text": "Step 1 : Develop model\nStep 2 : Deploy model\nStep 3 : Monitor model\nStep 4 : Define business goal and frame ML problem"
         },
         {
           "key": "C",
-          "text": "Step 1 : Define business goal and frame ML problem Step 2 : Deploy model Step 3 : Develop model Step 4 : Monitor model"
+          "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Deploy model\nStep 3 : Develop model\nStep 4 : Monitor model"
         },
         {
           "key": "D",
-          "text": "Step 1 : Define business goal and frame ML problem Step 2 : Develop model Step 3 : Monitor model Step 4 : Deploy model"
+          "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Develop model\nStep 3 : Monitor model\nStep 4 : Deploy model"
         }
       ],
       "correctAnswer": [
@@ -2202,7 +2202,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Increase the number of generation steps."
+          "text": "Increase the number of generation steps"
         },
         {
           "key": "B",
@@ -2214,7 +2214,7 @@
         },
         {
           "key": "D",
-          "text": "Increase the prompt strength."
+          "text": "Increase the prompt strength"
         }
       ],
       "correctAnswer": [

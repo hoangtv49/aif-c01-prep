@@ -925,7 +925,7 @@
           "❌ C. Test dataset\n→ Sai. Test dataset chỉ được dùng một lần ở giai đoạn cuối cùng để đánh giá khách quan hiệu suất mô hình trước khi triển khai, tránh việc vô tình tối ưu hóa quá khớp vào tập test.",
           "❌ D. Production inference dataset\n→ Sai. Dữ liệu suy luận thực tế (production inference) là dữ liệu phát sinh sau khi triển khai, không thuộc ba tập chuẩn (train/validation/test) dùng trong quá trình huấn luyện và tinh chỉnh."
         ],
-        "tips": "Phân biệt 3 tập dữ liệu:\n• Training → Học trọng số (weights/parameters)\n• Validation → Tinh chỉnh siêu tham số (hyperparameters)\n• Test → Đánh giá cuối cùng trước khi deploy.\n\nLưu ý: Trong video, phương án D không được đọc nguyên văn (chỉ nói là không thuộc 3 tập train/val/test), nên được bổ sung bằng một phương án sai rõ ràng để hoàn chỉnh câu hỏi."
+        "tips": "Phân biệt 3 tập dữ liệu:\n- Training → Học trọng số (weights/parameters)\n- Validation → Tinh chỉnh siêu tham số (hyperparameters)\n- Test → Đánh giá cuối cùng trước khi deploy.\n\nLưu ý: Trong video, phương án D không được đọc nguyên văn (chỉ nói là không thuộc 3 tập train/val/test), nên được bổ sung bằng một phương án sai rõ ràng để hoàn chỉnh câu hỏi."
       },
       "type": "single"
     },
@@ -1184,7 +1184,7 @@
           "❌ B. Amazon Bedrock\n→ Sai. Dù Amazon Bedrock cung cấp API và có thể xử lý nhiều dạng dữ liệu, mục tiêu cốt lõi của Bedrock là cung cấp quyền truy cập không máy chủ (serverless) vào các Foundation Models (FM) cho Generative AI, thay vì nhóm API AI chuyên biệt huấn luyện sẵn cho từng tác vụ vision/speech/text.",
           "❌ D. Amazon EC2\n→ Sai. Amazon EC2 là dịch vụ máy chủ ảo (IaaS), không phải dịch vụ API AI huấn luyện sẵn."
         ],
-        "tips": "Phân biệt nhanh 3 nhóm dịch vụ AWS:\n• \"Build custom ML models\" → Amazon SageMaker.\n• \"Generative AI / Access to foundation models (FMs)\" → Amazon Bedrock.\n• \"Pre-trained AI APIs\" (vision, speech, text: Rekognition, Transcribe, Polly, Comprehend, Lex, Textract) → AWS AI Services."
+        "tips": "Phân biệt nhanh 3 nhóm dịch vụ AWS:\n- \"Build custom ML models\" → Amazon SageMaker.\n- \"Generative AI / Access to foundation models (FMs)\" → Amazon Bedrock.\n- \"Pre-trained AI APIs\" (vision, speech, text: Rekognition, Transcribe, Polly, Comprehend, Lex, Textract) → AWS AI Services."
       },
       "type": "single"
     },
@@ -1332,7 +1332,7 @@
           "❌ B. Amazon SageMaker Ground Truth\n→ Sai. Ground Truth hỗ trợ gán nhãn để tạo tập dữ liệu chất lượng cao có con người tham gia (human-in-the-loop), chỉ phục vụ giai đoạn chuẩn bị dữ liệu/đánh giá, không giải thích dự đoán ở giai đoạn production.",
           "❌ C. Amazon SageMaker Data Wrangler\n→ Sai. Data Wrangler là công cụ chuẩn bị dữ liệu (data preparation), chỉ áp dụng cho giai đoạn 1 trước huấn luyện chứ không hỗ trợ giải thích dự đoán sau triển khai."
         ],
-        "tips": "Mẹo phân biệt tính năng SageMaker:\n• Data drift / model quality in production → Model Monitor.\n• Human-in-the-loop / gán nhãn dữ liệu chất lượng cao → Ground Truth.\n• Data preparation → Data Wrangler.\n• Bias detection + explainability (cả pre-training lẫn post-deployment) → Amazon SageMaker Clarify.\n(Lưu ý: trong video, người trình bày gọi tắt/nhầm tên \"Amazon SageMaker Clarify\" thành \"Data Clarify\" và \"Data Wrangler\" thành \"Data Wangler\".)"
+        "tips": "Mẹo phân biệt tính năng SageMaker:\n- Data drift / model quality in production → Model Monitor.\n- Human-in-the-loop / gán nhãn dữ liệu chất lượng cao → Ground Truth.\n- Data preparation → Data Wrangler.\n- Bias detection + explainability (cả pre-training lẫn post-deployment) → Amazon SageMaker Clarify.\n(Lưu ý: trong video, người trình bày gọi tắt/nhầm tên \"Amazon SageMaker Clarify\" thành \"Data Clarify\" và \"Data Wrangler\" thành \"Data Wangler\".)"
       },
       "type": "single"
     },
@@ -1406,7 +1406,7 @@
           "❌ C. AWS Key Management Service (AWS KMS)\n→ Sai. AWS KMS dùng để mã hóa (encryption), giải mã (decryption) và xoay vòng khóa (key rotation), không quản lý quyền \"ai được truy cập và làm gì\".",
           "❌ D. AWS Shield\n→ Sai. AWS Shield dùng để bảo vệ mạng chống tấn công DDoS, không liên quan đến phân quyền truy cập tài nguyên AI/ML."
         ],
-        "tips": "Phân biệt nhanh 4 dịch vụ bảo mật AWS:\n• Permissions, roles, policies, \"who can access / what actions\" → AWS IAM.\n• API logs, audit trail, \"who did what\" → AWS CloudTrail.\n• Encryption, decryption, key rotation → AWS KMS.\n• DDoS & network protection → AWS Shield."
+        "tips": "Phân biệt nhanh 4 dịch vụ bảo mật AWS:\n- Permissions, roles, policies, \"who can access / what actions\" → AWS IAM.\n- API logs, audit trail, \"who did what\" → AWS CloudTrail.\n- Encryption, decryption, key rotation → AWS KMS.\n- DDoS & network protection → AWS Shield."
       },
       "type": "single"
     },
@@ -1437,13 +1437,13 @@
       ],
       "explanation": {
         "summary": "Ngữ cảnh: Hỏi tham số Top-K sampling giới hạn điều gì khi LLM sinh văn bản.\n\nTừ khóa: Top-K sampling, limit.\n\nCâu hỏi: Top-K sampling giới hạn thành phần nào?",
-        "correct": "The top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.25), \"running\" (0.15), \"eating\" (0.10), \"flying\" (0.05):\n• Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n• So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.25 + 0.15 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
+        "correct": "The top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.25), \"running\" (0.15), \"eating\" (0.10), \"flying\" (0.05):\n- Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n- So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.25 + 0.15 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
         "incorrect": [
           "❌ A. The number of training epochs\n→ Sai. Top-K là tham số suy luận (inference/decoding), không liên quan đến số epoch trong quá trình huấn luyện mô hình.",
           "❌ C. The total output length\n→ Sai. Độ dài tối đa của đầu ra được kiểm soát bởi các tham số như Max Tokens / response length, không phải Top-K.",
           "❌ D. The embedding dimensionality\n→ Sai. Số chiều vector embedding là thuộc tính kiến trúc của mô hình embedding, không liên quan đến Top-K sampling."
         ],
-        "tips": "Phân biệt nhanh 3 tham số decoding khi thi:\n• Temperature (thấp → ổn định/dễ đoán; cao → sáng tạo/đa dạng hơn).\n• Top-K → giới hạn cố định K token có xác suất cao nhất tại mỗi bước.\n• Top-P → giới hạn theo ngưỡng xác suất tích lũy (cumulative probability)."
+        "tips": "Phân biệt nhanh 3 tham số decoding khi thi:\n- Temperature (thấp → ổn định/dễ đoán; cao → sáng tạo/đa dạng hơn).\n- Top-K → giới hạn cố định K token có xác suất cao nhất tại mỗi bước.\n- Top-P → giới hạn theo ngưỡng xác suất tích lũy (cumulative probability)."
       },
       "type": "single"
     },
@@ -1480,7 +1480,7 @@
           "❌ C. Performance\n→ Sai. Performance (Hiệu năng/độ chính xác) đề cập đến các chỉ số như accuracy hoặc chất lượng dự đoán, không đảm bảo đầu ra có thể giải thích được.",
           "❌ D. Latency\n→ Sai. Latency (Độ trễ) đo thời gian phản hồi nhanh hay chậm của mô hình, không phải khả năng giải thích."
         ],
-        "tips": "Mẹo bắt từ khóa:\n• Scale users/data/traffic → Scalability.\n• Explainability, interpretability, trust, accountability → Transparency.\n• Metrics, accuracy, quality of prediction → Performance.\n• Response time → Latency."
+        "tips": "Mẹo bắt từ khóa:\n- Scale users/data/traffic → Scalability.\n- Explainability, interpretability, trust, accountability → Transparency.\n- Metrics, accuracy, quality of prediction → Performance.\n- Response time → Latency."
       },
       "type": "single"
     },

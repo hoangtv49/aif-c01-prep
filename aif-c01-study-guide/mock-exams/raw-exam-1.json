@@ -371,7 +371,7 @@
         "summary": "Ngữ cảnh: Công ty thiết lập công cụ dịch thuật (translation tool) và muốn đánh giá hiệu suất (evaluate the performance).\n\nChiến lược: Thiết lập một quy trình song song so sánh phản hồi từ công cụ với phản hồi từ người thật (responses from actual humans) trên cùng một tài liệu.\n\nYêu cầu: Chiến lược nào nên được sử dụng để đánh giá công cụ dịch thuật?",
         "correct": "Use the Bilingual Evaluation Understudy (BLEU) score to estimate the relative translation quality of the two methods.\n\n→ BLEU Score là chỉ số tiêu chuẩn (standard metric) cho việc đánh giá dịch máy (machine translation). Khi so sánh hai phương pháp (Công cụ dịch thuật vs. Người thật) với cùng một tài liệu, mục tiêu là ước tính chất lượng tương đối (relative quality) của công cụ so với chuẩn mực (người thật). BLEU đo lường mức độ trùng lặp (overlap) giữa đầu ra của công cụ và bản dịch tham chiếu (người thật).",
         "incorrect": [
-          "❌ A. Use the BERTScore to estimate the absolute translation quality of the two methods.",
+          "❌ A. Use the BERTScore to estimate the absolute translation quality of the two methods.\n→ Sai. Các chỉ số tự động như BERTScore hay BLEU không đo được chất lượng tuyệt đối (absolute quality) của bản dịch; chúng chỉ hiệu quả khi so sánh tương đối (relative comparison) giữa các hệ thống hoặc so với bản dịch tham chiếu.",
           "❌ C. Use the BERTScore to estimate the relative translation quality of the two methods.\n→ Sai. Mặc dù BERTScore là một chỉ số hiện đại và thường tốt hơn BLEU trong việc đánh giá tính tương đồng ngữ nghĩa (semantic similarity), nhưng BLEU vẫn là chỉ số tiêu chuẩn ngành (industry standard) và được chấp nhận rộng rãi nhất khi so sánh các hệ thống dịch thuật.",
           "❌ D. Use the Bilingual Evaluation Understudy (BLEU) score to estimate the absolute translation quality of the two methods.\n→ Sai. Các chỉ số tự động (như BLEU) thường không thể ước tính chất lượng tuyệt đối (absolute quality) của một bản dịch. Chúng chỉ hiệu quả trong việc so sánh tương đối (relative comparison) giữa các hệ thống hoặc so với bản dịch tham chiếu."
         ],
@@ -556,7 +556,7 @@
         "summary": "Mục tiêu: Tạo một chatbot giúp khách hàng tìm sản phẩm trong cửa hàng (find products in the store).\n\nYêu cầu: Chatbot phải kiểm tra kho hàng theo thời gian thực (check the inventory in real time) và cung cấp vị trí sản phẩm (product location).\n\nCâu hỏi: Kỹ thuật prompt engineering nào nên được sử dụng để xây dựng chatbot?",
         "correct": "Reasoning and acting (ReAct) prompting\n\n→ Chatbot này cần phải Lý luận (Reasoning) để xác định nhu cầu của người dùng (tìm sản phẩm), sau đó Hành động (Acting) bằng cách gọi một công cụ bên ngoài (External tool/API call) để kiểm tra kho hàng theo thời gian thực (check inventory in real time) và lấy vị trí. ReAct (Reasoning and Acting) là kỹ thuật được thiết kế để kích hoạt các bước lý luận và hành động bên ngoài tuần tự này.",
         "incorrect": [
-          "❌ B. Zero-shot prompting",
+          "❌ B. Zero-shot prompting\n→ Sai. Zero-shot prompting chỉ gửi trực tiếp câu hỏi/chỉ thị cho LLM mà không có cơ chế gọi công cụ hoặc API bên ngoài để tra cứu tồn kho theo thời gian thực (real-time inventory).",
           "❌ C. Few-shot prompting\n→ Sai. Các kỹ thuật này chỉ cung cấp ngữ cảnh hoặc ví dụ nhưng không kích hoạt khả năng gọi công cụ bên ngoài (tool-calling/API calling) để tương tác với dữ liệu thời gian thực (real-time data) bên ngoài LLM.",
           "❌ D. Least-to-most prompting\n→ Sai. Kỹ thuật này phân chia vấn đề lớn thành nhiều bước suy luận nhỏ (smaller reasoning steps). Nó không liên quan trực tiếp đến việc gọi API/công cụ bên ngoài để truy vấn dữ liệu thời gian thực."
         ],
@@ -1524,7 +1524,7 @@
         "correct": "Providing the ability to mathematically compare texts\n\n→ Vector Embeddings là các biểu diễn số (numerical) của văn bản (từ, câu, tài liệu) trong không gian vector, dùng để đo lường sự tương đồng ngữ nghĩa (semantic similarity) giữa các đoạn văn bản khác nhau.",
         "incorrect": [
           "❌ B. Grouping a set of characters to be treated as a single unit\n→ Sai. Đây là chức năng của Tokenization, chuyển văn bản thành các token có ý nghĩa.",
-          "❌ C. Splitting text into manageable pieces of data\n→ Sai.Đây là mục đích của Tokenization hoặc Chunking (chia đoạn), không phải là mục đích của việc tạo Embeddings.",
+          "❌ C. Splitting text into manageable pieces of data\n→ Sai. Đây là mục đích của Tokenization hoặc Chunking (chia đoạn), không phải là mục đích của việc tạo Embeddings.",
           "❌ D. Providing the count of every word in the input\n→ Sai. Đây là một kỹ thuật biểu diễn đơn giản như Bag-of-Words, không phải là mục đích chính của các Vector Embeddings."
         ],
         "tips": "Vector Embeddings → Numerical representation (Biểu diễn số) + Semantic similarity (Tương đồng ngữ nghĩa) + Mathematically compare (So sánh bằng toán học) + Vector Database.\n\nSplitting text (Chia văn bản) / Grouping characters (Nhóm ký tự) → Tokenization/Chunking."

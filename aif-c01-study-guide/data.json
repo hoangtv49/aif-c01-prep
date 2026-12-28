@@ -411,7 +411,7 @@
             }
           ],
           "correctAnswer": "B. Amazon Textract",
-          "reason": "- Từ khóa quan trọng: *\"extract personal customer information and tabular data from scanned PDF contracts\"* (trích xuất dữ liệu bảng biểu từ tài liệu scan PDF). \n- **Amazon Textract** là dịch vụ chuyên biệt sử dụng ML để đọc văn bản và hiểu cấu trúc tài liệu, tự động phân tích và trích xuất dữ liệu dạng bảng (Tables) và cặp khóa-giá trị (Key-Value pairs) từ tài liệu scan hoặc file PDF.",
+          "reason": "- Từ khóa quan trọng: *\"extract personal customer information and tabular data from scanned PDF contracts\"* (trích xuất dữ liệu bảng biểu từ tài liệu scan PDF).\n- **Amazon Textract** là dịch vụ chuyên biệt sử dụng ML để đọc văn bản và hiểu cấu trúc tài liệu, tự động phân tích và trích xuất dữ liệu dạng bảng (Tables) và cặp khóa-giá trị (Key-Value pairs) từ tài liệu scan hoặc file PDF.",
           "distractor": "- **Loại A (Amazon Rekognition):** Dù Rekognition có khả năng đọc một số từ ngữ xuất hiện trong ảnh (Text in Image như biển số xe, bảng hiệu), nó không hiểu ngữ nghĩa tài liệu văn bản và hoàn toàn không trích xuất được bảng biểu (tables) hay form mẫu.\n- **Loại C (Amazon Comprehend):** Comprehend nhận đầu vào là văn bản phi cấu trúc đã ở dạng text để phân tích cảm xúc hoặc phát hiện thực thể, không nhận file PDF scan để trích xuất chữ.\n- **Loại D (Amazon Transcribe):** Transcribe là dịch vụ chuyển đổi âm thanh giọng nói (Audio) thành văn bản (Speech-to-Text), không liên quan đến tài liệu scan.",
           "trap": "- Đề bài nhắc đến *\"hình ảnh scan\"* rất dễ khiến thí sinh vội vàng chọn *Amazon Rekognition*. Hãy nhớ: Nếu mục đích là đọc **tài liệu, hợp đồng, form, hóa đơn, bảng biểu**  &rarr;  Luôn chọn **Amazon Textract**."
         },
@@ -443,7 +443,7 @@
           "correctAnswer": "C. Overfitting; the team should collect more training data or apply regularization techniques.",
           "reason": "- Tình trạng: Điểm số cực cao trên tập huấn luyện (99.5%) nhưng sụt giảm nghiêm trọng trên tập kiểm tra thực tế (62.0%). Đây là định nghĩa điển hình của hiện tượng **Overfitting (High Variance)** - mô hình ghi nhớ vẹt các chi tiết và nhiễu của tập huấn luyện thay vì học quy luật tổng quát.\n- Các biện pháp khắc phục Overfitting tiêu chuẩn: Tăng kích thước tập dữ liệu huấn luyện, Regularization (L1/L2), Dropout, giảm bớt đặc trưng không cần thiết, hoặc Early Stopping.",
           "distractor": "- **Loại A (Underfitting):** Underfitting xảy ra khi mô hình quá đơn giản và có kết quả thấp ngay trên chính tập huấn luyện. Đề bài cho thấy kết quả tập huấn luyện đạt tới 99.5%, nên không thể là underfitting.\n- **Loại B (Data Leakage):** Xóa tập kiểm tra là phi lý, vì tập kiểm tra là bắt buộc để đánh giá tính tổng quát hóa của mô hình.\n- **Loại D (Catastrophic Forgetting):** Đây là hiện tượng mô hình quên tri thức cũ khi fine-tuning tri thức mới trong học liên tục (thường gặp ở Neural Networks/LLM), không phản ánh mối tương quan sai số giữa Training Set và Test Set trong bài toán phân loại chuẩn.",
-          "trap": "- Phân biệt nhanh: \n  - Train Thấp + Test Thấp  &rarr;  **Underfitting**.\n  - Train Rất Cao + Test Thấp  &rarr;  **Overfitting**."
+          "trap": "- Phân biệt nhanh:\n  - Train Thấp + Test Thấp  &rarr;  **Underfitting**.\n  - Train Rất Cao + Test Thấp  &rarr;  **Overfitting**."
         },
         {
           "id": "d1-q3",
@@ -1221,7 +1221,7 @@
             }
           ],
           "correctAnswer": "B. Set Temperature to 0.9, Top-P to 0.9, and Max Generation Length to 200 tokens.",
-          "reason": "- Hai yêu cầu đề bài:\n  1. *\"highly creative and diverse text\"*  &rarr;  Cần **Temperature cao** (gần 1.0, ví dụ 0.8–0.9) và **Top-P cao** (0.9) để mở rộng phân phối từ ngữ được lựa chọn.\n  2. *\"short in length (under 150 words)\"*  &rarr;  Cần giới hạn **Max Generation Length / Max Tokens** ở mức nhỏ (ví dụ 200 tokens <code class=\"math-tag\">\\approx</code> 150 từ).",
+          "reason": "- Hai yêu cầu đề bài:\n  1. *\"highly creative and diverse text\"*  &rarr;  Cần **Temperature cao** (gần 1.0, ví dụ 0.8–0.9) và **Top-P cao** (0.9) để mở rộng phân phối từ ngữ được lựa chọn.\n  2. *\"short in length (under 150 words)\"*  &rarr;  Cần giới hạn **Max Generation Length / Max Tokens** ở mức nhỏ (ví dụ 200 tokens ≈ 150 từ).",
           "distractor": "- **Loại A:** Temperature 0.1 và Top-P 0.2 sẽ làm cho kết quả đầu ra rất đơn điệu, lặp lại và thiếu tính sáng tạo; Max Generation Length 4096 tokens không khống chế được độ dài ngắn của email.\n- **Loại C:** Temperature 0.0 và Top-K 1 biến mô hình thành greedy decoding (luôn chọn từ có xác suất cao nhất), triệt tiêu hoàn toàn tính sáng tạo.\n- **Loại D:** Top-P 0.1 giới hạn không gian lựa chọn quá hẹp và Max Tokens 8192 quá lớn so với yêu cầu email ngắn.",
           "trap": "- Thuộc lòng bảng suy luận tham số:\n  - Cần **Sáng tạo (Creative / Diverse)**  &rarr;  **High Temperature & High Top-P**.\n  - Cần **Chính xác, thực tế (Deterministic / Factual)**  &rarr;  **Low Temperature & Low Top-P**.\n  - Cần **Độ dài ngắn (Short length)**  &rarr;  **Low Max Generation Length / Max Tokens**."
         },
@@ -2051,7 +2051,7 @@
           "correctAnswer": "A. An OpenAPI schema defining the agent's action group APIs in JSON or YAML format** và **C. An AWS Lambda function that implements the business logic to execute the API operations",
           "reason": "- Kiến trúc của **Amazon Bedrock Agents Action Groups**:\n  1. **OpenAPI Schema (A)**: Bản đặc tả API chuẩn (JSON/YAML) lưu trên Amazon S3, định nghĩa danh sách các hàm/API mà Agent có thể gọi, mô tả rõ các tham số đầu vào và kiểu dữ liệu trả về để Agent hiểu khi nào và làm thế nào để gọi.\n  2. **AWS Lambda Function (C)**: Mã nguồn thực thi logic nghiệp vụ. Khi Agent phân tích yêu cầu của người dùng và quyết định thực hiện hành động, Bedrock Agent sẽ truyền các tham số đã trích xuất vào hàm Lambda này để đọc/ghi dữ liệu trong hệ thống backend.",
           "distractor": "- **Loại B (SageMaker Studio notebook):** Môi trường phát triển ML truyền thống, không phải thành phần cấu hình Action Group trong Bedrock Agent.\n- **Loại D (Amazon Rekognition custom moderation):** Dịch vụ kiểm duyệt hình ảnh, không liên quan đến việc thực thi logic nghiệp vụ API của Agent.\n- **Loại E (AWS Glue ETL crawler):** Công cụ quét metadata cho catalog dữ liệu, không tham gia vào luồng thực thi action thời gian thực của Agent.",
-          "trap": "- Công thức cốt lõi để xây dựng **Bedrock Agent Action Group**:\n  $<code class=\"math-tag\">Action Group = OpenAPI Schema (định nghĩa API) + AWS Lambda (thực thi API)</code>$"
+          "trap": "- Công thức cốt lõi để xây dựng **Bedrock Agent Action Group**:\n  <code class=\"math-tag\">Action Group = OpenAPI Schema (định nghĩa API) + AWS Lambda (thực thi API)</code>"
         },
         {
           "id": "d3-q13",
@@ -2329,7 +2329,7 @@
             }
           ],
           "correctAnswer": "B. Amazon SageMaker Clarify",
-          "reason": "- Hai yêu cầu cốt lõi của bài toán: \n  1. *\"prove model does not discriminate based on age or gender (Bias detection & Fairness)\"*.\n  2. *\"provide individual applicants with specific explanations when a loan is denied (Model Explainability / Feature Attribution)\"*.\n- **Amazon SageMaker Clarify** là công cụ chuyên biệt của AWS để đo lường các chỉ số thiên vị (bias metrics) cả trước và sau khi huấn luyện mô hình, đồng thời sử dụng thuật toán SHAP để cung cấp giải thích chi tiết mức độ ảnh hưởng của từng trường dữ liệu tới quyết định phê duyệt (Local Explainability).",
+          "reason": "- Hai yêu cầu cốt lõi của bài toán:\n  1. *\"prove model does not discriminate based on age or gender (Bias detection & Fairness)\"*.\n  2. *\"provide individual applicants with specific explanations when a loan is denied (Model Explainability / Feature Attribution)\"*.\n- **Amazon SageMaker Clarify** là công cụ chuyên biệt của AWS để đo lường các chỉ số thiên vị (bias metrics) cả trước và sau khi huấn luyện mô hình, đồng thời sử dụng thuật toán SHAP để cung cấp giải thích chi tiết mức độ ảnh hưởng của từng trường dữ liệu tới quyết định phê duyệt (Local Explainability).",
           "distractor": "- **Loại A (Amazon Inspector):** Inspector là dịch vụ quét lỗ hổng bảo mật và phần mềm độc hại trên hệ điều hành máy chủ EC2 và container images, không có tính năng phân tích thiên vị hay giải thích mô hình AI.\n- **Loại C (AWS CloudTrail):** CloudTrail dùng để ghi log lịch sử các lệnh gọi API trên tài khoản AWS nhằm mục đích kiểm toán hạ tầng, không phân tích dữ liệu bên trong mô hình ML.\n- **Loại D (Amazon CloudWatch Logs):** CloudWatch chỉ lưu trữ và giám sát log ứng dụng thông thường, không thể tính toán các chỉ số thống kê về tính công bằng hay giá trị SHAP.",
           "trap": "- Bất cứ khi nào đề thi nhắc đến **\"Bias detection\"**, **\"Model Explainability\"**, **\"Fairness\"** hoặc **\"SHAP values\"**  &rarr;  Luôn chọn **Amazon SageMaker Clarify**."
         },
@@ -3783,7 +3783,7 @@
           ],
           "correctAnswer": "B. Use the Bilingual Evaluation Understudy (BLEU) score to estimate the relative translation quality of the two methods.",
           "reason": "Ngữ cảnh: Công ty thiết lập công cụ dịch thuật (translation tool) và muốn đánh giá hiệu suất (evaluate the performance).\n\nChiến lược: Thiết lập một quy trình song song so sánh phản hồi từ công cụ với phản hồi từ người thật (responses from actual humans) trên cùng một tài liệu.\n\nYêu cầu: Chiến lược nào nên được sử dụng để đánh giá công cụ dịch thuật?\n\nUse the Bilingual Evaluation Understudy (BLEU) score to estimate the relative translation quality of the two methods.\n\n→ BLEU Score là chỉ số tiêu chuẩn (standard metric) cho việc đánh giá dịch máy (machine translation). Khi so sánh hai phương pháp (Công cụ dịch thuật vs. Người thật) với cùng một tài liệu, mục tiêu là ước tính chất lượng tương đối (relative quality) của công cụ so với chuẩn mực (người thật). BLEU đo lường mức độ trùng lặp (overlap) giữa đầu ra của công cụ và bản dịch tham chiếu (người thật).",
-          "distractor": "❌ A. Use the BERTScore to estimate the absolute translation quality of the two methods.\n\n❌ C. Use the BERTScore to estimate the relative translation quality of the two methods.\n→ Sai. Mặc dù BERTScore là một chỉ số hiện đại và thường tốt hơn BLEU trong việc đánh giá tính tương đồng ngữ nghĩa (semantic similarity), nhưng BLEU vẫn là chỉ số tiêu chuẩn ngành (industry standard) và được chấp nhận rộng rãi nhất khi so sánh các hệ thống dịch thuật.\n\n❌ D. Use the Bilingual Evaluation Understudy (BLEU) score to estimate the absolute translation quality of the two methods.\n→ Sai. Các chỉ số tự động (như BLEU) thường không thể ước tính chất lượng tuyệt đối (absolute quality) của một bản dịch. Chúng chỉ hiệu quả trong việc so sánh tương đối (relative comparison) giữa các hệ thống hoặc so với bản dịch tham chiếu.",
+          "distractor": "❌ A. Use the BERTScore to estimate the absolute translation quality of the two methods.\n→ Sai. Các chỉ số tự động như BERTScore hay BLEU không đo được chất lượng tuyệt đối (absolute quality) của bản dịch; chúng chỉ hiệu quả khi so sánh tương đối (relative comparison) giữa các hệ thống hoặc so với bản dịch tham chiếu.\n\n❌ C. Use the BERTScore to estimate the relative translation quality of the two methods.\n→ Sai. Mặc dù BERTScore là một chỉ số hiện đại và thường tốt hơn BLEU trong việc đánh giá tính tương đồng ngữ nghĩa (semantic similarity), nhưng BLEU vẫn là chỉ số tiêu chuẩn ngành (industry standard) và được chấp nhận rộng rãi nhất khi so sánh các hệ thống dịch thuật.\n\n❌ D. Use the Bilingual Evaluation Understudy (BLEU) score to estimate the absolute translation quality of the two methods.\n→ Sai. Các chỉ số tự động (như BLEU) thường không thể ước tính chất lượng tuyệt đối (absolute quality) của một bản dịch. Chúng chỉ hiệu quả trong việc so sánh tương đối (relative comparison) giữa các hệ thống hoặc so với bản dịch tham chiếu.",
           "trap": "Đánh giá dịch máy (Evaluate machine translation) → BLEU score.\n\nĐánh giá chất lượng tương đối (Estimate relative quality) giữa các hệ thống/phương pháp → Hầu hết các chỉ số tự động (BLEU, BERTScore) đều làm điều này tốt hơn việc ước tính chất lượng tuyệt đối.\n\nĐánh giá tính tương đồng ngữ nghĩa (Semantic similarity) cho tạo văn bản (Text generation) → BERTScore."
         },
         {
@@ -3933,7 +3933,7 @@
           ],
           "correctAnswer": "A. Reasoning and acting (ReAct) prompting",
           "reason": "Mục tiêu: Tạo một chatbot giúp khách hàng tìm sản phẩm trong cửa hàng (find products in the store).\n\nYêu cầu: Chatbot phải kiểm tra kho hàng theo thời gian thực (check the inventory in real time) và cung cấp vị trí sản phẩm (product location).\n\nCâu hỏi: Kỹ thuật prompt engineering nào nên được sử dụng để xây dựng chatbot?\n\nReasoning and acting (ReAct) prompting\n\n→ Chatbot này cần phải Lý luận (Reasoning) để xác định nhu cầu của người dùng (tìm sản phẩm), sau đó Hành động (Acting) bằng cách gọi một công cụ bên ngoài (External tool/API call) để kiểm tra kho hàng theo thời gian thực (check inventory in real time) và lấy vị trí. ReAct (Reasoning and Acting) là kỹ thuật được thiết kế để kích hoạt các bước lý luận và hành động bên ngoài tuần tự này.",
-          "distractor": "❌ B. Zero-shot prompting\n\n❌ C. Few-shot prompting\n→ Sai. Các kỹ thuật này chỉ cung cấp ngữ cảnh hoặc ví dụ nhưng không kích hoạt khả năng gọi công cụ bên ngoài (tool-calling/API calling) để tương tác với dữ liệu thời gian thực (real-time data) bên ngoài LLM.\n\n❌ D. Least-to-most prompting\n→ Sai. Kỹ thuật này phân chia vấn đề lớn thành nhiều bước suy luận nhỏ (smaller reasoning steps). Nó không liên quan trực tiếp đến việc gọi API/công cụ bên ngoài để truy vấn dữ liệu thời gian thực.",
+          "distractor": "❌ B. Zero-shot prompting\n→ Sai. Zero-shot prompting chỉ gửi trực tiếp câu hỏi/chỉ thị cho LLM mà không có cơ chế gọi công cụ hoặc API bên ngoài để tra cứu tồn kho theo thời gian thực (real-time inventory).\n\n❌ C. Few-shot prompting\n→ Sai. Các kỹ thuật này chỉ cung cấp ngữ cảnh hoặc ví dụ nhưng không kích hoạt khả năng gọi công cụ bên ngoài (tool-calling/API calling) để tương tác với dữ liệu thời gian thực (real-time data) bên ngoài LLM.\n\n❌ D. Least-to-most prompting\n→ Sai. Kỹ thuật này phân chia vấn đề lớn thành nhiều bước suy luận nhỏ (smaller reasoning steps). Nó không liên quan trực tiếp đến việc gọi API/công cụ bên ngoài để truy vấn dữ liệu thời gian thực.",
           "trap": "LLM cần kiểm tra dữ liệu bên ngoài/thời gian thực (check external/real-time data) + Tương tác với API/Hành động (Interact with API/Act) + Lý luận (Reasoning) → ReAct (Reasoning and Acting) prompting.\n\nCần lý luận phức tạp/đa bước (complex/multi-step reasoning) → Chain-of-Thought (CoT) hoặc ReAct.\n\nCần gọi API/Công cụ bên ngoài (Tool/API calling) → ReAct hoặc Agents (như Amazon Bedrock Agents)."
         },
         {
@@ -4717,7 +4717,7 @@
           ],
           "correctAnswer": "A. Providing the ability to mathematically compare texts",
           "reason": "Câu hỏi: Mục đích của nhúng vector (vector embeddings) trong Mô hình ngôn ngữ lớn (LLM) là gì?\n\nProviding the ability to mathematically compare texts\n\n→ Vector Embeddings là các biểu diễn số (numerical) của văn bản (từ, câu, tài liệu) trong không gian vector, dùng để đo lường sự tương đồng ngữ nghĩa (semantic similarity) giữa các đoạn văn bản khác nhau.",
-          "distractor": "❌ B. Grouping a set of characters to be treated as a single unit\n→ Sai. Đây là chức năng của Tokenization, chuyển văn bản thành các token có ý nghĩa.\n\n❌ C. Splitting text into manageable pieces of data\n→ Sai.Đây là mục đích của Tokenization hoặc Chunking (chia đoạn), không phải là mục đích của việc tạo Embeddings.\n\n❌ D. Providing the count of every word in the input\n→ Sai. Đây là một kỹ thuật biểu diễn đơn giản như Bag-of-Words, không phải là mục đích chính của các Vector Embeddings.",
+          "distractor": "❌ B. Grouping a set of characters to be treated as a single unit\n→ Sai. Đây là chức năng của Tokenization, chuyển văn bản thành các token có ý nghĩa.\n\n❌ C. Splitting text into manageable pieces of data\n→ Sai. Đây là mục đích của Tokenization hoặc Chunking (chia đoạn), không phải là mục đích của việc tạo Embeddings.\n\n❌ D. Providing the count of every word in the input\n→ Sai. Đây là một kỹ thuật biểu diễn đơn giản như Bag-of-Words, không phải là mục đích chính của các Vector Embeddings.",
           "trap": "Vector Embeddings → Numerical representation (Biểu diễn số) + Semantic similarity (Tương đồng ngữ nghĩa) + Mathematically compare (So sánh bằng toán học) + Vector Database.\n\nSplitting text (Chia văn bản) / Grouping characters (Nhóm ký tự) → Tokenization/Chunking."
         },
         {
@@ -8870,7 +8870,7 @@
           "number": 49,
           "isMultiple": true,
           "audioDuration": 0,
-          "stem": "A company wants to deploy a conversational chatbot to answer customer questions. The chatbot is based on a ne-tuned Amazon SageMaker JumpStart model. The application must comply with multiple regulatory frameworks. Which capabilities can the company show compliance for? (Choose two.)",
+          "stem": "A company wants to deploy a conversational chatbot to answer customer questions. The chatbot is based on a fine-tuned Amazon SageMaker JumpStart model. The application must comply with multiple regulatory frameworks. Which capabilities can the company show compliance for? (Choose two.)",
           "options": [
             {
               "key": "A",
@@ -8994,26 +8994,26 @@
           "number": 53,
           "isMultiple": false,
           "audioDuration": 0,
-          "stem": "A company is designing a customer service chatbot by using a ne-tuned large language model (LLM). The company wants to ensure that the chatbot uses responsible AI characteristics. Select the correct responsible AI characteristic from the following list for each application design action. Each responsible AI characteristic should be selected one time or not at all.",
+          "stem": "A company is designing a customer service chatbot by using a fine-tuned large language model (LLM). The company wants to ensure that the chatbot uses responsible AI characteristics. Select the correct responsible AI characteristic from the following list for each application design action. Each responsible AI characteristic should be selected one time or not at all.",
           "options": [
             {
               "key": "A",
-              "text": "Anonymize personal information during training data preparation: Safety Design the customer service chatbot to provide explainable decisions: Privacy and security Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Transparency"
+              "text": "Anonymize personal information during training data preparation: Safety\nDesign the customer service chatbot to provide explainable decisions: Privacy and security\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Transparency"
             },
             {
               "key": "B",
-              "text": "Anonymize personal information during training data preparation: Safety Design the customer service chatbot to provide explainable decisions: Transparency Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Privacy and security"
+              "text": "Anonymize personal information during training data preparation: Safety\nDesign the customer service chatbot to provide explainable decisions: Transparency\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Privacy and security"
             },
             {
               "key": "C",
-              "text": "Anonymize personal information during training data preparation: Transparency Design the customer service chatbot to provide explainable decisions: Privacy and security Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
+              "text": "Anonymize personal information during training data preparation: Transparency\nDesign the customer service chatbot to provide explainable decisions: Privacy and security\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
             },
             {
               "key": "D",
-              "text": "Anonymize personal information during training data preparation: Privacy and security Design the customer service chatbot to provide explainable decisions: Transparency Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
+              "text": "Anonymize personal information during training data preparation: Privacy and security\nDesign the customer service chatbot to provide explainable decisions: Transparency\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety"
             }
           ],
-          "correctAnswer": "D. Anonymize personal information during training data preparation: Privacy and security Design the customer service chatbot to provide explainable decisions: Transparency Use Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety",
+          "correctAnswer": "D. Anonymize personal information during training data preparation: Privacy and security\nDesign the customer service chatbot to provide explainable decisions: Transparency\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety",
           "reason": "Yêu cầu: Ghép hành động thiết kế ứng dụng AI với đặc tính AI có trách nhiệm (Responsible AI characteristic) tương ứng.\n\nCác hành động: Ẩn danh thông tin cá nhân (Anonymize personal information), cung cấp quyết định có thể giải thích được (explainable decisions), sử dụng Amazon Bedrock Guardrails để ngăn chặn đầu ra độc hại (harmful output).\n\nAnonymize personal information during training data preparation: Privacy and security\n\nDesign the customer service chatbot to provide explainable decisions: Transparency\n\nUse Amazon Bedrock Guardrails to prevent harmful output and misuse of the chatbot: Safety\n\nAnonymize personal information (Ẩn danh thông tin cá nhân) liên quan trực tiếp đến việc bảo vệ Quyền riêng tư và bảo mật (Privacy and security) dữ liệu.\n\nCung cấp explainable decisions (quyết định có thể giải thích được) là cốt lõi của Tính minh bạch (Transparency) và khả năng giải thích (Explainability) của mô hình.\n\nNgăn chặn harmful output (đầu ra độc hại) và lạm dụng là mục tiêu chính của Tính an toàn (Safety) trong AI.\n\n🔑 Tips and tricks:\n\nAnonymization, Encryption, Data access control → Privacy and security\n\nExplainability (Khả năng giải thích), Model interpretation (Diễn giải mô hình), Documentation → Transparency\n\nGuardrails, Harmful content (Nội dung độc hại), Toxicity, Bias mitigation → Safety\n\nCompliance, Regulation, Auditability → Governance (Quản trị)",
           "distractor": "",
           "trap": "Anonymization, Encryption, Data access control → Privacy and security\n\nExplainability (Khả năng giải thích), Model interpretation (Diễn giải mô hình), Documentation → Transparency\n\nGuardrails, Harmful content (Nội dung độc hại), Toxicity, Bias mitigation → Safety\n\nCompliance, Regulation, Auditability → Governance (Quản trị)"
@@ -9028,18 +9028,18 @@
           "options": [
             {
               "key": "A",
-              "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning The company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning The company wants to retrain the model by using more unlabeled data over time : Continued pre-training"
+              "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\nThe company wants to retrain the model by using more unlabeled data over time : Continued pre-training"
             },
             {
               "key": "B",
-              "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning The company wants to improve the model's domain knowledge by providing specific documents : Continued pre-training The company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
+              "text": "The company wants to improve the model's performance on specific tasks and examples : Fine-tuning\nThe company wants to improve the model's domain knowledge by providing specific documents : Continued pre-training\nThe company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
             },
             {
               "key": "C",
-              "text": "The company wants to improve the model's performance on specific tasks and examples : Continued pre-training The company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning The company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
+              "text": "The company wants to improve the model's performance on specific tasks and examples : Continued pre-training\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\nThe company wants to retrain the model by using more unlabeled data over time : Fine-tuning"
             }
           ],
-          "correctAnswer": "A. The company wants to improve the model's performance on specific tasks and examples : Fine-tuning The company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning The company wants to retrain the model by using more unlabeled data over time : Continued pre-training",
+          "correctAnswer": "A. The company wants to improve the model's performance on specific tasks and examples : Fine-tuning\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\nThe company wants to retrain the model by using more unlabeled data over time : Continued pre-training",
           "reason": "Yêu cầu: Ghép yêu cầu tùy chỉnh (customization requirement) với phương pháp tùy chỉnh mô hình cơ sở (base model customization method) Bedrock phù hợp.\n\nCác yêu cầu:\n\nCải thiện hiệu suất trên các tác vụ/ví dụ cụ thể (improve the model's performance on specific tasks and examples)\n\nCải thiện kiến thức lĩnh vực bằng cách cung cấp tài liệu cụ thể (improve the model's domain knowledge by providing specific documents)\n\nHuấn luyện lại bằng cách sử dụng dữ liệu không có nhãn nhiều hơn theo thời gian (retrain the model by using more unlabeled data over time)\n\nThe company wants to improve the model's performance on specific tasks and examples : Fine-tuning\n\nThe company wants to improve the model's domain knowledge by providing specific documents : Fine-tuning\n\nThe company wants to retrain the model by using more unlabeled data over time : Continued pre-training\n\nFine-tuning trong Bedrock được sử dụng để dạy mô hình thay đổi hành vi (behavior change) hoặc kiến thức/định dạng cụ thể (specific knowledge/format).\n\nSpecific tasks/examples: Dùng Fine-tuning với dữ liệu có nhãn (labeled data) để mô hình học cách thực hiện tác vụ đó.\n\nDomain knowledge/Specific documents: Để nhúng kiến thức mới và thay đổi hành vi/cung cấp kiến thức cụ thể, Fine-tuning là phương pháp được sử dụng (ngay cả khi tài liệu ban đầu là \"unlabeled,\" nó được định dạng lại thành cặp câu hỏi-trả lời hoặc định dạng khác để dạy mô hình). Note: RAG (Retrieval-Augmented Generation) là phương pháp phổ biến hơn để thêm kiến thức tức thời mà không cần huấn luyện lại. Tuy nhiên, trong các lựa chọn chỉ có Continued pre-training và Fine-tuning -> Fine-tuning được dùng để cải thiện kiến thức (domain knowledge) trong Bedrock.\n\nContinued pre-training (Tiền huấn luyện tiếp tục) sử dụng lượng lớn dữ liệu không có nhãn (more unlabeled data) để mở rộng từ vựng (vocabulary) hoặc hiểu biết miền (domain understanding) của mô hình nền tảng.\n\n🔑 Tips and tricks:\n\nSpecific tasks, Examples, Behavior change, Specific knowledge injection → Fine-tuning\n\nLarge amount of unlabeled data, Retrain/Pre-train, Domain-specific data → Continued pre-training",
           "distractor": "",
           "trap": "Specific tasks, Examples, Behavior change, Specific knowledge injection → Fine-tuning\n\nLarge amount of unlabeled data, Retrain/Pre-train, Domain-specific data → Continued pre-training"
@@ -9054,22 +9054,22 @@
           "options": [
             {
               "key": "A",
-              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Few-shot learning"
+              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Few-shot learning"
             },
             {
               "key": "B",
-              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
+              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
             },
             {
               "key": "C",
-              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Zero-shot learning"
+              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Chain-of-thought reasoning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Zero-shot learning"
             },
             {
               "key": "D",
-              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Few-shot learning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
+              "text": "\"Classify the following text as either sports, politics, or entertainment: [input text].\": Few-shot learning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Zero-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning"
             }
           ],
-          "correctAnswer": "B. \"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning \"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning \"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning",
+          "correctAnswer": "B. \"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning",
           "reason": "Yêu cầu: Ghép mẫu lời nhắc (prompt template) với kỹ thuật kỹ thuật lời nhắc (prompt engineering technique) phù hợp.\n\nCác mẫu:\n\nPhân loại văn bản (Classify the following text) (chỉ cung cấp đầu vào)\n\nPhân loại hình ảnh (cung cấp 3 ví dụ)\n\nTrả lời câu hỏi (kèm theo Think step by step)\n\n\"Classify the following text as either sports, politics, or entertainment: [input text].\": Zero-shot learning\n\n\"A [image 1], [image 2], and [image 3] are examples of [target class]. Classify the following image as [target class].\" : Few-shot learning\n\n\"[Question.] [Instructions to follow.] Think step by step and walk me through your thinking.\" : Chain-of-thought reasoning\n\nZero-shot learning (Học không cần ví dụ): Mô hình thực hiện tác vụ mà không cần ví dụ (no examples) nào trong lời nhắc.\n\nFew-shot learning (Học với ít ví dụ): Mô hình được cung cấp một vài ví dụ (a few examples) trong lời nhắc để hướng dẫn phản hồi.\n\nChain-of-thought (CoT) reasoning (Lý luận chuỗi suy nghĩ): Thêm lời nhắc như \"Think step by step\" để mô hình tạo ra một chuỗi suy luận trung gian trước khi đưa ra câu trả lời cuối cùng, giúp cải thiện độ chính xác.\n\n🔑 Tips and tricks:\n\nNo examples of the task provided in the prompt → Zero-shot learning\n\n1 or more examples (e.g., 3 examples) of the task provided in the prompt → Few-shot learning\n\nThink step by step, Walk me through your thinking → Chain-of-thought reasoning",
           "distractor": "",
           "trap": "No examples of the task provided in the prompt → Zero-shot learning\n\n1 or more examples (e.g., 3 examples) of the task provided in the prompt → Few-shot learning\n\nThink step by step, Walk me through your thinking → Chain-of-thought reasoning"
@@ -9084,22 +9084,22 @@
           "options": [
             {
               "key": "A",
-              "text": "Binary classification : Supervised learning Multi-class classification : Supervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+              "text": "Binary classification : Supervised learning\nMulti-class classification : Supervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
             },
             {
               "key": "B",
-              "text": "Binary classification : Supervised learning Multi-class classification : Unsupervised learning K-means clustering : Supervised learning Dimensionality reduction : Unsupervised learning"
+              "text": "Binary classification : Supervised learning\nMulti-class classification : Unsupervised learning\nK-means clustering : Supervised learning\nDimensionality reduction : Unsupervised learning"
             },
             {
               "key": "C",
-              "text": "Binary classification : Supervised learning Multi-class classification : Unsupervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+              "text": "Binary classification : Supervised learning\nMulti-class classification : Unsupervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
             },
             {
               "key": "D",
-              "text": "Binary classification : Unsupervised learning Multi-class classification : Supervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning"
+              "text": "Binary classification : Unsupervised learning\nMulti-class classification : Supervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning"
             }
           ],
-          "correctAnswer": "A. Binary classification : Supervised learning Multi-class classification : Supervised learning K-means clustering : Unsupervised learning Dimensionality reduction : Unsupervised learning",
+          "correctAnswer": "A. Binary classification : Supervised learning\nMulti-class classification : Supervised learning\nK-means clustering : Unsupervised learning\nDimensionality reduction : Unsupervised learning",
           "reason": "Yêu cầu: Ghép loại tác vụ ML với mô hình học (ML paradigm) tương ứng.\n\nCác tác vụ: phân loại nhị phân (Binary classification), phân loại đa lớp (Multi-class classification), phân cụm K-means (K-means clustering), giảm chiều dữ liệu (Dimensionality reduction).\n\nBinary classification : Supervised learning\n\nMulti-class classification : Supervised learning\n\nK-means clustering : Unsupervised learning\n\nDimensionality reduction : Unsupervised learning\n\nClassification (Phân loại) luôn là Học có giám sát (Supervised learning) vì dữ liệu huấn luyện (training data) có nhãn (labeled data).\n\nClustering (Phân cụm) và Dimensionality reduction (Giảm chiều dữ liệu) là các tác vụ khám phá/tìm kiếm cấu trúc, thuộc về Học không giám sát (Unsupervised learning) vì dữ liệu không có nhãn (unlabeled data).\n\n🔑 Tips and tricks:\n\nClassification (Binary/Multi-class) / Regression / Forecasting (Dự báo) → Supervised learning\n\nClustering (K-means, Hierarchical) / Dimensionality reduction (PCA, Autoencoders) → Unsupervised learning\n\nReinforcement Learning (Học tăng cường) → Agent/Environment, Reward/Action",
           "distractor": "",
           "trap": "Classification (Binary/Multi-class) / Regression / Forecasting (Dự báo) → Supervised learning\n\nClustering (K-means, Hierarchical) / Dimensionality reduction (PCA, Autoencoders) → Unsupervised learning\n\nReinforcement Learning (Học tăng cường) → Agent/Environment, Reward/Action"
@@ -9114,22 +9114,22 @@
           "options": [
             {
               "key": "A",
-              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters Avoid subjects related to illegal investment advice or legal advice : Word filters Detect and block specific offensive terms : Contextual grounding check Detect and filter out information in the model's responses that is not grounded in the provided source information: Denied topics"
+              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\nAvoid subjects related to illegal investment advice or legal advice : Word filters\nDetect and block specific offensive terms : Contextual grounding check\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Denied topics"
             },
             {
               "key": "B",
-              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Denied topics Avoid subjects related to illegal investment advice or legal advice : Content filters Detect and block specific offensive terms : Word filters Detect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
+              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Denied topics\nAvoid subjects related to illegal investment advice or legal advice : Content filters\nDetect and block specific offensive terms : Word filters\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
             },
             {
               "key": "C",
-              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Contextual grounding check Avoid subjects related to illegal investment advice or legal advice : Content filters Detect and block specific offensive terms : Denied topics Detect and filter out information in the model's responses that is not grounded in the provided source information: Word filters"
+              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Contextual grounding check\nAvoid subjects related to illegal investment advice or legal advice : Content filters\nDetect and block specific offensive terms : Denied topics\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Word filters"
             },
             {
               "key": "D",
-              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters Avoid subjects related to illegal investment advice or legal advice : Denied topics Detect and block specific offensive terms : Word filters Detect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
+              "text": "Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\nAvoid subjects related to illegal investment advice or legal advice : Denied topics\nDetect and block specific offensive terms : Word filters\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check"
             }
           ],
-          "correctAnswer": "D. Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters Avoid subjects related to illegal investment advice or legal advice : Denied topics Detect and block specific offensive terms : Word filters Detect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check",
+          "correctAnswer": "D. Block input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\nAvoid subjects related to illegal investment advice or legal advice : Denied topics\nDetect and block specific offensive terms : Word filters\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check",
           "reason": "Yêu cầu: Ghép hành động giảm thiểu (mitigation action) với chính sách lọc Bedrock (Bedrock filter policy) phù hợp.\n\nCác hành động:\n\nChặn lời nhắc/phản hồi có nội dung độc hại (Block input prompts/model responses that contain harmful content)\n\nTránh các chủ đề liên quan đến tư vấn đầu tư/pháp lý (Avoid subjects related to illegal investment advice or legal advice)\n\nPhát hiện và chặn các thuật ngữ xúc phạm cụ thể (Detect and block specific offensive terms)\n\nLọc thông tin không dựa trên nguồn cung cấp (Detect and filter out information in the model's responses that is not grounded in the provided source information)\n\nBlock input prompts or model responses that contain harmful content such as hate, violence, or misconduct : Content filters\n\nAvoid subjects related to illegal investment advice or legal advice : Denied topics\n\nDetect and block specific offensive terms : Word filters\n\nDetect and filter out information in the model's responses that is not grounded in the provided source information: Contextual grounding check\n\nContent filters (Bộ lọc nội dung) là cấp độ cao nhất để lọc các danh mục nội dung độc hại (harmful) như thù địch, bạo lực, v.v.\n\nDenied topics (Chủ đề bị từ chối) cho phép bạn chặn phản hồi về các danh mục chủ đề cụ thể (ví dụ: tư vấn pháp lý, y tế, tài chính).\n\nWord filters (Bộ lọc từ) cho phép bạn tạo một danh sách các từ/cụm từ cụ thể cần chặn/lọc.\n\nContextual grounding check (Kiểm tra ngữ cảnh) được sử dụng trong RAG (Retrieval-Augmented Generation) để đảm bảo đầu ra của mô hình được căn cứ (grounded) vào dữ liệu nguồn bạn cung cấp, tránh ảo giác (hallucinations).\n\n🔑 Tips and tricks:\n\nHate, Violence, Misconduct → Content filters\n\nIllegal advice, Specific subject categories → Denied topics\n\nSpecific offensive terms, Word list → Word filters\n\nNot grounded in provided source information, Hallucination, RAG → Contextual grounding check",
           "distractor": "",
           "trap": "Hate, Violence, Misconduct → Content filters\n\nIllegal advice, Specific subject categories → Denied topics\n\nSpecific offensive terms, Word list → Word filters\n\nNot grounded in provided source information, Hallucination, RAG → Contextual grounding check"
@@ -9144,22 +9144,22 @@
           "options": [
             {
               "key": "A",
-              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Batch transform"
+              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Batch transform"
             },
             {
               "key": "B",
-              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
             },
             {
               "key": "C",
-              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform A data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Batch transform\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Real-time inference\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
             },
             {
               "key": "D",
-              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference A data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
+              "text": "The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference"
             }
           ],
-          "correctAnswer": "D. The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference A data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform The company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference",
+          "correctAnswer": "D. The company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference",
           "reason": "Yêu cầu: Ghép trường hợp sử dụng với chế độ suy luận (inference mode) phù hợp cho LLM.\n\nCác trường hợp: Cần dự đoán với độ trễ tối thiểu (minimal latency), Cần truy vấn LLM để xử lý gigabytes tệp văn bản vào cuối tuần (process gigabytes of text files on weekends), Cần tạo API cung cấp dự đoán độ trễ thấp (low-latency predictions).\n\nThe company's chatbot needs predictions from the LLM to understand users' intent with minimal latency : Real-time inference\n\nA data processing job needs to query the LLM to process gigabytes of text files on weekends : Batch transform\n\nThe company's engineering team needs to create an API that can process small pieces of text content and provide low-latency predictions : Real-time inference\n\nMinimal latency (độ trễ tối thiểu) và low-latency predictions (dự đoán độ trễ thấp) cho chatbot hoặc API → Luôn cần Suy luận thời gian thực (Real-time inference).\n\nProcess gigabytes of text files (xử lý gigabytes tệp), on weekends (vào cuối tuần - không yêu cầu tức thời), data processing job (tác vụ xử lý dữ liệu) → Luôn chọn Chuyển đổi theo lô (Batch transform).\n\n🔑 Tips and tricks:\n\nMinimal latency, Low-latency, Chatbot, API, Single prediction → Real-time inference\n\nGigabytes/Terabytes, Large dataset, Schedule/Offline, Data processing job → Batch transform\n\nReal-time inference sử dụng Endpoint hoạt động liên tục, Batch transform không sử dụng endpoint hoạt động liên tục.",
           "distractor": "",
           "trap": "Minimal latency, Low-latency, Chatbot, API, Single prediction → Real-time inference\n\nGigabytes/Terabytes, Large dataset, Schedule/Offline, Data processing job → Batch transform\n\nReal-time inference sử dụng Endpoint hoạt động liên tục, Batch transform không sử dụng endpoint hoạt động liên tục."
@@ -9174,22 +9174,22 @@
           "options": [
             {
               "key": "A",
-              "text": "The models must be taught a new domain-specific task : Data augmentation A limited amount of labeled data is available and more data is needed : Model fine-tuning Only unlabeled data is available : Continued pre-training"
+              "text": "The models must be taught a new domain-specific task : Data augmentation\nA limited amount of labeled data is available and more data is needed : Model fine-tuning\nOnly unlabeled data is available : Continued pre-training"
             },
             {
               "key": "B",
-              "text": "The models must be taught a new domain-specific task : Model fine-tuning A limited amount of labeled data is available and more data is needed : Data augmentation Only unlabeled data is available : Continued pre-training"
+              "text": "The models must be taught a new domain-specific task : Model fine-tuning\nA limited amount of labeled data is available and more data is needed : Data augmentation\nOnly unlabeled data is available : Continued pre-training"
             },
             {
               "key": "C",
-              "text": "The models must be taught a new domain-specific task : Continued pre-training A limited amount of labeled data is available and more data is needed : Data augmentation Only unlabeled data is available : Model fine-tuning"
+              "text": "The models must be taught a new domain-specific task : Continued pre-training\nA limited amount of labeled data is available and more data is needed : Data augmentation\nOnly unlabeled data is available : Model fine-tuning"
             },
             {
               "key": "D",
-              "text": "The models must be taught a new domain-specific task : Data augmentation A limited amount of labeled data is available and more data is needed : Continued pre-training Only unlabeled data is available : Model fine-tuning"
+              "text": "The models must be taught a new domain-specific task : Data augmentation\nA limited amount of labeled data is available and more data is needed : Continued pre-training\nOnly unlabeled data is available : Model fine-tuning"
             }
           ],
-          "correctAnswer": "B. The models must be taught a new domain-specific task : Model fine-tuning A limited amount of labeled data is available and more data is needed : Data augmentation Only unlabeled data is available : Continued pre-training",
+          "correctAnswer": "B. The models must be taught a new domain-specific task : Model fine-tuning\nA limited amount of labeled data is available and more data is needed : Data augmentation\nOnly unlabeled data is available : Continued pre-training",
           "reason": "Yêu cầu: Ghép trường hợp sử dụng với phương pháp tùy chỉnh (customization methodology) mô hình AI sinh học phù hợp.\n\nCác trường hợp: Mô hình phải được dạy một tác vụ mới trong lĩnh vực cụ thể (new domain-specific task), Có lượng dữ liệu có nhãn hạn chế (limited amount of labeled data) và cần thêm dữ liệu, Chỉ có dữ liệu không có nhãn (unlabeled data).\n\nThe models must be taught a new domain-specific task : Model fine-tuning\n\nA limited amount of labeled data is available and more data is needed : Data augmentation\n\nOnly unlabeled data is available : Continued pre-training\n\nModel fine-tuning (Điều chỉnh mô hình) được sử dụng để dạy mô hình những điều cụ thể hoặc để cải thiện hiệu suất trên tác vụ (task) cụ thể bằng cách sử dụng dữ liệu có nhãn của tác vụ đó.\n\nData augmentation (Tăng cường dữ liệu) là kỹ thuật tạo ra các mẫu huấn luyện mới (giả) từ dữ liệu có nhãn hiện có (hạn chế) để tăng kích thước tập dữ liệu và cải thiện tính tổng quát hóa.\n\nContinued pre-training (Tiền huấn luyện tiếp tục) sử dụng dữ liệu không có nhãn (unlabeled data) (thường là lượng lớn) để nhúng thêm kiến thức về lĩnh vực (domain knowledge) vào mô hình cơ sở.\n\n🔑 Tips and tricks:\n\nNew task, Specific performance improvement, Small labeled data → Model fine-tuning\n\nLarge unlabeled data, Domain knowledge injection → Continued pre-training\n\nLimited labeled data, Need more samples/variety → Data augmentation",
           "distractor": "",
           "trap": "New task, Specific performance improvement, Small labeled data → Model fine-tuning\n\nLarge unlabeled data, Domain knowledge injection → Continued pre-training\n\nLimited labeled data, Need more samples/variety → Data augmentation"
@@ -9204,22 +9204,22 @@
           "options": [
             {
               "key": "A",
-              "text": "Step 1 : Define business goal and frame ML problem Step 2 : Develop model Step 3 : Deploy model Step 4 : Monitor model"
+              "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Develop model\nStep 3 : Deploy model\nStep 4 : Monitor model"
             },
             {
               "key": "B",
-              "text": "Step 1 : Develop model Step 2 : Deploy model Step 3 : Monitor model Step 4 : Define business goal and frame ML problem"
+              "text": "Step 1 : Develop model\nStep 2 : Deploy model\nStep 3 : Monitor model\nStep 4 : Define business goal and frame ML problem"
             },
             {
               "key": "C",
-              "text": "Step 1 : Define business goal and frame ML problem Step 2 : Deploy model Step 3 : Develop model Step 4 : Monitor model"
+              "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Deploy model\nStep 3 : Develop model\nStep 4 : Monitor model"
             },
             {
               "key": "D",
-              "text": "Step 1 : Define business goal and frame ML problem Step 2 : Develop model Step 3 : Monitor model Step 4 : Deploy model"
+              "text": "Step 1 : Define business goal and frame ML problem\nStep 2 : Develop model\nStep 3 : Monitor model\nStep 4 : Deploy model"
             }
           ],
-          "correctAnswer": "A. Step 1 : Define business goal and frame ML problem Step 2 : Develop model Step 3 : Deploy model Step 4 : Monitor model",
+          "correctAnswer": "A. Step 1 : Define business goal and frame ML problem\nStep 2 : Develop model\nStep 3 : Deploy model\nStep 4 : Monitor model",
           "reason": "Yêu cầu: Sắp xếp thứ tự (order) các bước để phát triển một khối lượng công việc ML được kiến trúc tốt (well-architected ML workload).\n\nCác bước: Triển khai mô hình (Deploy model), Phát triển mô hình (Develop model), Giám sát mô hình (Monitor model), Xác định mục tiêu kinh doanh và đóng khung vấn đề ML (Define business goal and frame ML problem).\n\nStep 1 : Define business goal and frame ML problem\n\nStep 2 : Develop model\n\nStep 3 : Deploy model\n\nStep 4 : Monitor model\n\nDefine (Xác định): Bắt đầu bằng việc hiểu Mục tiêu kinh doanh (Business Goal) và định nghĩa vấn đề ML (ví dụ: Phân loại, Hồi quy).\n\nDevelop (Phát triển): Giai đoạn thực hiện bao gồm Thu thập dữ liệu, Kỹ thuật tính năng (Feature Engineering), Đào tạo, và Đánh giá mô hình.\n\nDeploy (Triển khai): Đưa mô hình vào môi trường sản xuất để người dùng có thể sử dụng (Inference).\n\nMonitor (Giám sát): Sau khi triển khai, mô hình phải được Giám sát (Monitor) để phát hiện trôi dạt (drift), chất lượng dữ liệu, độ trễ, v.v.\n\n🔑 Tips and tricks:\n\nML Workflow Order:\n\nDefine (Goal/Problem Framing)\n\nPrepare (Data/Feature Engineering)\n\nDevelop (Train/Evaluate)\n\nDeploy (Inference/API)\n\nMonitor (Drift/Performance)\n\nThứ tự luôn là: Define → Develop → Deploy → Monitor.",
           "distractor": "",
           "trap": "ML Workflow Order:\n\nDefine (Goal/Problem Framing)\n\nPrepare (Data/Feature Engineering)\n\nDevelop (Train/Evaluate)\n\nDeploy (Inference/API)\n\nMonitor (Drift/Performance)\n\nThứ tự luôn là: Define → Develop → Deploy → Monitor."
@@ -9234,7 +9234,7 @@
           "options": [
             {
               "key": "A",
-              "text": "Increase the number of generation steps."
+              "text": "Increase the number of generation steps"
             },
             {
               "key": "B",
@@ -9246,7 +9246,7 @@
             },
             {
               "key": "D",
-              "text": "Increase the prompt strength."
+              "text": "Increase the prompt strength"
             }
           ],
           "correctAnswer": "C. Increase the classifier-free guidance (CFG) scale",
@@ -10133,7 +10133,7 @@
           "correctAnswer": "B. Validation dataset",
           "reason": "Từ khóa: dataset (tập dữ liệu) và tune hyperparameters (tinh chỉnh siêu tham số). Tập dữ liệu nào được dùng để tinh chỉnh siêu tham số trong quá trình huấn luyện?\n\nValidation dataset\n\n→ Tập dữ liệu xác thực (validation dataset) được dùng để đánh giá trung gian trong quá trình huấn luyện và tinh chỉnh các siêu tham số (hyperparameters như learning rate, số layer, regularization) mà không làm rò rỉ dữ liệu kiểm thử cuối cùng.",
           "distractor": "❌ A. Training dataset\n→ Sai. Training dataset chỉ dùng để huấn luyện mô hình (học các tham số/weights bên trong mô hình), không dùng để tinh chỉnh hyperparameters.\n\n❌ C. Test dataset\n→ Sai. Test dataset chỉ được dùng một lần ở giai đoạn cuối cùng để đánh giá khách quan hiệu suất mô hình trước khi triển khai, tránh việc vô tình tối ưu hóa quá khớp vào tập test.\n\n❌ D. Production inference dataset\n→ Sai. Dữ liệu suy luận thực tế (production inference) là dữ liệu phát sinh sau khi triển khai, không thuộc ba tập chuẩn (train/validation/test) dùng trong quá trình huấn luyện và tinh chỉnh.",
-          "trap": "Phân biệt 3 tập dữ liệu:\n• Training → Học trọng số (weights/parameters)\n• Validation → Tinh chỉnh siêu tham số (hyperparameters)\n• Test → Đánh giá cuối cùng trước khi deploy.\n\nLưu ý: Trong video, phương án D không được đọc nguyên văn (chỉ nói là không thuộc 3 tập train/val/test), nên được bổ sung bằng một phương án sai rõ ràng để hoàn chỉnh câu hỏi."
+          "trap": "Phân biệt 3 tập dữ liệu:\n- Training → Học trọng số (weights/parameters)\n- Validation → Tinh chỉnh siêu tham số (hyperparameters)\n- Test → Đánh giá cuối cùng trước khi deploy.\n\nLưu ý: Trong video, phương án D không được đọc nguyên văn (chỉ nói là không thuộc 3 tập train/val/test), nên được bổ sung bằng một phương án sai rõ ràng để hoàn chỉnh câu hỏi."
         },
         {
           "id": "mock0-q26",
@@ -10343,7 +10343,7 @@
           "correctAnswer": "C. AWS AI Services (e.g., Rekognition, Polly, Transcribe, Comprehend, Lex)",
           "reason": "Ngữ cảnh: Tìm dịch vụ AWS cung cấp các API AI được huấn luyện sẵn (pre-trained AI APIs) cho các tác vụ thị giác (vision), giọng nói (speech) và văn bản (text).\n\nTừ khóa: AWS service, pre-trained AI APIs, vision, speech, text.\n\nCâu hỏi: Dịch vụ nào đáp ứng yêu cầu này?\n\nAWS AI Services (e.g., Rekognition, Polly, Transcribe, Comprehend, Lex)\n\n→ AWS AI Services là nhóm các dịch vụ AI chuyên biệt được huấn luyện sẵn, cho phép gọi trực tiếp qua API cho từng bài toán cụ thể: thị giác máy tính (Amazon Rekognition), chuyển đổi giọng nói/văn bản (Amazon Polly, Amazon Transcribe), phân tích ngôn ngữ và tài liệu (Amazon Comprehend, Amazon Textract) hay chatbot (Amazon Lex).",
           "distractor": "❌ A. Amazon SageMaker\n→ Sai. Amazon SageMaker được dùng để xây dựng, huấn luyện và tùy chỉnh mô hình ML (build and customize ML models), không phải bộ API AI huấn luyện sẵn cho từng tác vụ riêng lẻ.\n\n❌ B. Amazon Bedrock\n→ Sai. Dù Amazon Bedrock cung cấp API và có thể xử lý nhiều dạng dữ liệu, mục tiêu cốt lõi của Bedrock là cung cấp quyền truy cập không máy chủ (serverless) vào các Foundation Models (FM) cho Generative AI, thay vì nhóm API AI chuyên biệt huấn luyện sẵn cho từng tác vụ vision/speech/text.\n\n❌ D. Amazon EC2\n→ Sai. Amazon EC2 là dịch vụ máy chủ ảo (IaaS), không phải dịch vụ API AI huấn luyện sẵn.",
-          "trap": "Phân biệt nhanh 3 nhóm dịch vụ AWS:\n• \"Build custom ML models\" → Amazon SageMaker.\n• \"Generative AI / Access to foundation models (FMs)\" → Amazon Bedrock.\n• \"Pre-trained AI APIs\" (vision, speech, text: Rekognition, Transcribe, Polly, Comprehend, Lex, Textract) → AWS AI Services."
+          "trap": "Phân biệt nhanh 3 nhóm dịch vụ AWS:\n- \"Build custom ML models\" → Amazon SageMaker.\n- \"Generative AI / Access to foundation models (FMs)\" → Amazon Bedrock.\n- \"Pre-trained AI APIs\" (vision, speech, text: Rekognition, Transcribe, Polly, Comprehend, Lex, Textract) → AWS AI Services."
         },
         {
           "id": "mock0-q33",
@@ -10463,7 +10463,7 @@
           "correctAnswer": "D. Amazon SageMaker Clarify",
           "reason": "Ngữ cảnh: Tính năng của Amazon SageMaker phải đáp ứng cả 2 giai đoạn: phát hiện thiên lệch trong dữ liệu huấn luyện trước khi train (giai đoạn 1) và giải thích dự đoán của mô hình sau khi triển khai (giai đoạn 2).\n\nTừ khóa: Detect bias in your training data, explain model predictions after deployment.\n\nCâu hỏi: Tính năng SageMaker nào hỗ trợ cả hai?\n\nAmazon SageMaker Clarify\n\n→ Amazon SageMaker Clarify đảm nhiệm cả 2 yêu cầu: (1) phát hiện thiên lệch (bias detection) trong dữ liệu huấn luyện và cả sau khi triển khai, (2) cung cấp khả năng giải thích (explainability) giúp làm rõ cách mô hình đưa ra dự đoán sau khi đưa vào vận hành.",
           "distractor": "❌ A. Amazon SageMaker Model Monitor\n→ Sai. Model Monitor chủ yếu dùng sau khi triển khai (post-deployment) để theo dõi chất lượng mô hình và phát hiện sai lệch dữ liệu/dự đoán (data/model drift) trong production, không dùng để phát hiện bias trong dữ liệu huấn luyện trước khi train.\n\n❌ B. Amazon SageMaker Ground Truth\n→ Sai. Ground Truth hỗ trợ gán nhãn để tạo tập dữ liệu chất lượng cao có con người tham gia (human-in-the-loop), chỉ phục vụ giai đoạn chuẩn bị dữ liệu/đánh giá, không giải thích dự đoán ở giai đoạn production.\n\n❌ C. Amazon SageMaker Data Wrangler\n→ Sai. Data Wrangler là công cụ chuẩn bị dữ liệu (data preparation), chỉ áp dụng cho giai đoạn 1 trước huấn luyện chứ không hỗ trợ giải thích dự đoán sau triển khai.",
-          "trap": "Mẹo phân biệt tính năng SageMaker:\n• Data drift / model quality in production → Model Monitor.\n• Human-in-the-loop / gán nhãn dữ liệu chất lượng cao → Ground Truth.\n• Data preparation → Data Wrangler.\n• Bias detection + explainability (cả pre-training lẫn post-deployment) → Amazon SageMaker Clarify.\n(Lưu ý: trong video, người trình bày gọi tắt/nhầm tên \"Amazon SageMaker Clarify\" thành \"Data Clarify\" và \"Data Wrangler\" thành \"Data Wangler\".)"
+          "trap": "Mẹo phân biệt tính năng SageMaker:\n- Data drift / model quality in production → Model Monitor.\n- Human-in-the-loop / gán nhãn dữ liệu chất lượng cao → Ground Truth.\n- Data preparation → Data Wrangler.\n- Bias detection + explainability (cả pre-training lẫn post-deployment) → Amazon SageMaker Clarify.\n(Lưu ý: trong video, người trình bày gọi tắt/nhầm tên \"Amazon SageMaker Clarify\" thành \"Data Clarify\" và \"Data Wrangler\" thành \"Data Wangler\".)"
         },
         {
           "id": "mock0-q37",
@@ -10523,7 +10523,7 @@
           "correctAnswer": "B. AWS IAM",
           "reason": "Ngữ cảnh: Xác định dịch vụ AWS kiểm soát ai được quyền truy cập (who can access) vào tài nguyên AI/ML và họ được phép thực hiện hành động nào (what actions they can perform).\n\nTừ khóa: Who can access AI/ML resources, what actions they can perform.\n\nCâu hỏi: Dịch vụ AWS nào đảm nhiệm vai trò này?\n\nAWS IAM\n\n→ AWS IAM (Identity and Access Management) quản lý định danh và quyền truy cập bằng roles, permissions và policies — quyết định chính xác ai được truy cập tài nguyên nào và thực hiện hành động gì.",
           "distractor": "❌ A. AWS CloudTrail\n→ Sai. AWS CloudTrail là dịch vụ ghi nhật ký (logging) các lời gọi API để phục vụ kiểm toán/báo cáo (audit trail — ai đã làm gì), không phải dịch vụ kiểm soát quyền truy cập.\n\n❌ C. AWS Key Management Service (AWS KMS)\n→ Sai. AWS KMS dùng để mã hóa (encryption), giải mã (decryption) và xoay vòng khóa (key rotation), không quản lý quyền \"ai được truy cập và làm gì\".\n\n❌ D. AWS Shield\n→ Sai. AWS Shield dùng để bảo vệ mạng chống tấn công DDoS, không liên quan đến phân quyền truy cập tài nguyên AI/ML.",
-          "trap": "Phân biệt nhanh 4 dịch vụ bảo mật AWS:\n• Permissions, roles, policies, \"who can access / what actions\" → AWS IAM.\n• API logs, audit trail, \"who did what\" → AWS CloudTrail.\n• Encryption, decryption, key rotation → AWS KMS.\n• DDoS & network protection → AWS Shield."
+          "trap": "Phân biệt nhanh 4 dịch vụ bảo mật AWS:\n- Permissions, roles, policies, \"who can access / what actions\" → AWS IAM.\n- API logs, audit trail, \"who did what\" → AWS CloudTrail.\n- Encryption, decryption, key rotation → AWS KMS.\n- DDoS & network protection → AWS Shield."
         },
         {
           "id": "mock0-q39",
@@ -10551,9 +10551,9 @@
             }
           ],
           "correctAnswer": "B. The top K most probable tokens considered at each step",
-          "reason": "Ngữ cảnh: Hỏi tham số Top-K sampling giới hạn điều gì khi LLM sinh văn bản.\n\nTừ khóa: Top-K sampling, limit.\n\nCâu hỏi: Top-K sampling giới hạn thành phần nào?\n\nThe top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.25), \"running\" (0.15), \"eating\" (0.10), \"flying\" (0.05):\n• Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n• So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.25 + 0.15 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
+          "reason": "Ngữ cảnh: Hỏi tham số Top-K sampling giới hạn điều gì khi LLM sinh văn bản.\n\nTừ khóa: Top-K sampling, limit.\n\nCâu hỏi: Top-K sampling giới hạn thành phần nào?\n\nThe top K most probable tokens considered at each step\n\n→ Ở mỗi bước sinh từ tiếp theo, LLM tính xác suất cho các token ứng viên. Top-K sampling giới hạn tập ứng viên xuống chỉ còn đúng K token có xác suất cao nhất (loại bỏ các token xác suất thấp phía sau), sau đó mới chọn token dựa trên xác suất/temperature. Ví dụ minh họa với câu \"A dog is ...\" và phân phối xác suất chuẩn hóa có tổng bằng 1.00: \"barking\" (0.45), \"sitting\" (0.25), \"running\" (0.15), \"eating\" (0.10), \"flying\" (0.05):\n- Nếu đặt Top-K = 2, mô hình chỉ xét 2 token cao nhất là \"barking\" và \"sitting\".\n- So sánh với Top-P (nucleus sampling): dùng ngưỡng xác suất tích lũy (cumulative probability). Nếu Top-P = 0.80, mô hình cộng dần từ cao xuống thấp: 0.45 + 0.25 + 0.15 = 0.85 ≥ 0.80 nên tập ứng viên gồm 3 token (\"barking\", \"sitting\", \"running\").",
           "distractor": "❌ A. The number of training epochs\n→ Sai. Top-K là tham số suy luận (inference/decoding), không liên quan đến số epoch trong quá trình huấn luyện mô hình.\n\n❌ C. The total output length\n→ Sai. Độ dài tối đa của đầu ra được kiểm soát bởi các tham số như Max Tokens / response length, không phải Top-K.\n\n❌ D. The embedding dimensionality\n→ Sai. Số chiều vector embedding là thuộc tính kiến trúc của mô hình embedding, không liên quan đến Top-K sampling.",
-          "trap": "Phân biệt nhanh 3 tham số decoding khi thi:\n• Temperature (thấp → ổn định/dễ đoán; cao → sáng tạo/đa dạng hơn).\n• Top-K → giới hạn cố định K token có xác suất cao nhất tại mỗi bước.\n• Top-P → giới hạn theo ngưỡng xác suất tích lũy (cumulative probability)."
+          "trap": "Phân biệt nhanh 3 tham số decoding khi thi:\n- Temperature (thấp → ổn định/dễ đoán; cao → sáng tạo/đa dạng hơn).\n- Top-K → giới hạn cố định K token có xác suất cao nhất tại mỗi bước.\n- Top-P → giới hạn theo ngưỡng xác suất tích lũy (cumulative probability)."
         },
         {
           "id": "mock0-q40",
@@ -10583,7 +10583,7 @@
           "correctAnswer": "B. Transparency",
           "reason": "Ngữ cảnh: Xác định nguyên tắc Responsible AI đảm bảo một quyết định hoặc đầu ra của mô hình có thể được giải thích rõ ràng.\n\nTừ khóa: Decision can be explained.\n\nCâu hỏi: Nguyên tắc nào đảm bảo điều đó?\n\nTransparency\n\n→ Transparency (Tính minh bạch) là nguyên tắc đảm bảo cách hệ thống AI đưa ra quyết định/đầu ra có thể được hiểu, giải thích (explainability/interpretability) và kiểm chứng bởi con người.\n\nLưu ý thuật ngữ chuẩn AWS Responsible AI: trong 4 phương án đã cho thì Transparency là đáp án đúng nhất; tuy nhiên AWS tách riêng Transparency (công bố thông tin thiết kế, dữ liệu, phạm vi và hạn chế — vd: AWS AI Service Cards) và Explainability (giải thích lý do cho từng quyết định cụ thể — vd: SageMaker Clarify).",
           "distractor": "❌ A. Scalability\n→ Sai. Scalability (Khả năng mở rộng) nói về khả năng đáp ứng lượng người dùng, dữ liệu hoặc lưu lượng tăng lên, không liên quan đến việc giải thích quyết định AI.\n\n❌ C. Performance\n→ Sai. Performance (Hiệu năng/độ chính xác) đề cập đến các chỉ số như accuracy hoặc chất lượng dự đoán, không đảm bảo đầu ra có thể giải thích được.\n\n❌ D. Latency\n→ Sai. Latency (Độ trễ) đo thời gian phản hồi nhanh hay chậm của mô hình, không phải khả năng giải thích.",
-          "trap": "Mẹo bắt từ khóa:\n• Scale users/data/traffic → Scalability.\n• Explainability, interpretability, trust, accountability → Transparency.\n• Metrics, accuracy, quality of prediction → Performance.\n• Response time → Latency."
+          "trap": "Mẹo bắt từ khóa:\n- Scale users/data/traffic → Scalability.\n- Explainability, interpretability, trust, accountability → Transparency.\n- Metrics, accuracy, quality of prediction → Performance.\n- Response time → Latency."
         },
         {
           "id": "mock0-q41",
