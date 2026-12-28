@@ -123,29 +123,37 @@ test("Mobile bottom-nav-bar is strictly hidden on desktop, and Cram Sheet header
   expect(html).toContain('class="cram-header-top"');
 });
 
-test("Quiz set selector is horizontally scrollable on mobile with un-squished dots and chips", () => {
+test("Quiz set selector uses responsive dropdown with 65-question exams first", () => {
   for (const filePath of ["index.html", "aif-c01-study-guide/index.html"]) {
     const html = fs.readFileSync(filePath, "utf8");
 
     // .mode-dot must never squish inside narrow flex containers
     expect(html).toMatch(/\.mode-dot\s*\{[^}]*flex-shrink:\s*0/);
 
-    // Inline styles on .quiz-set-selector and its buttons must be moved to CSS so mobile overrides work cleanly
+    // Must use native accessible select dropdown instead of button strip
     expect(html).not.toMatch(/class="quiz-set-selector"\s+style=/);
-    expect(html).not.toMatch(/id="qset-[^"]+"[^>]*style="font-size:/);
+    expect(html).toContain('id="quiz-set-select"');
+    expect(html).toContain("switchQuestionSet(this.value)");
+    expect(html).toContain("getElementById('quiz-set-select')");
 
-    // Base .quiz-set-selector rule exists and keeps buttons on one line
-    expect(html).toMatch(/\.quiz-set-selector\s*\{[^}]*display:\s*flex/);
-    expect(html).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*white-space:\s*nowrap/);
+    // Light mode override for dropdown
+    expect(html).toMatch(/\[data-theme=["']light["']\]\s+\.quiz-set-select\s*\{[^}]*background:\s*#ffffff/);
 
-    // Mobile media query makes .quiz-set-selector a single-row horizontal scroll strip without flex: 1 squishing
+    // Mobile styles allow dropdown to fill remaining width cleanly without overflow
     const mobileMediaMatch = html.match(/@media\s*\(max-width:\s*768px\)\s*\{([\s\S]*?)\n\s*\}\s*<\/style>/);
     expect(mobileMediaMatch).not.toBeNull();
     const mobileCss = mobileMediaMatch ? mobileMediaMatch[1] : "";
+    expect(mobileCss).toMatch(/\.quiz-set-select-wrap\s*\{[^}]*max-width:\s*none/);
+    expect(mobileCss).toMatch(/\.quiz-set-select-wrap\s*\{[^}]*min-width:\s*0/);
 
-    expect(mobileCss).toMatch(/\.quiz-set-selector\s*\{[^}]*flex-wrap:\s*nowrap/);
-    expect(mobileCss).toMatch(/\.quiz-set-selector\s*\{[^}]*overflow-x:\s*auto/);
-    expect(mobileCss).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*flex:\s*0\s+0\s+auto/);
-    expect(mobileCss).toMatch(/\.quiz-set-selector\s+\.mode-btn\s*\{[^}]*white-space:\s*nowrap/);
+    // Ordering: study-guide -> mock1 (65) -> mock2 (65) -> mock3 (65) -> mock0 (50) -> mock4 (40) -> mock5 (62) -> mock6 (61)
+    const selectMatch = html.match(/<select id="quiz-set-select"[\s\S]*?<\/select>/);
+    expect(selectMatch).not.toBeNull();
+    const values = Array.from(selectMatch[0].matchAll(/value="([^"]+)"/g)).map(m => m[1]);
+    expect(values).toEqual(["study-guide", "mock1", "mock2", "mock3", "mock0", "mock4", "mock5", "mock6"]);
   }
+
+  // Build script also orders the three 65-question exams first
+  const buildScript = fs.readFileSync("scripts/build-web.bun.js", "utf8");
+  expect(buildScript).toContain("EXAM_ORDER = { 1: 0, 2: 1, 3: 2, 0: 3, 4: 4, 5: 5, 6: 6 }");
 });

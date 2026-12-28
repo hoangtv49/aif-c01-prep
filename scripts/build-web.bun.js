@@ -230,12 +230,17 @@ function sortDistractors(incorrectItems, options) {
 const MOCK_EXAMS_DIR = path.join(BASE_DIR, "mock-exams");
 const mockExams = [];
 if (fs.existsSync(MOCK_EXAMS_DIR)) {
+  const EXAM_ORDER = { 1: 0, 2: 1, 3: 2, 0: 3, 4: 4, 5: 5, 6: 6 };
   const mockFiles = fs.readdirSync(MOCK_EXAMS_DIR)
     .filter(f => f.startsWith('raw-exam-') && f.endsWith('.json'))
     .sort((a, b) => {
       const na = Number(a.replace('raw-exam-', '').replace('.json', ''));
       const nb = Number(b.replace('raw-exam-', '').replace('.json', ''));
-      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+        const oa = na in EXAM_ORDER ? EXAM_ORDER[na] : 10 + na;
+        const ob = nb in EXAM_ORDER ? EXAM_ORDER[nb] : 10 + nb;
+        return oa - ob;
+      }
       return a.localeCompare(b);
     });
   mockFiles.forEach(file => {
@@ -980,15 +985,61 @@ const htmlContent = `<!DOCTYPE html>
     /* Question Set Selector Bar */
     .quiz-set-selector {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
       padding: 0.75rem 1.25rem;
       border-bottom: 1px solid var(--border);
       background: var(--bg-panel);
     }
-    .quiz-set-selector .mode-btn {
-      font-size: 0.82rem;
+    .quiz-set-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .quiz-set-select-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      max-width: 480px;
+      min-width: 0;
+    }
+    .quiz-set-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #111a2e;
+      color: var(--text);
+      border: 1px solid #2a3a54;
+      border-radius: 10px;
+      padding: 0.55rem 2.25rem 0.55rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      text-overflow: ellipsis;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quiz-set-select:hover {
+      border-color: #38bdf8;
+    }
+    .quiz-set-select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .quiz-set-select option {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    .quiz-set-chevron {
+      position: absolute;
+      right: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #38bdf8;
+      font-size: 0.9rem;
+      pointer-events: none;
     }
 
     /* Per-question toggle button */
@@ -3835,6 +3886,23 @@ const htmlContent = `<!DOCTYPE html>
       background: #f8fafc !important;
       border-bottom-color: #e2e8f0 !important;
     }
+    [data-theme="light"] .quiz-set-select {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .quiz-set-select:hover,
+    [data-theme="light"] .quiz-set-select:focus {
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+    }
+    [data-theme="light"] .quiz-set-select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    [data-theme="light"] .quiz-set-chevron {
+      color: #0284c7;
+    }
 
     [data-theme="light"] .theory-audio-toolbar {
       background: #f8fafc !important;
@@ -4781,24 +4849,19 @@ const htmlContent = `<!DOCTYPE html>
         text-align: center;
       }
       .quiz-set-selector {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 0.45rem;
-        padding: 0.6rem 0.75rem;
-        max-width: 100%;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        padding: 0.65rem 0.75rem;
+        gap: 0.5rem;
       }
-      .quiz-set-selector::-webkit-scrollbar {
-        display: none;
+      .quiz-set-label {
+        font-size: 0.8rem;
       }
-      .quiz-set-selector .mode-btn {
-        flex: 0 0 auto;
-        white-space: nowrap;
-        padding: 0.45rem 0.75rem;
-        font-size: 0.78rem;
-        justify-content: flex-start;
-        text-align: left;
+      .quiz-set-select-wrap {
+        max-width: none;
+        min-width: 0;
+      }
+      .quiz-set-select {
+        font-size: 0.82rem;
+        padding: 0.52rem 2rem 0.52rem 0.75rem;
       }
       .playlist-toolbar {
         padding: 0.75rem 0.85rem;
@@ -5327,15 +5390,14 @@ const htmlContent = `<!DOCTYPE html>
     <section id="tab-quiz" class="tab-panel">
       <!-- Question Set Selector -->
       <div class="quiz-set-selector">
-        <button id="qset-study" class="mode-btn active exam-mode" onclick="switchQuestionSet('study-guide')">
-          <span class="mode-dot"></span>
-          <span>📚 Study Guide (${totalStudyQuestions} câu)</span>
-        </button>
-        ${mockExams.map((me, i) => `
-        <button id="qset-${me.id}" class="mode-btn exam-mode" onclick="switchQuestionSet('${me.id}')">
-          <span class="mode-dot"></span>
-          <span>🎯 ${me.name} (${me.totalQuestions} câu)</span>
-        </button>`).join('')}
+        <label class="quiz-set-label" for="quiz-set-select">📂 Bộ đề:</label>
+        <div class="quiz-set-select-wrap">
+          <select id="quiz-set-select" class="quiz-set-select" onchange="switchQuestionSet(this.value)" aria-label="Chọn bộ đề luyện tập">
+            <option value="study-guide">📚 Study Guide (${totalStudyQuestions} câu)</option>${mockExams.map(me => `
+            <option value="${me.id}">🎯 ${me.name} (${me.totalQuestions} câu)</option>`).join('')}
+          </select>
+          <span class="quiz-set-chevron" aria-hidden="true">▾</span>
+        </div>
       </div>
 
       <!-- Quiz Setup Controls (Top of Quiz, scrolls naturally) -->
@@ -8420,10 +8482,9 @@ const htmlContent = `<!DOCTYPE html>
       const searchBox = document.getElementById('quiz-search');
       if (searchBox) searchBox.value = '';
       
-      // Update selector buttons
-      document.querySelectorAll('.quiz-set-selector .mode-btn').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.getElementById('qset-' + setId);
-      if (activeBtn) activeBtn.classList.add('active');
+      // Update selector dropdown
+      const selectEl = document.getElementById('quiz-set-select');
+      if (selectEl && selectEl.value !== setId) selectEl.value = setId;
       
       // Update filter chips visibility
       const domainChips = document.querySelectorAll('.filter-chip[data-filter]');

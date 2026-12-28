@@ -1,0 +1,2265 @@
+{
+  "extractedAt": "2026-12-28T16:31:54.000Z",
+  "sourceUrl": "https://www.youtube.com/watch?v=54_bhZlF8m8",
+  "examName": "Practice Test 06 - AWS AIF-C01 (Birdsy Part 2)",
+  "totalQuestions": 61,
+  "questions": [
+    {
+      "number": 1,
+      "status": "Skipped",
+      "stem": "A software engineer is using a large language model to summarize lengthy legal documents, but finds that only the first part of each document is summarized. What large language model concept is most likely causing this limitation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parameter count"
+        },
+        {
+          "key": "B",
+          "text": "Context window"
+        },
+        {
+          "key": "C",
+          "text": "Tokenization scheme"
+        },
+        {
+          "key": "D",
+          "text": "Fine-tuning dataset size"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Xác định khái niệm LLM gây ra việc mô hình chỉ tóm tắt được phần đầu của các tài liệu pháp lý dài.",
+        "correct": "Context window\n\n→ Context window (cửa sổ ngữ cảnh) xác định lượng văn bản (số token) tối đa mà mô hình có thể xử lý trong một lần. Khi tài liệu vượt quá giới hạn này, mô hình chỉ xét được phần đầu (hoặc phần nằm trong cửa sổ), dẫn đến bản tóm tắt không đầy đủ.",
+        "incorrect": [
+          "❌ A. Parameter count\n→ Sai. Số lượng tham số thể hiện quy mô và năng lực học của mô hình, không phải giới hạn độ dài văn bản đầu vào trong một lần xử lý.",
+          "❌ C. Tokenization scheme\n→ Sai. Cơ chế tokenization chỉ cách tách văn bản thành các đơn vị token nhỏ hơn; nó có thể ảnh hưởng gián tiếp đến số token tạo ra, nhưng bản thân giới hạn cắt cụt nội dung là do context window.",
+          "❌ D. Fine-tuning dataset size\n→ Sai. Kích thước tập dữ liệu fine-tuning liên quan đến quá trình tinh chỉnh mô hình, không quyết định trực tiếp lượng văn bản đầu vào có thể xử lý khi suy luận."
+        ],
+        "tips": "Từ khóa: \"lengthy documents\", \"only the first part is summarized\" → nghĩ ngay đến giới hạn context window (cửa sổ ngữ cảnh)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 2,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of using a system prompt in generative AI models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To define the model's role and set boundaries for its responses."
+        },
+        {
+          "key": "B",
+          "text": "To increase the model's processing speed."
+        },
+        {
+          "key": "C",
+          "text": "To provide training data for the model."
+        },
+        {
+          "key": "D",
+          "text": "To store user preferences permanently."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Mục đích chính của việc sử dụng system prompt trong các mô hình AI tạo sinh (generative AI).",
+        "correct": "To define the model's role and set boundaries for its responses.\n\n→ System prompt dùng để định hướng hành vi của mô hình AI, xác định vai trò, giọng điệu, ngữ cảnh và các giới hạn/quy tắc phản hồi, giúp đầu ra nhất quán với yêu cầu tác vụ và kỳ vọng người dùng.",
+        "incorrect": [
+          "❌ B. To increase the model's processing speed.\n→ Sai. System prompt không làm tăng tốc độ xử lý của mô hình; ngược lại, nó còn thêm token vào đầu vào.",
+          "❌ C. To provide training data for the model.\n→ Sai. System prompt chỉ hướng dẫn mô hình tại thời điểm suy luận (inference), không phải dữ liệu dùng để huấn luyện lại trọng số mô hình.",
+          "❌ D. To store user preferences permanently.\n→ Sai. System prompt không tự lưu trữ vĩnh viễn tùy chọn người dùng giữa các phiên; việc lưu trữ cần bộ nhớ hoặc cơ sở dữ liệu bên ngoài."
+        ],
+        "tips": "System prompt = \"define role + set boundaries/behavior\" (định vai trò và đặt ranh giới cho câu trả lời)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 3,
+      "status": "Skipped",
+      "stem": "Which statement about prompt chaining in generative AI is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prompt chaining can help break down complex tasks into manageable steps."
+        },
+        {
+          "key": "B",
+          "text": "Prompt chaining allows for intermediate outputs to be reused in subsequent prompts."
+        },
+        {
+          "key": "C",
+          "text": "Prompt chaining increases the randomness of model responses."
+        },
+        {
+          "key": "D",
+          "text": "Prompt chaining can improve the reliability of multi-step processes."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu không chính xác về kỹ thuật prompt chaining (nối chuỗi prompt) trong generative AI.",
+        "correct": "Prompt chaining increases the randomness of model responses.\n\n→ Prompt chaining là kỹ thuật liên kết nhiều prompt tuần tự để giải quyết tác vụ phức tạp. Mục tiêu của nó là tăng tính kiểm soát và độ tin cậy của quy trình nhiều bước, không phải làm tăng tính ngẫu nhiên của đầu ra (tính ngẫu nhiên phụ thuộc vào tham số như temperature).",
+        "incorrect": [
+          "❌ A. Prompt chaining can help break down complex tasks into manageable steps.\n→ Sai (phát biểu này đúng). Chia nhỏ tác vụ lớn thành các bước nhỏ dễ xử lý là lợi ích cốt lõi của prompt chaining.",
+          "❌ B. Prompt chaining allows for intermediate outputs to be reused in subsequent prompts.\n→ Sai (phát biểu này đúng). Đầu ra trung gian của bước trước được truyền làm đầu vào cho prompt ở bước tiếp theo.",
+          "❌ D. Prompt chaining can improve the reliability of multi-step processes.\n→ Sai (phát biểu này đúng). Nhờ chia nhỏ và kiểm soát từng bước, độ tin cậy của quy trình nhiều bước được cải thiện."
+        ],
+        "tips": "Chú ý câu phủ định (\"not accurate\"). Prompt chaining giúp tăng cấu trúc và độ tin cậy, trái ngược với \"increases randomness\"."
+      },
+      "type": "single"
+    },
+    {
+      "number": 4,
+      "status": "Skipped",
+      "stem": "Which of the following is least likely to improve the specificity of a prompt for a generative AI model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Including detailed instructions."
+        },
+        {
+          "key": "B",
+          "text": "Using ambiguous terms."
+        },
+        {
+          "key": "C",
+          "text": "Providing examples of desired outputs."
+        },
+        {
+          "key": "D",
+          "text": "Stating the intended audience for the output."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Chọn yếu tố ít có khả năng cải thiện độ cụ thể (specificity) của prompt nhất.",
+        "correct": "Using ambiguous terms.\n\n→ Dùng từ ngữ mơ hồ (ambiguous terms) làm giảm độ rõ ràng và khiến mô hình khó hiểu chính xác yêu cầu, đi ngược lại mục tiêu tăng độ cụ thể của prompt.",
+        "incorrect": [
+          "❌ A. Including detailed instructions.\n→ Sai. Hướng dẫn chi tiết giúp mô hình bám sát yêu cầu và tăng độ cụ thể.",
+          "❌ C. Providing examples of desired outputs.\n→ Sai. Đưa ví dụ đầu ra mong muốn (few-shot prompting) giúp mô hình hiểu rõ định dạng và kỳ vọng.",
+          "❌ D. Stating the intended audience for the output.\n→ Sai. Nêu rõ đối tượng độc giả giúp mô hình điều chỉnh văn phong, độ sâu và thuật ngữ phù hợp."
+        ],
+        "tips": "Từ khóa phủ định: \"least likely\" → loại ngay \"ambiguous/vague terms\" (ngôn ngữ mơ hồ)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 5,
+      "status": "Skipped",
+      "stem": "A data analyst wants an AI model to summarize technical reports for executives with no technical background. Which prompt engineering technique should the analyst use to ensure the summaries are accessible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Requesting a summary without context."
+        },
+        {
+          "key": "B",
+          "text": "Adding random keywords to the prompt."
+        },
+        {
+          "key": "C",
+          "text": "Using a longer prompt with more technical jargon."
+        },
+        {
+          "key": "D",
+          "text": "Specifying the target audience in the prompt."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Chọn kỹ thuật prompt engineering giúp tóm tắt báo cáo kỹ thuật dễ hiểu cho lãnh đạo không chuyên kỹ thuật.",
+        "correct": "Specifying the target audience in the prompt.\n\n→ Chỉ định rõ đối tượng mục tiêu (audience specification) trong prompt giúp mô hình AI tự điều chỉnh ngôn ngữ, giọng điệu và mức độ phức tạp để bản tóm tắt phù hợp với người đọc không có nền tảng kỹ thuật.",
+        "incorrect": [
+          "❌ A. Requesting a summary without context.\n→ Sai. Thiếu ngữ cảnh khiến mô hình không biết nên trình bày đơn giản hay giữ nguyên mức độ kỹ thuật.",
+          "❌ B. Adding random keywords to the prompt.\n→ Sai. Từ khóa ngẫu nhiên gây nhiễu và làm giảm chất lượng, độ chính xác của bản tóm tắt.",
+          "❌ C. Using a longer prompt with more technical jargon.\n→ Sai. Thêm thuật ngữ kỹ thuật càng khiến lãnh đạo không chuyên khó hiểu hơn."
+        ],
+        "tips": "Khi đề bài nhắc đến đối tượng người đọc cụ thể (\"for executives with no technical background\") → chọn \"specifying the target audience\"."
+      },
+      "type": "single"
+    },
+    {
+      "number": 6,
+      "status": "Skipped",
+      "stem": "During a customer support automation project, a team notices that the AI model sometimes gives inconsistent answers to similar questions. What prompt engineering strategy should they apply to improve consistency?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Randomly varying the prompt wording each time."
+        },
+        {
+          "key": "B",
+          "text": "Using standardized prompt templates for similar queries."
+        },
+        {
+          "key": "C",
+          "text": "Requesting the AI to generate creative responses."
+        },
+        {
+          "key": "D",
+          "text": "Increasing the model's temperature setting."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Chọn chiến lược prompt engineering để cải thiện tính nhất quán khi mô hình trả lời các câu hỏi hỗ trợ khách hàng tương tự nhau.",
+        "correct": "Using standardized prompt templates for similar queries.\n\n→ Sử dụng mẫu prompt chuẩn hóa (standardized prompt templates) đảm bảo mô hình luôn nhận cấu trúc và hướng dẫn giống nhau cho các truy vấn tương tự, từ đó nâng cao tính nhất quán của câu trả lời.",
+        "incorrect": [
+          "❌ A. Randomly varying the prompt wording each time.\n→ Sai. Thay đổi cách diễn đạt ngẫu nhiên sẽ làm đầu ra càng thiếu nhất quán hơn.",
+          "❌ C. Requesting the AI to generate creative responses.\n→ Sai. Yêu cầu phản hồi sáng tạo làm tăng độ đa dạng và biến thiên, không phù hợp với mục tiêu nhất quán trong hỗ trợ khách hàng.",
+          "❌ D. Increasing the model's temperature setting.\n→ Sai. Tăng temperature làm tăng tính ngẫu nhiên của đầu ra; muốn nhất quán hơn thì phải giảm temperature."
+        ],
+        "tips": "Từ khóa: \"improve consistency\" → chọn \"standardized prompt templates\" (hoặc giảm temperature)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 7,
+      "status": "Skipped",
+      "stem": "What does the term \"prompt injection\" refer to in the context of generative AI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The process of making prompts longer to improve detail."
+        },
+        {
+          "key": "B",
+          "text": "The act of inserting hidden or malicious instructions into a prompt."
+        },
+        {
+          "key": "C",
+          "text": "A method for chaining multiple prompts together for complex tasks."
+        },
+        {
+          "key": "D",
+          "text": "The use of templates to standardize prompt structure."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Xác định định nghĩa của thuật ngữ prompt injection trong bối cảnh generative AI.",
+        "correct": "The act of inserting hidden or malicious instructions into a prompt.\n\n→ Prompt injection là kỹ thuật/rủi ro bảo mật khi kẻ tấn công chèn các chỉ dẫn ẩn hoặc độc hại vào prompt (hoặc dữ liệu đầu vào) nhằm thao túng hành vi và đầu ra của mô hình AI, vượt qua các hướng dẫn hệ thống ban đầu.",
+        "incorrect": [
+          "❌ A. The process of making prompts longer to improve detail.\n→ Sai. Viết prompt chi tiết hơn là kỹ thuật tối ưu hóa prompt bình thường, không phải prompt injection.",
+          "❌ C. A method for chaining multiple prompts together for complex tasks.\n→ Sai. Đó là mô tả của prompt chaining, không phải prompt injection.",
+          "❌ D. The use of templates to standardize prompt structure.\n→ Sai. Đó là prompt templating nhằm chuẩn hóa cấu trúc và tăng tính nhất quán."
+        ],
+        "tips": "Prompt injection = rủi ro bảo mật chèn \"hidden or malicious instructions\" để thao túng đầu ra của LLM."
+      },
+      "type": "single"
+    },
+    {
+      "number": 8,
+      "status": "Skipped",
+      "stem": "Which statement about zero-shot prompting in generative AI is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero-shot prompting asks the model to perform a task without examples."
+        },
+        {
+          "key": "B",
+          "text": "Zero-shot prompting relies on the model's pre-trained knowledge."
+        },
+        {
+          "key": "C",
+          "text": "Zero-shot prompting requires at least one example in the prompt."
+        },
+        {
+          "key": "D",
+          "text": "Zero-shot prompting can be less accurate than few-shot prompting for complex tasks."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu không chính xác về kỹ thuật zero-shot prompting.",
+        "correct": "Zero-shot prompting requires at least one example in the prompt.\n\n→ Zero-shot prompting nghĩa là yêu cầu mô hình thực hiện tác vụ mà không cung cấp bất kỳ ví dụ nào trong prompt (0 ví dụ). Việc yêu cầu ít nhất một ví dụ thuộc về one-shot hoặc few-shot prompting.",
+        "incorrect": [
+          "❌ A. Zero-shot prompting asks the model to perform a task without examples.\n→ Sai (phát biểu này đúng). Đây chính là định nghĩa chuẩn của zero-shot prompting.",
+          "❌ B. Zero-shot prompting relies on the model's pre-trained knowledge.\n→ Sai (phát biểu này đúng). Vì không có ví dụ kèm theo, mô hình hoàn toàn dựa vào tri thức đã được tiền huấn luyện.",
+          "❌ D. Zero-shot prompting can be less accurate than few-shot prompting for complex tasks.\n→ Sai (phát biểu này đúng). Với các tác vụ phức tạp, cung cấp ví dụ (few-shot) thường giúp mô hình trả lời chính xác hơn so với zero-shot."
+        ],
+        "tips": "Nhớ số lượng ví dụ: zero-shot = 0 ví dụ, one-shot = 1 ví dụ, few-shot = vài ví dụ."
+      },
+      "type": "single"
+    },
+    {
+      "number": 9,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of tokenization in natural language processing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To generate random text."
+        },
+        {
+          "key": "B",
+          "text": "To translate text between languages."
+        },
+        {
+          "key": "C",
+          "text": "To split text into smaller units for processing."
+        },
+        {
+          "key": "D",
+          "text": "To encrypt sensitive data."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Mục đích chính của tokenization trong xử lý ngôn ngữ tự nhiên (NLP).",
+        "correct": "To split text into smaller units for processing.\n\n→ Tokenization là quá trình chia nhỏ văn bản thô thành các đơn vị nhỏ hơn gọi là token (thường là từ, từ phụ/subword hoặc ký tự) để chuyển đổi sang định dạng mà mô hình học máy/NLP có thể xử lý.",
+        "incorrect": [
+          "❌ A. To generate random text.\n→ Sai. Tokenization là bước tiền xử lý đầu vào, không phải tạo văn bản ngẫu nhiên.",
+          "❌ B. To translate text between languages.\n→ Sai. Dịch ngôn ngữ là một tác vụ NLP (machine translation), không phải mục đích chính của tokenization.",
+          "❌ D. To encrypt sensitive data.\n→ Sai. Mã hóa dữ liệu nhạy cảm là tác vụ bảo mật/encryption, dù thuật ngữ \"tokenization\" trong bảo mật thẻ thanh toán có nghĩa khác."
+        ],
+        "tips": "Trong ngữ cảnh NLP/LLM: tokenization = tách văn bản thành các đơn vị nhỏ (tokens) để mô hình xử lý."
+      },
+      "type": "single"
+    },
+    {
+      "number": 10,
+      "status": "Skipped",
+      "stem": "Which statement about embeddings is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Embeddings represent words as vectors."
+        },
+        {
+          "key": "B",
+          "text": "Embeddings store the raw text of each token."
+        },
+        {
+          "key": "C",
+          "text": "Embeddings help capture semantic relationships."
+        },
+        {
+          "key": "D",
+          "text": "Embeddings can be used to compare similarity between tokens."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu không chính xác về embeddings.",
+        "correct": "Embeddings store the raw text of each token.\n\n→ Embeddings không lưu trữ văn bản thô của từng token. Thay vào đó, chúng biểu diễn từ, token hoặc đoạn văn bản thành các vector số (numerical vectors) trong không gian nhiều chiều để nắm bắt ngữ nghĩa.",
+        "incorrect": [
+          "❌ A. Embeddings represent words as vectors.\n→ Sai (phát biểu này đúng). Bản chất của embedding là biểu diễn dạng vector số.",
+          "❌ C. Embeddings help capture semantic relationships.\n→ Sai (phát biểu này đúng). Các từ/khái niệm gần nghĩa sẽ có vector nằm gần nhau trong không gian embedding.",
+          "❌ D. Embeddings can be used to compare similarity between tokens.\n→ Sai (phát biểu này đúng). Có thể dùng độ đo như cosine similarity trên các vector embedding để so sánh mức độ tương đồng."
+        ],
+        "tips": "Embeddings = vector số biểu diễn ngữ nghĩa (numerical vectors), không lưu raw text."
+      },
+      "type": "single"
+    },
+    {
+      "number": 11,
+      "status": "Skipped",
+      "stem": "A data scientist is preparing text data for a chatbot and needs to ensure the model understands the meaning of similar words. What role do embeddings play in this scenario?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They convert words into vectors that capture meaning."
+        },
+        {
+          "key": "B",
+          "text": "They split sentences into individual words."
+        },
+        {
+          "key": "C",
+          "text": "They remove stop words from the text."
+        },
+        {
+          "key": "D",
+          "text": "They translate text into different languages."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Vai trò của embeddings khi chuẩn bị dữ liệu văn bản cho chatbot hiểu ngữ nghĩa của các từ tương tự nhau.",
+        "correct": "They convert words into vectors that capture meaning.\n\n→ Embeddings chuyển đổi từ ngữ thành các vector số mang thông tin ngữ nghĩa; các từ có nghĩa tương tự sẽ có vector gần nhau, giúp chatbot hiểu mối quan hệ và ngữ cảnh giữa các từ.",
+        "incorrect": [
+          "❌ B. They split sentences into individual words.\n→ Sai. Tách câu thành từng từ là chức năng của word tokenization, không phải embeddings.",
+          "❌ C. They remove stop words from the text.\n→ Sai. Loại bỏ từ dừng (stop words) là một bước tiền xử lý lọc nhiễu riêng, không phải vai trò của embeddings.",
+          "❌ D. They translate text into different languages.\n→ Sai. Dịch ngôn ngữ là một tác vụ ứng dụng khác (machine translation), không phải định nghĩa vai trò của embeddings."
+        ],
+        "tips": "Từ khóa: \"understands the meaning of similar words\" → embeddings chuyển từ thành vector mang ngữ nghĩa."
+      },
+      "type": "single"
+    },
+    {
+      "number": 12,
+      "status": "Skipped",
+      "stem": "If a tokenization algorithm splits the word \"unhappiness\" into \"un\", \"happy\", and \"ness\", what type of tokenization is being used?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Word tokenization"
+        },
+        {
+          "key": "B",
+          "text": "Character tokenization"
+        },
+        {
+          "key": "C",
+          "text": "Subword tokenization"
+        },
+        {
+          "key": "D",
+          "text": "Sentence tokenization"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Xác định loại tokenization khi tách từ \"unhappiness\" thành \"un\", \"happy\" và \"ness\".",
+        "correct": "Subword tokenization\n\n→ Tách một từ thành các đơn vị nhỏ hơn có ý nghĩa (như tiền tố, gốc từ, hậu tố) là subword tokenization. Kỹ thuật này giúp mô hình xử lý hiệu quả các từ hiếm hoặc từ chưa từng gặp (out-of-vocabulary).",
+        "incorrect": [
+          "❌ A. Word tokenization\n→ Sai. Word tokenization sẽ giữ nguyên toàn bộ \"unhappiness\" thành một token duy nhất.",
+          "❌ B. Character tokenization\n→ Sai. Character tokenization sẽ tách thành từng ký tự riêng lẻ: u, n, h, a, p, p, i, n, e, s, s.",
+          "❌ D. Sentence tokenization\n→ Sai. Sentence tokenization tách một đoạn văn bản thành các câu hoàn chỉnh."
+        ],
+        "tips": "Thấy từ được tách thành các mảnh nhỏ có nghĩa (un + happy + ness) → subword tokenization."
+      },
+      "type": "single"
+    },
+    {
+      "number": 13,
+      "status": "Skipped",
+      "stem": "During a model evaluation, an engineer notices that two different words have very similar embedding vectors. What does this suggest about the model's understanding of those words?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model is likely overfitting."
+        },
+        {
+          "key": "B",
+          "text": "The words are being tokenized incorrectly."
+        },
+        {
+          "key": "C",
+          "text": "The model is ignoring these words."
+        },
+        {
+          "key": "D",
+          "text": "The model recognizes the words as semantically related."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Ý nghĩa khi hai từ khác nhau có vector embedding rất giống nhau trong quá trình đánh giá mô hình.",
+        "correct": "The model recognizes the words as semantically related.\n\n→ Hai vector embedding tương đồng nhau cho thấy mô hình nhận diện hai từ đó có ý nghĩa hoặc ngữ cảnh sử dụng gần nhau. Đây là tính chất mong muốn của một không gian embedding hiệu quả.",
+        "incorrect": [
+          "❌ A. The model is likely overfitting.\n→ Sai. Việc các từ đồng nghĩa/liên quan có vector gần nhau không phải dấu hiệu của overfitting.",
+          "❌ B. The words are being tokenized incorrectly.\n→ Sai. Vector gần nhau phản ánh quan hệ ngữ nghĩa chứ không chứng tỏ lỗi tách token.",
+          "❌ C. The model is ignoring these words.\n→ Sai. Nếu mô hình bỏ qua từ thì không thể kết luận chúng có chung vị trí ngữ nghĩa có ý nghĩa như vậy."
+        ],
+        "tips": "Similar embedding vectors = semantically related (có liên quan về mặt ngữ nghĩa/ngữ cảnh)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 14,
+      "status": "Skipped",
+      "stem": "What does it mean when an embedding captures the semantic similarity between two words?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It measures the number of tokens in each word."
+        },
+        {
+          "key": "B",
+          "text": "It reflects how closely related their meanings are."
+        },
+        {
+          "key": "C",
+          "text": "It identifies the language of each word."
+        },
+        {
+          "key": "D",
+          "text": "It determines the frequency of each word in the dataset."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Giải thích ý nghĩa của việc embedding nắm bắt độ tương đồng ngữ nghĩa (semantic similarity) giữa hai từ.",
+        "correct": "It reflects how closely related their meanings are.\n\n→ Embeddings mã hóa ngữ nghĩa của từ dưới dạng vector; độ tương đồng ngữ nghĩa phản ánh mức độ gần gũi về ý nghĩa hoặc ngữ cảnh giữa hai từ đó.",
+        "incorrect": [
+          "❌ A. It measures the number of tokens in each word.\n→ Sai. Số lượng token là thuộc tính của bước tokenization, không phải semantic similarity.",
+          "❌ C. It identifies the language of each word.\n→ Sai. Nhận diện ngôn ngữ không phải là ý nghĩa của việc đo độ tương đồng ngữ nghĩa.",
+          "❌ D. It determines the frequency of each word in the dataset.\n→ Sai. Tần suất xuất hiện chỉ là thống kê từ vựng, không phản ánh trực tiếp sự tương đồng về ý nghĩa."
+        ],
+        "tips": "Từ khóa \"semantic\" luôn gắn với \"meaning\" (ý nghĩa)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 15,
+      "status": "Skipped",
+      "stem": "What is the primary goal of fine-tuning a pre-trained generative AI model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To specialize the model for a particular task or dataset."
+        },
+        {
+          "key": "B",
+          "text": "To increase the model's general knowledge base."
+        },
+        {
+          "key": "C",
+          "text": "To reduce the size of the model for faster inference."
+        },
+        {
+          "key": "D",
+          "text": "To train a model from scratch using only new data."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Mục tiêu chính của việc fine-tuning một mô hình AI tạo sinh đã được tiền huấn luyện (pre-trained).",
+        "correct": "To specialize the model for a particular task or dataset.\n\n→ Fine-tuning cập nhật tham số của mô hình pre-trained bằng dữ liệu mới có mục tiêu nhằm chuyên biệt hóa mô hình, nâng cao độ chính xác và mức độ phù hợp cho một tác vụ hoặc lĩnh vực cụ thể.",
+        "incorrect": [
+          "❌ B. To increase the model's general knowledge base.\n→ Sai. Mục tiêu của fine-tuning là chuyên biệt hóa cho tác vụ/miền cụ thể, không phải mở rộng kiến thức tổng quát (đó là vai trò của pre-training trên dữ liệu khổng lồ).",
+          "❌ C. To reduce the size of the model for faster inference.\n→ Sai. Giảm kích thước mô hình để suy luận nhanh hơn là mục tiêu của các kỹ thuật nén mô hình như quantization, pruning hoặc distillation.",
+          "❌ D. To train a model from scratch using only new data.\n→ Sai. Fine-tuning tận dụng trọng số sẵn có từ mô hình pre-trained chứ không huấn luyện lại từ đầu (from scratch)."
+        ],
+        "tips": "Fine-tuning = \"specialize/adapt\" mô hình pre-trained cho tác vụ hoặc dataset cụ thể."
+      },
+      "type": "single"
+    },
+    {
+      "number": 16,
+      "status": "Skipped",
+      "stem": "Which statement about transfer learning in generative AI is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It uses knowledge from a pre-trained model to improve learning on a new task."
+        },
+        {
+          "key": "B",
+          "text": "It can reduce the amount of data needed for the new task."
+        },
+        {
+          "key": "C",
+          "text": "It requires the source and target tasks to be identical."
+        },
+        {
+          "key": "D",
+          "text": "It is commonly used in fine-tuning generative AI models."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu không chính xác về transfer learning (học chuyển giao) trong generative AI.",
+        "correct": "It requires the source and target tasks to be identical.\n\n→ Transfer learning không yêu cầu tác vụ nguồn (source task) và tác vụ đích (target task) phải giống hệt nhau. Nó tận dụng tri thức học được từ một tác vụ trước đó (thường có liên quan hoặc tổng quát) để cải thiện hiệu suất trên một tác vụ mới.",
+        "incorrect": [
+          "❌ A. It uses knowledge from a pre-trained model to improve learning on a new task.\n→ Sai (phát biểu này đúng). Đây là nguyên lý cốt lõi của transfer learning.",
+          "❌ B. It can reduce the amount of data needed for the new task.\n→ Sai (phát biểu này đúng). Do kế thừa được tri thức sẵn có, mô hình cần ít dữ liệu gắn nhãn mới hơn so với huấn luyện từ đầu.",
+          "❌ D. It is commonly used in fine-tuning generative AI models.\n→ Sai (phát biểu này đúng). Fine-tuning mô hình nền tảng (FM) chính là một dạng ứng dụng phổ biến của transfer learning."
+        ],
+        "tips": "Transfer learning cần tác vụ nguồn và đích \"related\" (có liên quan), KHÔNG cần \"identical\" (giống hệt)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 17,
+      "status": "Skipped",
+      "stem": "When customizing a generative AI model, which approach would NOT typically be considered fine-tuning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Training the model further on a domain-specific dataset"
+        },
+        {
+          "key": "B",
+          "text": "Adjusting the model with supervised learning on labeled examples"
+        },
+        {
+          "key": "C",
+          "text": "Using reinforcement learning from human feedback (RLHF) to update the model"
+        },
+        {
+          "key": "D",
+          "text": "Changing the temperature parameter during inference"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Khi tùy chỉnh mô hình generative AI, phương pháp nào KHÔNG được coi là fine-tuning?",
+        "correct": "Changing the temperature parameter during inference\n\n→ Fine-tuning là quá trình cập nhật trọng số (parameters) của mô hình dựa trên dữ liệu mới. Thay đổi tham số `temperature` khi suy luận (inference) chỉ điều chỉnh độ ngẫu nhiên của đầu ra, không làm thay đổi mô hình gốc.",
+        "incorrect": [
+          "❌ A. Training the model further on a domain-specific dataset\n→ Sai. Tiếp tục huấn luyện trên tập dữ liệu chuyên ngành (domain adaptation / continued training) là một dạng fine-tuning vì có cập nhật trọng số mô hình.",
+          "❌ B. Adjusting the model with supervised learning on labeled examples\n→ Sai. Supervised fine-tuning (SFT) trên dữ liệu có gán nhãn là phương pháp fine-tuning phổ biến nhất.",
+          "❌ C. Using reinforcement learning from human feedback (RLHF) to update the model\n→ Sai. RLHF cập nhật trực tiếp các trọng số của mô hình dựa trên phản hồi con người nên được xem là một kỹ thuật fine-tuning/alignment."
+        ],
+        "tips": "Fine-tuning = cập nhật trọng số (weights/parameters) bằng dữ liệu mới. Thay đổi `temperature`, `top-p`, hay `prompt` ở thời điểm inference KHÔNG phải fine-tuning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 18,
+      "status": "Skipped",
+      "stem": "A healthcare company wants to adapt a language model to generate patient summaries using its own medical records. Which customization method should the company use to achieve this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prompt engineering"
+        },
+        {
+          "key": "B",
+          "text": "Fine-tuning with proprietary medical records"
+        },
+        {
+          "key": "C",
+          "text": "Increasing the model's context window"
+        },
+        {
+          "key": "D",
+          "text": "Using zero-shot learning"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Công ty y tế muốn điều chỉnh mô hình ngôn ngữ để tạo tóm tắt bệnh nhân bằng hồ sơ y tế nội bộ. Nên dùng phương pháp tùy chỉnh nào?",
+        "correct": "Fine-tuning with proprietary medical records\n\n→ Fine-tuning bằng hồ sơ y tế độc quyền giúp cập nhật mô hình để học thuật ngữ chuyên ngành, định dạng và yêu cầu đặc thù của công ty khi tạo bản tóm tắt bệnh nhân.",
+        "incorrect": [
+          "❌ A. Prompt engineering\n→ Sai. Prompt engineering chỉ tối ưu đầu vào (prompt) mà không điều chỉnh sâu mô hình theo dữ liệu và thuật ngữ nội bộ.",
+          "❌ C. Increasing the model's context window\n→ Sai. Mở rộng context window chỉ cho phép nhập nhiều token hơn trong một lần gọi, không phải phương pháp tùy chỉnh mô hình theo domain.",
+          "❌ D. Using zero-shot learning\n→ Sai. Zero-shot learning không sử dụng dữ liệu nội bộ của công ty để điều chỉnh hay huấn luyện mô hình."
+        ],
+        "tips": "Thích nghi mô hình (adapt a model) với dữ liệu/thuật ngữ độc quyền (proprietary records/domain terminology) → chọn Fine-tuning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 19,
+      "status": "Skipped",
+      "stem": "An e-commerce platform wants its chatbot to understand product-specific jargon and customer preferences. What is the most effective way to customize the chatbot model for this purpose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deploying the default pre-trained chatbot model"
+        },
+        {
+          "key": "B",
+          "text": "Manually adding product terms to a keyword list"
+        },
+        {
+          "key": "C",
+          "text": "Fine-tuning the model with platform-specific data"
+        },
+        {
+          "key": "D",
+          "text": "Increasing the number of chatbot response options"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Nền tảng thương mại điện tử muốn chatbot hiểu thuật ngữ sản phẩm và sở thích khách hàng. Cách tùy chỉnh mô hình hiệu quả nhất là gì?",
+        "correct": "Fine-tuning the model with platform-specific data\n\n→ Fine-tuning mô hình bằng dữ liệu đặc thù của nền tảng (lịch sử hội thoại, dữ liệu sản phẩm) giúp chatbot học chính xác thuật ngữ riêng và thị hiếu khách hàng, cho phản hồi đúng ngữ cảnh hơn.",
+        "incorrect": [
+          "❌ A. Deploying the default pre-trained chatbot model\n→ Sai. Mô hình mặc định chưa được huấn luyện trên thuật ngữ sản phẩm và sở thích riêng của nền tảng.",
+          "❌ B. Manually adding product terms to a keyword list\n→ Sai. Thêm từ khóa thủ công cứng nhắc, khó bảo trì và không giúp mô hình hiểu ngữ cảnh hay sở thích khách hàng.",
+          "❌ D. Increasing the number of chatbot response options\n→ Sai. Tăng số lựa chọn phản hồi không giúp mô hình hiểu thuật ngữ chuyên biệt của sản phẩm."
+        ],
+        "tips": "Tùy chỉnh chatbot hiểu jargon nội bộ + sở thích khách hàng (platform-specific jargon & preferences) → Fine-tuning với dữ liệu riêng của nền tảng."
+      },
+      "type": "single"
+    },
+    {
+      "number": 20,
+      "status": "Skipped",
+      "stem": "What is the primary goal of explainability in artificial intelligence systems?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To make AI decisions understandable to humans"
+        },
+        {
+          "key": "B",
+          "text": "To increase the speed of AI computations"
+        },
+        {
+          "key": "C",
+          "text": "To reduce the cost of AI implementation"
+        },
+        {
+          "key": "D",
+          "text": "To ensure AI systems use only unbiased data"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Mục tiêu chính của tính giải thích được (explainability) trong hệ thống AI là gì?",
+        "correct": "To make AI decisions understandable to humans\n\n→ Explainability giúp làm cho quá trình ra quyết định của AI minh bạch và dễ hiểu đối với con người, từ đó xây dựng niềm tin và hỗ trợ giám sát, giải trình.",
+        "incorrect": [
+          "❌ B. To increase the speed of AI computations\n→ Sai. Tăng tốc độ tính toán thuộc về tối ưu hiệu năng/hạ tầng, không phải explainability.",
+          "❌ C. To reduce the cost of AI implementation\n→ Sai. Explainability tập trung vào tính minh bạch và khả năng hiểu, không nhằm mục tiêu giảm chi phí triển khai.",
+          "❌ D. To ensure AI systems use only unbiased data\n→ Sai. Đảm bảo dữ liệu không thiên lệch thuộc về quản trị dữ liệu và phát hiện/giảm thiểu bias, không phải định nghĩa của explainability."
+        ],
+        "tips": "Từ khóa: Explainability = understandable to humans (dễ hiểu với con người), transparency (minh bạch), accountability (trách nhiệm giải trình)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 21,
+      "status": "Skipped",
+      "stem": "Which of the following statements about algorithmic bias is NOT accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Algorithmic bias can originate from biased training data"
+        },
+        {
+          "key": "B",
+          "text": "Algorithmic bias can be introduced during model design"
+        },
+        {
+          "key": "C",
+          "text": "Algorithmic bias always leads to unfair outcomes"
+        },
+        {
+          "key": "D",
+          "text": "Algorithmic bias can be mitigated through careful evaluation and monitoring"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về thiên lệch thuật toán (algorithmic bias) là KHÔNG chính xác?",
+        "correct": "Algorithmic bias always leads to unfair outcomes\n\n→ Bias có thể phát sinh từ dữ liệu, thiết kế hoặc triển khai, nhưng KHÔNG phải lúc nào cũng dẫn đến kết quả thiếu công bằng nếu được phát hiện và giảm thiểu (mitigate) đúng cách.",
+        "incorrect": [
+          "❌ A. Algorithmic bias can originate from biased training data\n→ Sai (phát biểu này đúng). Dữ liệu huấn luyện bị thiên lệch là nguồn gốc phổ biến nhất gây ra algorithmic bias.",
+          "❌ B. Algorithmic bias can be introduced during model design\n→ Sai (phát biểu này đúng). Cách chọn đặc trưng (features), hàm mục tiêu hoặc giả định thiết kế cũng có thể tạo ra bias.",
+          "❌ D. Algorithmic bias can be mitigated through careful evaluation and monitoring\n→ Sai (phát biểu này đúng). Đánh giá, kiểm thử và giám sát liên tục giúp phát hiện và giảm thiểu bias hiệu quả."
+        ],
+        "tips": "Cẩn thận với từ tuyệt đối như \"always\" trong câu hỏi NOT accurate — bias không phải lúc nào cũng dẫn đến unfair outcomes nếu có biện pháp giảm thiểu."
+      },
+      "type": "single"
+    },
+    {
+      "number": 22,
+      "status": "Skipped",
+      "stem": "If an AI system is described as fair, does this guarantee that it is free from all forms of bias?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, fairness means no bias is present"
+        },
+        {
+          "key": "B",
+          "text": "No, fairness does not guarantee the absence of all bias"
+        },
+        {
+          "key": "C",
+          "text": "Only if the system is also explainable"
+        },
+        {
+          "key": "D",
+          "text": "Only if the training data is perfectly balanced"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Nếu một hệ thống AI được mô tả là công bằng (fair), điều đó có đảm bảo nó hoàn toàn không còn mọi dạng bias không?",
+        "correct": "No, fairness does not guarantee the absence of all bias\n\n→ Khái niệm \"fairness\" phụ thuộc vào ngữ cảnh và tiêu chí đo lường. Một hệ thống có thể đạt chuẩn công bằng theo định nghĩa này nhưng vẫn tồn tại một số dạng bias khác.",
+        "incorrect": [
+          "❌ A. Yes, fairness means no bias is present\n→ Sai. Không thể khẳng định công bằng đồng nghĩa với loại bỏ 100% mọi loại bias.",
+          "❌ C. Only if the system is also explainable\n→ Sai. Explainability giúp con người hiểu quyết định, không tự động loại bỏ bias.",
+          "❌ D. Only if the training data is perfectly balanced\n→ Sai. Dù dữ liệu cân bằng vẫn có thể tồn tại bias từ đặc trưng đại diện (proxy variables), thiết kế mô hình hoặc bối cảnh sử dụng."
+        ],
+        "tips": "Fairness ≠ zero bias. Fairness mang tính chủ quan và phụ thuộc ngữ cảnh/thước đo (context-dependent)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 23,
+      "status": "Skipped",
+      "stem": "A hospital uses an AI tool to prioritize patients for surgery, but the tool consistently recommends patients from certain neighborhoods less often. What terminology best describes this issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explainability"
+        },
+        {
+          "key": "B",
+          "text": "Transparency"
+        },
+        {
+          "key": "C",
+          "text": "Bias"
+        },
+        {
+          "key": "D",
+          "text": "Robustness"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Bệnh viện dùng công cụ AI ưu tiên phẫu thuật nhưng luôn đề xuất ít hơn cho bệnh nhân ở một số khu dân cư nhất định. Thuật ngữ nào mô tả vấn đề này?",
+        "correct": "Bias\n\n→ Đây là thiên lệch (bias), cụ thể là thiên lệch theo địa lý/nhân khẩu học, khi đề xuất của AI bị ảnh hưởng bởi yếu tố không liên quan đến nhu cầu y tế.",
+        "incorrect": [
+          "❌ A. Explainability\n→ Sai. Explainability nói về khả năng giải thích lý do đằng sau quyết định của AI.",
+          "❌ B. Transparency\n→ Sai. Transparency nói về việc công khai thông tin về cách hệ thống AI hoạt động, dữ liệu và giới hạn của nó.",
+          "❌ D. Robustness\n→ Sai. Robustness là khả năng hoạt động ổn định, chính xác trước dữ liệu bất thường hoặc thay đổi."
+        ],
+        "tips": "Phân biệt/ưu ái không công bằng theo nhóm nhân khẩu học hoặc khu vực địa lý → Bias (thiên lệch)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 24,
+      "status": "Skipped",
+      "stem": "During a hiring process, an AI model selects candidates, but cannot provide reasons for its choices when asked by the HR manager. Which key concept is lacking in this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fairness"
+        },
+        {
+          "key": "B",
+          "text": "Explainability"
+        },
+        {
+          "key": "C",
+          "text": "Security"
+        },
+        {
+          "key": "D",
+          "text": "Accuracy"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Trong quy trình tuyển dụng, mô hình AI chọn ứng viên nhưng không thể giải thích lý do khi quản lý nhân sự hỏi. Hệ thống đang thiếu khái niệm cốt lõi nào?",
+        "correct": "Explainability\n\n→ Không cung cấp được lý do dễ hiểu cho quyết định lựa chọn ứng viên là biểu hiện thiếu tính giải thích (explainability), rất quan trọng cho minh bạch và trách nhiệm giải trình trong các ứng dụng nhạy cảm như tuyển dụng.",
+        "incorrect": [
+          "❌ A. Fairness\n→ Sai. Đề bài không đề cập kết quả tuyển dụng phân biệt đối xử với nhóm ứng viên nào.",
+          "❌ C. Security\n→ Sai. Tình huống không liên quan đến bảo vệ hệ thống hay dữ liệu trước truy cập trái phép.",
+          "❌ D. Accuracy\n→ Sai. Đề bài không nói mô hình chọn sai ứng viên mà nhấn mạnh việc không giải thích được lý do."
+        ],
+        "tips": "\"Cannot provide reasons for its choices\" (không đưa ra được lý do cho quyết định) → thiếu Explainability."
+      },
+      "type": "single"
+    },
+    {
+      "number": 25,
+      "status": "Skipped",
+      "stem": "Which term describes the ability of an artificial intelligence system to provide understandable reasons for its decisions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bias"
+        },
+        {
+          "key": "B",
+          "text": "Fairness"
+        },
+        {
+          "key": "C",
+          "text": "Explainability"
+        },
+        {
+          "key": "D",
+          "text": "Security"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Thuật ngữ nào mô tả khả năng hệ thống AI cung cấp lý do dễ hiểu cho các quyết định của nó?",
+        "correct": "Explainability\n\n→ Explainability là khả năng của hệ thống AI làm cho quy trình và quyết định trở nên dễ hiểu đối với con người, thiết yếu cho niềm tin và trách nhiệm giải trình trong Responsible AI.",
+        "incorrect": [
+          "❌ A. Bias\n→ Sai. Bias là sự thiên lệch hệ thống trong dữ liệu hoặc kết quả mô hình.",
+          "❌ B. Fairness\n→ Sai. Fairness liên quan đến việc đối xử công bằng, tránh phân biệt đối xử bất công giữa các nhóm.",
+          "❌ D. Security\n→ Sai. Security liên quan đến bảo vệ hệ thống và dữ liệu khỏi mối đe dọa, truy cập trái phép."
+        ],
+        "tips": "Từ khóa định nghĩa: \"provide understandable reasons for its decisions\" → Explainability."
+      },
+      "type": "single"
+    },
+    {
+      "number": 26,
+      "status": "Skipped",
+      "stem": "Which of the following statements about fairness in AI is always true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fairness means treating every individual exactly the same"
+        },
+        {
+          "key": "B",
+          "text": "Fairness can depend on the context and the stakeholders involved"
+        },
+        {
+          "key": "C",
+          "text": "Fairness is achieved when there is no bias in the data"
+        },
+        {
+          "key": "D",
+          "text": "It requires that all outcomes are equal for every group"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về tính công bằng (fairness) trong AI luôn đúng?",
+        "correct": "Fairness can depend on the context and the stakeholders involved\n\n→ Fairness phụ thuộc vào ngữ cảnh và các bên liên quan, đồng thời có nhiều định nghĩa khác nhau. Không có một công thức duy nhất nào áp dụng cho mọi hệ thống AI.",
+        "incorrect": [
+          "❌ A. Fairness means treating every individual exactly the same\n→ Sai. Đối xử giống hệt nhau đôi khi vẫn gây bất công trong một số bối cảnh thực tế.",
+          "❌ C. Fairness is achieved when there is no bias in the data\n→ Sai. Loại bỏ bias trong dữ liệu không đảm bảo tự động đạt fairness (vẫn còn bias ở thiết kế, triển khai và cách định nghĩa thước đo).",
+          "❌ D. It requires that all outcomes are equal for every group\n→ Sai. Bình đẳng về kết quả (demographic parity) chỉ là một trong nhiều tiêu chí fairness, không phải yêu cầu bắt buộc cho mọi trường hợp."
+        ],
+        "tips": "Với câu hỏi \"always true\" về Fairness → chọn đáp án nhấn mạnh tính phụ thuộc ngữ cảnh (context-dependent) và các bên liên quan (stakeholders)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 27,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of data minimization in data privacy practices?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To increase the amount of data stored"
+        },
+        {
+          "key": "B",
+          "text": "To limit the collection and retention of personal data to what is strictly necessary"
+        },
+        {
+          "key": "C",
+          "text": "To share data with as many partners as possible"
+        },
+        {
+          "key": "D",
+          "text": "To encrypt all data at rest"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Mục đích chính của nguyên tắc tối thiểu hóa dữ liệu (data minimization) trong quyền riêng tư dữ liệu là gì?",
+        "correct": "To limit the collection and retention of personal data to what is strictly necessary\n\n→ Data minimization giới hạn việc thu thập và lưu trữ dữ liệu cá nhân ở mức thực sự cần thiết, giúp giảm rủi ro lạm dụng hoặc truy cập trái phép và tuân thủ quy định bảo mật.",
+        "incorrect": [
+          "❌ A. To increase the amount of data stored\n→ Sai. Ngược lại hoàn toàn với nguyên tắc data minimization.",
+          "❌ C. To share data with as many partners as possible\n→ Sai. Chia sẻ dữ liệu rộng rãi làm tăng rủi ro lộ lọt quyền riêng tư, không phải data minimization.",
+          "❌ D. To encrypt all data at rest\n→ Sai. Mã hóa dữ liệu lưu trữ là biện pháp bảo mật kỹ thuật, không phải định nghĩa của data minimization."
+        ],
+        "tips": "Data minimization = chỉ thu thập và lưu giữ dữ liệu thực sự cần thiết (strictly necessary)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 28,
+      "status": "Skipped",
+      "stem": "Which of the following best describes pseudonymization under the General Data Protection Regulation (GDPR)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It makes data completely anonymous and impossible to re-identify"
+        },
+        {
+          "key": "B",
+          "text": "It encrypts data so that only authorized users can access it"
+        },
+        {
+          "key": "C",
+          "text": "It replaces identifying information with artificial identifiers, but data can still be re-identified with additional information"
+        },
+        {
+          "key": "D",
+          "text": "It deletes all personal data from the system"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào mô tả đúng nhất khái niệm pseudonymization (giả danh hóa) theo GDPR?",
+        "correct": "It replaces identifying information with artificial identifiers, but data can still be re-identified with additional information\n\n→ Pseudonymization thay thế thông tin định danh bằng mã/định danh giả, nhưng vẫn có thể tái định danh nếu kết hợp với thông tin bổ sung (khóa ánh xạ riêng).",
+        "incorrect": [
+          "❌ A. It makes data completely anonymous and impossible to re-identify\n→ Sai. Đây là mô tả của anonymization (ẩn danh hóa không thể đảo ngược), không phải pseudonymization.",
+          "❌ B. It encrypts data so that only authorized users can access it\n→ Sai. Mã hóa (encryption) kiểm soát quyền truy cập nội dung, khác với cơ chế thay thế trường định danh bằng mã giả.",
+          "❌ D. It deletes all personal data from the system\n→ Sai. Xóa dữ liệu là deletion/erasure, không phải pseudonymization."
+        ],
+        "tips": "Phân biệt nhanh GDPR: Pseudonymization = thay bằng mã giả + vẫn có thể tái định danh (reversible with extra info). Anonymization = không thể tái định danh (irreversible)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 29,
+      "status": "Skipped",
+      "stem": "Which statement about the principle of purpose limitation is NOT accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Personal data should only be collected for specified, explicit, and legitimate purposes"
+        },
+        {
+          "key": "B",
+          "text": "Further processing of data must be compatible with the original purpose"
+        },
+        {
+          "key": "C",
+          "text": "Individuals must be informed about the purposes for which their data is collected"
+        },
+        {
+          "key": "D",
+          "text": "Personal data can be used for any new purpose without restriction"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về nguyên tắc giới hạn mục đích (purpose limitation) là KHÔNG chính xác?",
+        "correct": "Personal data can be used for any new purpose without restriction\n\n→ Khẳng định dữ liệu cá nhân có thể dùng cho bất kỳ mục đích mới nào mà không bị giới hạn là hoàn toàn trái ngược với nguyên tắc purpose limitation.",
+        "incorrect": [
+          "❌ A. Personal data should only be collected for specified, explicit, and legitimate purposes\n→ Sai (phát biểu này đúng). Dữ liệu cá nhân chỉ được thu thập cho mục đích cụ thể, rõ ràng và hợp pháp.",
+          "❌ B. Further processing of data must be compatible with the original purpose\n→ Sai (phát biểu này đúng). Việc xử lý dữ liệu tiếp theo phải tương thích với mục đích ban đầu đã nêu.",
+          "❌ C. Individuals must be informed about the purposes for which their data is collected\n→ Sai (phát biểu này đúng). Chủ thể dữ liệu phải được thông báo rõ mục đích thu thập."
+        ],
+        "tips": "Purpose limitation = dùng đúng mục đích đã thông báo và hợp pháp; KHÔNG được tự ý dùng cho \"any new purpose without restriction\"."
+      },
+      "type": "single"
+    },
+    {
+      "number": 30,
+      "status": "Skipped",
+      "stem": "A hospital IT manager is reviewing access logs and notices that a nurse accessed patient records unrelated to her assigned cases. Which data protection principle has most likely been violated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data access limitation"
+        },
+        {
+          "key": "B",
+          "text": "Data portability"
+        },
+        {
+          "key": "C",
+          "text": "Data accuracy"
+        },
+        {
+          "key": "D",
+          "text": "Data minimization"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Quản lý IT bệnh viện phát hiện một y tá truy cập hồ sơ bệnh nhân không liên quan đến ca được phân công. Nguyên tắc bảo vệ dữ liệu nào có khả năng cao nhất đã bị vi phạm?",
+        "correct": "Data access limitation\n\n→ Nguyên tắc giới hạn truy cập dữ liệu (data access limitation) yêu cầu chỉ những nhân sự có thẩm quyền mới được truy cập dữ liệu cá nhân liên quan trực tiếp đến nhiệm vụ của họ.",
+        "incorrect": [
+          "❌ B. Data portability\n→ Sai. Data portability là quyền của người dùng chuyển dữ liệu cá nhân giữa các dịch vụ/bên kiểm soát dữ liệu.",
+          "❌ C. Data accuracy\n→ Sai. Data accuracy yêu cầu dữ liệu cá nhân chính xác và được cập nhật, không nói về quyền truy cập trái phép. (Lưu ý: bản gốc ASR bỏ sót phương án C nên đã bổ sung phương án nhiễu hợp lý.)",
+          "❌ D. Data minimization\n→ Sai. Data minimization nói về việc chỉ thu thập/lưu giữ dữ liệu tối thiểu cần thiết, không phải việc nhân viên xem hồ sơ ngoài phận sự."
+        ],
+        "tips": "Truy cập hồ sơ không thuộc nhiệm vụ được giao (unrelated to assigned cases) → vi phạm Data access limitation (liên hệ nguyên tắc Least Privilege)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 31,
+      "status": "Skipped",
+      "stem": "During an AI system audit, a company discovers that its model uses sensitive personal data without explicit user consent. What regulatory requirement is most clearly at risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data localization"
+        },
+        {
+          "key": "B",
+          "text": "Lawful basis for processing sensitive data"
+        },
+        {
+          "key": "C",
+          "text": "Right to data portability"
+        },
+        {
+          "key": "D",
+          "text": "Data retention policy"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Khi kiểm toán hệ thống AI, công ty phát hiện mô hình dùng dữ liệu cá nhân nhạy cảm mà không có sự đồng ý rõ ràng của người dùng. Yêu cầu pháp lý nào bị rủi ro rõ rệt nhất?",
+        "correct": "Lawful basis for processing sensitive data\n\n→ Sự đồng ý rõ ràng (explicit consent) của người dùng là cơ sở pháp lý cốt lõi theo hầu hết quy định bảo vệ dữ liệu để xử lý dữ liệu cá nhân nhạy cảm. Thiếu đồng ý sẽ vi phạm yêu cầu lawful basis.",
+        "incorrect": [
+          "❌ A. Data localization\n→ Sai. Data localization quy định nơi lưu trữ dữ liệu về mặt địa lý/quốc gia.",
+          "❌ C. Right to data portability\n→ Sai. Quyền chuyển dữ liệu (data portability) cho phép người dùng xuất/di chuyển dữ liệu của họ sang nhà cung cấp khác.",
+          "❌ D. Data retention policy\n→ Sai. Chính sách lưu giữ dữ liệu (data retention) quy định thời hạn lưu và xóa dữ liệu, không phải sự đồng ý khi xử lý dữ liệu nhạy cảm."
+        ],
+        "tips": "Sử dụng dữ liệu nhạy cảm không có explicit consent → rủi ro về Lawful basis for processing sensitive data."
+      },
+      "type": "single"
+    },
+    {
+      "number": 32,
+      "status": "Skipped",
+      "stem": "A data analyst in a healthcare company is asked to share patient data with a third-party vendor for research purposes without removing direct identifiers. Which data privacy concept is most at risk in this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data minimization"
+        },
+        {
+          "key": "B",
+          "text": "Purpose limitation"
+        },
+        {
+          "key": "C",
+          "text": "Anonymization"
+        },
+        {
+          "key": "D",
+          "text": "Data portability"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi hỏi khái niệm bảo mật dữ liệu nào bị đe dọa nhiều nhất khi chia sẻ dữ liệu bệnh nhân cho bên thứ ba phục vụ nghiên cứu mà không loại bỏ thông tin định danh trực tiếp.",
+        "correct": "Anonymization\n\n→ Chia sẻ dữ liệu bệnh nhân còn nguyên thông tin định danh trực tiếp vi phạm nguyên tắc ẩn danh hóa (anonymization), vốn yêu cầu loại bỏ các thông tin có thể nhận diện trực tiếp cá nhân để bảo vệ quyền riêng tư.",
+        "incorrect": [
+          "❌ A. Data minimization\n→ Sai. Giảm thiểu dữ liệu tập trung vào việc chỉ thu thập lượng dữ liệu tối thiểu cần thiết cho mục đích xác định, không phải việc loại bỏ thông tin định danh khi chia sẻ dữ liệu.",
+          "❌ B. Purpose limitation\n→ Sai. Giới hạn mục đích yêu cầu dữ liệu chỉ được sử dụng cho đúng mục đích đã thu thập ban đầu, không trực tiếp nói đến việc gỡ bỏ định danh cá nhân.",
+          "❌ D. Data portability\n→ Sai. Tính di động dữ liệu nói về quyền chuyển dữ liệu cá nhân giữa các dịch vụ/nhà cung cấp, không liên quan đến rủi ro lộ thông tin định danh trong kịch bản này."
+        ],
+        "tips": "Từ khóa: 'without removing direct identifiers' (không loại bỏ định danh trực tiếp) → Anonymization."
+      },
+      "type": "single"
+    },
+    {
+      "number": 33,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of model risk management in responsible AI practices?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To increase model complexity"
+        },
+        {
+          "key": "B",
+          "text": "To maximize computational efficiency"
+        },
+        {
+          "key": "C",
+          "text": "To minimize unintended consequences and security vulnerabilities"
+        },
+        {
+          "key": "D",
+          "text": "To ensure models are always explainable"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi hỏi mục đích chính của quản lý rủi ro mô hình (model risk management) trong thực hành AI có trách nhiệm.",
+        "correct": "To minimize unintended consequences and security vulnerabilities\n\n→ Quản lý rủi ro mô hình nhằm nhận diện, đánh giá và giảm thiểu các rủi ro liên quan đến mô hình AI, đảm bảo mô hình hoạt động đúng dự kiến và không gây hậu quả ngoài ý muốn hay lỗ hổng bảo mật.",
+        "incorrect": [
+          "❌ A. To increase model complexity\n→ Sai. Tăng độ phức tạp không phải mục tiêu quản lý rủi ro và thậm chí còn có thể làm tăng rủi ro khó kiểm soát.",
+          "❌ B. To maximize computational efficiency\n→ Sai. Tối ưu hiệu suất tính toán là bài toán kỹ thuật/chi phí, không phải mục tiêu trọng tâm của quản lý rủi ro mô hình.",
+          "❌ D. To ensure models are always explainable\n→ Sai. Tính giải thích được (explainability) là một khía cạnh quan trọng của AI có trách nhiệm nhưng không bao trùm toàn bộ mục đích chính của quản lý rủi ro mô hình."
+        ],
+        "tips": "Model risk management = identify, assess, and mitigate risks (giảm thiểu hậu quả ngoài ý muốn và lỗ hổng bảo mật)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 34,
+      "status": "Skipped",
+      "stem": "Which statement best describes the difference between model robustness and model resilience in security terminology?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both terms mean the model cannot be attacked."
+        },
+        {
+          "key": "B",
+          "text": "Robustness is about withstanding normal variations, while resilience is about recovering from disruptions."
+        },
+        {
+          "key": "C",
+          "text": "Resilience means the model is always accurate."
+        },
+        {
+          "key": "D",
+          "text": "Robustness and resilience are interchangeable in AI security."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi yêu cầu phân biệt sự khác nhau giữa độ bền vững (model robustness) và khả năng phục hồi (model resilience) trong bảo mật AI.",
+        "correct": "Robustness is about withstanding normal variations, while resilience is about recovering from disruptions.\n\n→ Robustness là khả năng duy trì hiệu năng của mô hình trước các biến động thông thường, còn resilience là khả năng phục hồi sau các cuộc tấn công, sự cố hoặc gián đoạn.",
+        "incorrect": [
+          "❌ A. Both terms mean the model cannot be attacked.\n→ Sai. Không có mô hình nào miễn nhiễm hoàn toàn trước mọi cuộc tấn công.",
+          "❌ C. Resilience means the model is always accurate.\n→ Sai. Resilience nói về khả năng phục hồi sau gián đoạn, không đảm bảo độ chính xác tuyệt đối trong mọi tình huống.",
+          "❌ D. Robustness and resilience are interchangeable in AI security.\n→ Sai. Hai thuật ngữ này có ý nghĩa riêng biệt trong ngữ cảnh bảo mật AI, không thể dùng thay thế cho nhau."
+        ],
+        "tips": "Phân biệt nhanh: Robustness = withstanding variations (chịu đựng biến động); Resilience = recovering from disruptions (phục hồi sau sự cố)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 35,
+      "status": "Skipped",
+      "stem": "A financial institution deploys an AI model for loan approvals and discovers that unauthorized users accessed sensitive training data. What security risk terminology best describes this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data breach"
+        },
+        {
+          "key": "B",
+          "text": "Model drift"
+        },
+        {
+          "key": "C",
+          "text": "Adversarial attack"
+        },
+        {
+          "key": "D",
+          "text": "Bias amplification"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Một tổ chức tài chính phát hiện người dùng trái phép đã truy cập vào dữ liệu huấn luyện nhạy cảm của mô hình duyệt vay; cần xác định thuật ngữ rủi ro bảo mật phù hợp.",
+        "correct": "Data breach\n\n→ Kịch bản này mô tả một vụ rò rỉ/xâm phạm dữ liệu (data breach), tức là hành vi truy cập hoặc tiết lộ trái phép thông tin nhạy cảm, gây ra rủi ro lớn về bảo mật và tuân thủ.",
+        "incorrect": [
+          "❌ B. Model drift\n→ Sai. Model drift là hiện tượng hiệu năng mô hình suy giảm theo thời gian do phân phối dữ liệu thay đổi, không phải truy cập trái phép.",
+          "❌ C. Adversarial attack\n→ Sai. Tấn công đối kháng là việc cố tình biến đổi đầu vào để đánh lừa dự đoán của mô hình, không phải truy cập trái phép dữ liệu huấn luyện.",
+          "❌ D. Bias amplification\n→ Sai. Khuếch đại thiên lệch liên quan đến việc mô hình làm trầm trọng thêm sự bất công trong dữ liệu, không phải sự cố truy cập trái phép."
+        ],
+        "tips": "Từ khóa: 'unauthorized users accessed sensitive training data' → Data breach."
+      },
+      "type": "single"
+    },
+    {
+      "number": 36,
+      "status": "Skipped",
+      "stem": "Which of the following is not a typical risk associated with model deployment in responsible AI security?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data leakage"
+        },
+        {
+          "key": "B",
+          "text": "Adversarial manipulation"
+        },
+        {
+          "key": "C",
+          "text": "Model inversion attacks"
+        },
+        {
+          "key": "D",
+          "text": "Model transparency"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi yêu cầu chọn phương án KHÔNG phải là rủi ro điển hình khi triển khai mô hình trong bảo mật AI có trách nhiệm.",
+        "correct": "Model transparency\n\n→ Tính minh bạch của mô hình (model transparency) là một mục tiêu tích cực trong AI có trách nhiệm giúp tăng khả năng hiểu và tin cậy, không phải là rủi ro bảo mật khi triển khai.",
+        "incorrect": [
+          "❌ A. Data leakage\n→ Sai. Rò rỉ dữ liệu là một rủi ro bảo mật thực sự và phổ biến khi triển khai mô hình.",
+          "❌ B. Adversarial manipulation\n→ Sai. Thao túng đối kháng (thay đổi đầu vào có chủ đích) là một rủi ro điển hình đối với mô hình đã triển khai.",
+          "❌ C. Model inversion attacks\n→ Sai. Tấn công đảo ngược mô hình nhằm suy luận lại dữ liệu huấn luyện nhạy cảm là một rủi ro bảo mật đã biết."
+        ],
+        "tips": "Chú ý từ khóa phủ định 'NOT a typical risk': Model transparency là mục tiêu (goal), không phải rủi ro (risk)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 37,
+      "status": "Skipped",
+      "stem": "During a routine audit, an AI developer finds that their model is susceptible to small intentional changes in input data that cause incorrect outputs. What is this vulnerability called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data poisoning"
+        },
+        {
+          "key": "B",
+          "text": "Model overfitting"
+        },
+        {
+          "key": "C",
+          "text": "Adversarial examples"
+        },
+        {
+          "key": "D",
+          "text": "Feature selection bias"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Khi kiểm toán phát hiện mô hình dễ bị đánh lừa bởi những thay đổi nhỏ, có chủ đích trong dữ liệu đầu vào gây ra đầu ra sai; cần gọi tên lỗ hổng này.",
+        "correct": "Adversarial examples\n\n→ Đây là tình trạng dễ bị tổn thương trước các mẫu đối kháng (adversarial examples), nơi những biến đổi nhỏ có chủ đích trên dữ liệu đầu vào khiến mô hình đưa ra dự đoán sai lệch.",
+        "incorrect": [
+          "❌ A. Data poisoning\n→ Sai. Đầu độc dữ liệu xảy ra ở giai đoạn huấn luyện khi dữ liệu bị làm nhiễm độc, không phải biến đổi đầu vào lúc suy luận.",
+          "❌ B. Model overfitting\n→ Sai. Overfitting là việc mô hình học thuộc dữ liệu huấn luyện dẫn đến kém tổng quát hóa, không phải do kẻ tấn công chỉnh sửa đầu vào.",
+          "❌ D. Feature selection bias\n→ Sai. Thiên lệch trong chọn đặc trưng là vấn đề về thiết kế dữ liệu/mô hình, không phải lỗ hổng trước thay đổi đầu vào có chủ đích."
+        ],
+        "tips": "Từ khóa: 'small intentional changes in input data' → Adversarial examples / adversarial attacks."
+      },
+      "type": "single"
+    },
+    {
+      "number": 38,
+      "status": "Skipped",
+      "stem": "Which aspect of cloud security is AWS solely responsible for under the Shared Responsibility Model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical security of data centers"
+        },
+        {
+          "key": "B",
+          "text": "Customer data encryption settings"
+        },
+        {
+          "key": "C",
+          "text": "User access management within applications"
+        },
+        {
+          "key": "D",
+          "text": "Operating system patching on Amazon EC2 instances"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi hỏi khía cạnh nào của bảo mật đám mây thuộc trách nhiệm duy nhất của AWS theo Mô hình Trách nhiệm Chung (Shared Responsibility Model).",
+        "correct": "Physical security of data centers\n\n→ AWS chịu trách nhiệm hoàn toàn về bảo mật *của* đám mây (security OF the cloud), bao gồm bảo mật vật lý của trung tâm dữ liệu, phần cứng, phần mềm nền tảng và mạng vận hành các dịch vụ AWS.",
+        "incorrect": [
+          "❌ B. Customer data encryption settings\n→ Sai. Cấu hình mã hóa dữ liệu khách hàng thuộc trách nhiệm của khách hàng (security IN the cloud).",
+          "❌ C. User access management within applications\n→ Sai. Quản lý quyền truy cập người dùng trong ứng dụng do khách hàng chịu trách nhiệm.",
+          "❌ D. Operating system patching on Amazon EC2 instances\n→ Sai. Với Amazon EC2 (IaaS), việc vá hệ điều hành khách là trách nhiệm của khách hàng."
+        ],
+        "tips": "AWS = Security OF the cloud (vật lý, phần cứng, hạ tầng toàn cầu). Khách hàng = Security IN the cloud (dữ liệu, OS trên EC2, IAM, ứng dụng)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 39,
+      "status": "Skipped",
+      "stem": "Under the AWS Shared Responsibility Model, who is responsible for configuring security settings—such as firewall rules within their own Amazon EC2 instances—and securing what they put in the cloud?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS only"
+        },
+        {
+          "key": "B",
+          "text": "The customer only"
+        },
+        {
+          "key": "C",
+          "text": "Both AWS and the customer equally"
+        },
+        {
+          "key": "D",
+          "text": "Neither party"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Theo Mô hình Trách nhiệm Chung của AWS, ai chịu trách nhiệm bảo mật những gì khách hàng đưa lên đám mây (như cấu hình tường lửa trong Amazon EC2)?",
+        "correct": "The customer only\n\n→ Dù AWS cung cấp hạ tầng và một số công cụ bảo mật, chỉ riêng khách hàng chịu trách nhiệm cấu hình các thiết lập bảo mật cho tài nguyên của họ trong đám mây (security IN the cloud), ví dụ như quy tắc tường lửa bên trong Amazon EC2.",
+        "incorrect": [
+          "❌ A. AWS only\n→ Sai. AWS chỉ bảo mật hạ tầng đám mây (security OF the cloud), không cấu hình tường lửa hay bảo mật dữ liệu thay cho khách hàng.",
+          "❌ C. Both AWS and the customer equally\n→ Sai. Trách nhiệm cấu hình bảo mật tài nguyên do khách hàng tạo ra không chia đều mà thuộc hoàn toàn về khách hàng.",
+          "❌ D. Neither party\n→ Sai. Luôn phải có bên chịu trách nhiệm trong mô hình bảo mật; ở đây là khách hàng."
+        ],
+        "tips": "'Securing what they put in the cloud' / cấu hình firewall trong EC2 = Customer only."
+      },
+      "type": "single"
+    },
+    {
+      "number": 40,
+      "status": "Skipped",
+      "stem": "A healthcare company stores patient records in Amazon S3 and uses AWS Identity and Access Management (IAM) for permissions. Who is responsible if unauthorized users gain access due to misconfigured S3 bucket permissions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS is fully responsible."
+        },
+        {
+          "key": "B",
+          "text": "Both AWS and the customer share responsibility equally."
+        },
+        {
+          "key": "C",
+          "text": "The customer is fully responsible."
+        },
+        {
+          "key": "D",
+          "text": "No one is responsible in this case."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Một công ty y tế lưu hồ sơ bệnh nhân trên Amazon S3 và dùng AWS IAM phân quyền; hỏi ai chịu trách nhiệm nếu cấu hình sai quyền S3 bucket dẫn đến truy cập trái phép.",
+        "correct": "The customer is fully responsible.\n\n→ Theo Mô hình Trách nhiệm Chung, khách hàng chịu hoàn toàn trách nhiệm quản lý quyền truy cập và cấu hình bảo mật dữ liệu lưu trữ trên các dịch vụ AWS như Amazon S3 và IAM.",
+        "incorrect": [
+          "❌ A. AWS is fully responsible.\n→ Sai. AWS chỉ đảm bảo tính bảo mật và sẵn sàng của hạ tầng S3, không chịu trách nhiệm nếu khách hàng cấu hình sai bucket policy hoặc IAM.",
+          "❌ B. Both AWS and the customer share responsibility equally.\n→ Sai. Lỗi cấu hình quyền truy cập S3 bucket hoàn toàn nằm trong phạm vi quản trị của khách hàng.",
+          "❌ D. No one is responsible in this case.\n→ Sai. Khách hàng phải chịu trách nhiệm đối với các cấu hình bảo mật dữ liệu của chính mình."
+        ],
+        "tips": "Misconfigured S3 bucket permissions / IAM policies → Khách hàng chịu 100% trách nhiệm."
+      },
+      "type": "single"
+    },
+    {
+      "number": 41,
+      "status": "Skipped",
+      "stem": "An e-commerce startup uses AWS Lambda for back-end processing and fails to update its application code, leading to a security vulnerability. Under the Shared Responsibility Model, who is accountable for patching the application code?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS is responsible for all code updates."
+        },
+        {
+          "key": "B",
+          "text": "AWS and the customer share responsibility for code patches."
+        },
+        {
+          "key": "C",
+          "text": "No one is responsible for application code patches."
+        },
+        {
+          "key": "D",
+          "text": "The customer is responsible for application code patches."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Startup thương mại điện tử dùng AWS Lambda nhưng không cập nhật mã ứng dụng dẫn đến lỗ hổng bảo mật; hỏi ai chịu trách nhiệm vá mã ứng dụng.",
+        "correct": "The customer is responsible for application code patches.\n\n→ Ngay cả với dịch vụ serverless như AWS Lambda, khách hàng vẫn phải chịu trách nhiệm bảo trì và vá mã nguồn ứng dụng của mình, còn AWS quản lý hạ tầng và môi trường runtime bên dưới.",
+        "incorrect": [
+          "❌ A. AWS is responsible for all code updates.\n→ Sai. AWS không viết hay vá mã ứng dụng do khách hàng triển khai lên Lambda.",
+          "❌ B. AWS and the customer share responsibility for code patches.\n→ Sai. Mã nguồn ứng dụng là tài sản và trách nhiệm hoàn toàn của khách hàng, không chia sẻ trách nhiệm vá lỗi mã này với AWS.",
+          "❌ C. No one is responsible for application code patches.\n→ Sai. Bảo mật ứng dụng bắt buộc phải có bên chịu trách nhiệm và đó là khách hàng."
+        ],
+        "tips": "Trên AWS Lambda: AWS vá hạ tầng + OS + runtime; Khách hàng vá application code và cấu hình IAM/biến môi trường."
+      },
+      "type": "single"
+    },
+    {
+      "number": 42,
+      "status": "Skipped",
+      "stem": "Which term best describes the process of automatically extracting meaningful information from unstructured text data in an AWS AI workload?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Image recognition"
+        },
+        {
+          "key": "B",
+          "text": "Speech synthesis"
+        },
+        {
+          "key": "C",
+          "text": "Text analytics"
+        },
+        {
+          "key": "D",
+          "text": "Data warehousing"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi hỏi thuật ngữ mô tả quá trình tự động trích xuất thông tin có ý nghĩa từ dữ liệu văn bản phi cấu trúc trong workload AI trên AWS.",
+        "correct": "Text analytics\n\n→ Phân tích văn bản (text analytics) là quá trình trích xuất thông tin hữu ích từ dữ liệu văn bản phi cấu trúc. AWS cung cấp dịch vụ như Amazon Comprehend cho tác vụ NLP này.",
+        "incorrect": [
+          "❌ A. Image recognition\n→ Sai. Nhận dạng hình ảnh (ví dụ Amazon Rekognition) xử lý dữ liệu ảnh/video, không phải văn bản.",
+          "❌ B. Speech synthesis\n→ Sai. Tổng hợp giọng nói (ví dụ Amazon Polly) chuyển văn bản thành giọng nói, không phải trích xuất thông tin từ văn bản.",
+          "❌ D. Data warehousing\n→ Sai. Kho dữ liệu (ví dụ Amazon Redshift) dùng để lưu trữ và phân tích dữ liệu có cấu trúc phục vụ BI, không chuyên cho trích xuất văn bản phi cấu trúc."
+        ],
+        "tips": "Extracting insights from unstructured text → Text analytics / NLP (Amazon Comprehend)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 43,
+      "status": "Skipped",
+      "stem": "Which of the following is not typically considered a common AI use case on AWS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Image classification"
+        },
+        {
+          "key": "B",
+          "text": "Data backup and recovery"
+        },
+        {
+          "key": "C",
+          "text": "Natural language processing"
+        },
+        {
+          "key": "D",
+          "text": "Speech-to-text conversion"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi yêu cầu chọn hoạt động KHÔNG được xem là trường hợp sử dụng AI phổ biến trên AWS.",
+        "correct": "Data backup and recovery\n\n→ Sao lưu và khôi phục dữ liệu là tác vụ vận hành CNTT (IT operations) tiêu chuẩn, không phải là workload chuyên về AI.",
+        "incorrect": [
+          "❌ A. Image classification\n→ Sai. Phân loại hình ảnh là use case AI/Computer Vision rất phổ biến trên AWS (ví dụ Amazon Rekognition).",
+          "❌ C. Natural language processing\n→ Sai. Xử lý ngôn ngữ tự nhiên (NLP) là use case AI phổ biến trên AWS (ví dụ Amazon Comprehend).",
+          "❌ D. Speech-to-text conversion\n→ Sai. Chuyển giọng nói thành văn bản là use case AI phổ biến trên AWS (ví dụ Amazon Transcribe)."
+        ],
+        "tips": "Backup and recovery = tác vụ IT hạ tầng thông thường, không phải AI workload."
+      },
+      "type": "single"
+    },
+    {
+      "number": 44,
+      "status": "Skipped",
+      "stem": "Which statement about machine learning inference on AWS is least accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inference refers to the process of training a machine learning model."
+        },
+        {
+          "key": "B",
+          "text": "Inference can be performed using AWS services like Amazon SageMaker."
+        },
+        {
+          "key": "C",
+          "text": "Inference is typically faster than training a model."
+        },
+        {
+          "key": "D",
+          "text": "Inference can be deployed as an endpoint for real-time predictions."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Câu hỏi yêu cầu tìm phát biểu kém chính xác nhất về suy luận (inference) trong machine learning trên AWS.",
+        "correct": "Inference refers to the process of training a machine learning model.\n\n→ Phát biểu này sai vì inference là quá trình sử dụng mô hình *đã được huấn luyện* để đưa ra dự đoán trên dữ liệu mới, chứ không phải quá trình huấn luyện (training) mô hình.",
+        "incorrect": [
+          "❌ B. Inference can be performed using AWS services like Amazon SageMaker.\n→ Sai. Phát biểu này đúng — Amazon SageMaker hỗ trợ đầy đủ việc triển khai và chạy inference.",
+          "❌ C. Inference is typically faster than training a model.\n→ Sai. Phát biểu này đúng — suy luận thường tốn ít tài nguyên và thời gian hơn nhiều so với huấn luyện mô hình.",
+          "❌ D. Inference can be deployed as an endpoint for real-time predictions.\n→ Sai. Phát biểu này đúng — mô hình có thể triển khai dưới dạng real-time endpoint để phục vụ dự đoán tức thời."
+        ],
+        "tips": "Training = dạy mô hình học từ dữ liệu; Inference = dùng mô hình đã học để dự đoán (prediction)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 45,
+      "status": "Skipped",
+      "stem": "A retail company wants to use AWS AI services to automatically detect customer sentiment in product reviews. Which terminology best describes this use case?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Object detection"
+        },
+        {
+          "key": "B",
+          "text": "Speech recognition"
+        },
+        {
+          "key": "C",
+          "text": "Recommendation engine"
+        },
+        {
+          "key": "D",
+          "text": "Sentiment analysis"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Một công ty bán lẻ muốn dùng dịch vụ AI của AWS để tự động phát hiện cảm xúc khách hàng trong đánh giá sản phẩm; cần chọn thuật ngữ phù hợp.",
+        "correct": "Sentiment analysis\n\n→ Phân tích cảm xúc (sentiment analysis) là quá trình xác định sắc thái cảm xúc (tích cực, tiêu cực, trung tính) đằng sau một đoạn văn bản, là use case AI phổ biến trên AWS (thực hiện với Amazon Comprehend).",
+        "incorrect": [
+          "❌ A. Object detection\n→ Sai. Phát hiện đối tượng dùng để nhận diện vật thể trong hình ảnh/video, không áp dụng cho văn bản đánh giá.",
+          "❌ B. Speech recognition\n→ Sai. Nhận dạng giọng nói chuyển âm thanh lời nói thành văn bản, không phải phân tích cảm xúc trong bài đánh giá.",
+          "❌ C. Recommendation engine\n→ Sai. Hệ thống gợi ý (ví dụ Amazon Personalize) đề xuất sản phẩm phù hợp cho người dùng, không phải phát hiện cảm xúc từ review."
+        ],
+        "tips": "Detect customer sentiment in reviews → Sentiment analysis (Amazon Comprehend)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 46,
+      "status": "Skipped",
+      "stem": "A healthcare provider uses AWS to transcribe doctor-patient conversations into text for electronic health records. Which AI use case terminology applies here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Text summarization"
+        },
+        {
+          "key": "B",
+          "text": "Speech-to-text conversion"
+        },
+        {
+          "key": "C",
+          "text": "Image segmentation"
+        },
+        {
+          "key": "D",
+          "text": "Anomaly detection"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Một đơn vị y tế dùng AWS để chép lời cuộc trò chuyện giữa bác sĩ và bệnh nhân thành văn bản lưu vào hồ sơ sức khỏe điện tử; cần chọn đúng thuật ngữ AI.",
+        "correct": "Speech-to-text conversion\n\n→ Chuyển giọng nói thành văn bản (speech-to-text conversion) là quá trình phiên âm lời nói thành văn bản viết bằng các dịch vụ AI trên AWS (như Amazon Transcribe / Amazon Transcribe Medical).",
+        "incorrect": [
+          "❌ A. Text summarization\n→ Sai. Tóm tắt văn bản là rút gọn nội dung văn bản đã có, không phải phiên âm từ âm thanh lời nói.",
+          "❌ C. Image segmentation\n→ Sai. Phân đoạn hình ảnh là kỹ thuật thị giác máy tính tách vùng/đối tượng trong ảnh, không liên quan đến hội thoại âm thanh.",
+          "❌ D. Anomaly detection\n→ Sai. Phát hiện bất thường tìm các điểm dữ liệu lệch chuẩn, không phải chuyển đổi giọng nói sang văn bản."
+        ],
+        "tips": "Transcribe conversations into text → Speech-to-text conversion (Amazon Transcribe)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 47,
+      "status": "Skipped",
+      "stem": "Which AWS AI use case terminology refers to the process of recognizing objects, people, or scenes within digital images?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Speech synthesis"
+        },
+        {
+          "key": "B",
+          "text": "Image recognition"
+        },
+        {
+          "key": "C",
+          "text": "Text summarization"
+        },
+        {
+          "key": "D",
+          "text": "Anomaly detection"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Thuật ngữ AI nào trên AWS chỉ quá trình nhận diện đối tượng, con người hoặc bối cảnh trong hình ảnh số?",
+        "correct": "Image recognition\n\n→ Image recognition (nhận diện hình ảnh) là quá trình xác định đối tượng, khuôn mặt/con người hoặc bối cảnh trong hình ảnh kỹ thuật số, thường được hỗ trợ bởi Amazon Rekognition trên AWS.",
+        "incorrect": [
+          "❌ A. Speech synthesis\n→ Sai. Speech synthesis (tổng hợp giọng nói) là chuyển văn bản thành giọng nói, như Amazon Polly.",
+          "❌ C. Text summarization\n→ Sai. Text summarization (tóm tắt văn bản) thuộc lĩnh vực NLP, không phải xử lý hình ảnh.",
+          "❌ D. Anomaly detection\n→ Sai. Anomaly detection (phát hiện bất thường) dùng để tìm các điểm dữ liệu khác thường, không chuyên cho nhận diện đối tượng trong ảnh."
+        ],
+        "tips": "Từ khóa: recognizing objects, people, or scenes within digital images → Image recognition (Amazon Rekognition)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 48,
+      "status": "Skipped",
+      "stem": "Which AWS service is primarily used for labeling data to prepare datasets for machine learning models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon SageMaker Ground Truth"
+        },
+        {
+          "key": "B",
+          "text": "AWS Glue"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Dịch vụ AWS nào được dùng chủ yếu để gán nhãn dữ liệu (data labeling) nhằm chuẩn bị tập dữ liệu huấn luyện mô hình ML?",
+        "correct": "Amazon SageMaker Ground Truth\n\n→ Amazon SageMaker Ground Truth là dịch vụ chuyên dụng cho việc gán nhãn dữ liệu, giúp xây dựng nhanh và chính xác các tập dữ liệu huấn luyện cho machine learning.",
+        "incorrect": [
+          "❌ B. AWS Glue\n→ Sai. AWS Glue là dịch vụ ETL và tích hợp dữ liệu (trích xuất, chuyển đổi, tải), không phải dịch vụ chính để gán nhãn dữ liệu ML.",
+          "❌ C. Amazon Rekognition\n→ Sai. Amazon Rekognition dùng để phân tích hình ảnh và video, không phải công cụ gán nhãn dữ liệu huấn luyện.",
+          "❌ D. Amazon Comprehend\n→ Sai. Amazon Comprehend là dịch vụ xử lý ngôn ngữ tự nhiên (NLP) để phân tích văn bản, không dùng để gán nhãn tập dữ liệu."
+        ],
+        "tips": "Từ khóa: labeling data / training datasets → Amazon SageMaker Ground Truth."
+      },
+      "type": "single"
+    },
+    {
+      "number": 49,
+      "status": "Skipped",
+      "stem": "Which of the following best describes feature engineering in the context of AWS machine learning workflows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Removing duplicate records from a dataset"
+        },
+        {
+          "key": "B",
+          "text": "Creating new variables from existing data to improve model accuracy"
+        },
+        {
+          "key": "C",
+          "text": "Uploading raw data directly to Amazon S3"
+        },
+        {
+          "key": "D",
+          "text": "Splitting data into training and test sets"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào mô tả đúng nhất về feature engineering trong quy trình machine learning trên AWS?",
+        "correct": "Creating new variables from existing data to improve model accuracy\n\n→ Feature engineering (kỹ thuật đặc trưng) là quá trình biến đổi dữ liệu thô thành các đặc trưng có ý nghĩa, bao gồm tạo biến mới hoặc chỉnh sửa biến hiện có để nâng cao độ chính xác của mô hình.",
+        "incorrect": [
+          "❌ A. Removing duplicate records from a dataset\n→ Sai. Loại bỏ bản ghi trùng lặp thuộc bước làm sạch dữ liệu (data cleaning), không phải feature engineering.",
+          "❌ C. Uploading raw data directly to Amazon S3\n→ Sai. Tải dữ liệu thô lên Amazon S3 chỉ là bước thu thập/lưu trữ dữ liệu (data ingestion/storage).",
+          "❌ D. Splitting data into training and test sets\n→ Sai. Chia tập dữ liệu train/test là bước phân chia dữ liệu để huấn luyện và đánh giá, không phải tạo đặc trưng."
+        ],
+        "tips": "Feature engineering = tạo/biến đổi đặc trưng mới từ dữ liệu hiện có để cải thiện chất lượng mô hình, khác với data cleaning hay data splitting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 50,
+      "status": "Skipped",
+      "stem": "Maria is preparing a dataset for a machine learning model on AWS and needs to convert categorical text values into numerical values for processing. Which technique should she use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data normalization"
+        },
+        {
+          "key": "B",
+          "text": "Data imputation"
+        },
+        {
+          "key": "C",
+          "text": "Categorical encoding"
+        },
+        {
+          "key": "D",
+          "text": "Data shuffling"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Kỹ thuật nào giúp chuyển đổi các giá trị phân loại dạng văn bản (categorical text values) thành giá trị số để mô hình ML xử lý?",
+        "correct": "Categorical encoding\n\n→ Categorical encoding (mã hóa biến phân loại, như one-hot encoding hoặc label encoding) dùng để chuyển các nhãn/danh mục dạng chữ thành số để thuật toán machine learning có thể xử lý.",
+        "incorrect": [
+          "❌ A. Data normalization\n→ Sai. Data normalization dùng để chuẩn hóa thang đo của các giá trị số, không dùng để chuyển chữ thành số.",
+          "❌ B. Data imputation\n→ Sai. Data imputation là kỹ thuật điền/xử lý các giá trị bị thiếu (missing values) trong dữ liệu.",
+          "❌ D. Data shuffling\n→ Sai. Data shuffling là xáo trộn thứ tự các bản ghi để tránh thiên lệch thứ tự khi huấn luyện, không đổi kiểu dữ liệu."
+        ],
+        "tips": "Từ khóa: categorical text → numerical values → Categorical encoding (one-hot encoding, label encoding)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 51,
+      "status": "Skipped",
+      "stem": "When using AWS Glue for data preparation, which statement about schema detection is most accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWS Glue always requires manual schema definition."
+        },
+        {
+          "key": "B",
+          "text": "AWS Glue never infers schema and only uses predefined schemas."
+        },
+        {
+          "key": "C",
+          "text": "AWS Glue infers schema, but cannot use user-defined schemas."
+        },
+        {
+          "key": "D",
+          "text": "AWS Glue can infer schema automatically or use user-defined schemas."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào chính xác nhất về khả năng phát hiện lược đồ (schema detection) của AWS Glue khi chuẩn bị dữ liệu?",
+        "correct": "AWS Glue can infer schema automatically or use user-defined schemas.\n\n→ AWS Glue có thể tự động suy luận lược đồ (thông qua AWS Glue Crawlers) và cũng cho phép người dùng tự định nghĩa lược đồ thủ công khi cần.",
+        "incorrect": [
+          "❌ A. AWS Glue always requires manual schema definition.\n→ Sai. AWS Glue không bắt buộc phải định nghĩa thủ công vì hỗ trợ tự động phát hiện schema.",
+          "❌ B. AWS Glue never infers schema and only uses predefined schemas.\n→ Sai. AWS Glue có khả năng tự động suy luận schema từ dữ liệu.",
+          "❌ C. AWS Glue infers schema, but cannot use user-defined schemas.\n→ Sai. Người dùng vẫn có thể tạo hoặc chỉnh sửa schema theo ý muốn trong AWS Glue."
+        ],
+        "tips": "Cẩn thận với các từ tuyệt đối (always, never, cannot) trong câu hỏi thi AWS; AWS Glue hỗ trợ cả tự động suy luận lẫn schema do người dùng định nghĩa."
+      },
+      "type": "single"
+    },
+    {
+      "number": 52,
+      "status": "Skipped",
+      "stem": "A data scientist at a retail company wants to reduce the number of features in a dataset to improve model performance using Amazon SageMaker. Which technique should they consider?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data augmentation"
+        },
+        {
+          "key": "B",
+          "text": "Dimensionality reduction"
+        },
+        {
+          "key": "C",
+          "text": "Hyperparameter tuning"
+        },
+        {
+          "key": "D",
+          "text": "Data encryption"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Nhà khoa học dữ liệu muốn giảm số lượng đặc trưng (features) trong tập dữ liệu để cải thiện hiệu năng mô hình trên Amazon SageMaker thì nên dùng kỹ thuật nào?",
+        "correct": "Dimensionality reduction\n\n→ Dimensionality reduction (giảm chiều dữ liệu, ví dụ PCA - Principal Component Analysis) giúp giảm số lượng đặc trưng trong khi vẫn giữ lại các thông tin quan trọng, cải thiện hiệu năng và hiệu suất mô hình.",
+        "incorrect": [
+          "❌ A. Data augmentation\n→ Sai. Data augmentation là tạo thêm mẫu dữ liệu mới từ dữ liệu hiện có (tăng số lượng mẫu), không phải giảm số đặc trưng.",
+          "❌ C. Hyperparameter tuning\n→ Sai. Hyperparameter tuning dùng để tối ưu siêu tham số huấn luyện mô hình, không làm giảm số cột đặc trưng.",
+          "❌ D. Data encryption\n→ Sai. Data encryption là mã hóa bảo mật dữ liệu, không liên quan đến tối ưu số lượng đặc trưng."
+        ],
+        "tips": "Từ khóa: reduce the number of features → Dimensionality reduction (như PCA)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 53,
+      "status": "Skipped",
+      "stem": "Which AWS service is primarily used for deploying machine learning models as scalable endpoints?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon SageMaker"
+        },
+        {
+          "key": "B",
+          "text": "AWS Glue"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "D",
+          "text": "AWS Lambda"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Dịch vụ AWS nào được dùng chủ yếu để triển khai mô hình machine learning dưới dạng các endpoint có khả năng mở rộng?",
+        "correct": "Amazon SageMaker\n\n→ Amazon SageMaker là dịch vụ chính của AWS để triển khai mô hình ML thành các endpoint có thể mở rộng (scalable endpoints), cho phép lưu trữ mô hình và suy luận thời gian thực qua API.",
+        "incorrect": [
+          "❌ B. AWS Glue\n→ Sai. AWS Glue là dịch vụ ETL và chuẩn bị dữ liệu, không dùng để host ML endpoints.",
+          "❌ C. Amazon Rekognition\n→ Sai. Amazon Rekognition là dịch vụ AI dựng sẵn cho thị giác máy tính, không phải nền tảng triển khai mô hình ML tùy chỉnh thành endpoint.",
+          "❌ D. AWS Lambda\n→ Sai. AWS Lambda là dịch vụ serverless compute đa dụng, không phải dịch vụ chuyên dụng chính để triển khai ML endpoint có quản lý trên AWS."
+        ],
+        "tips": "Từ khóa: deploying ML models as scalable endpoints → Amazon SageMaker."
+      },
+      "type": "single"
+    },
+    {
+      "number": 54,
+      "status": "Skipped",
+      "stem": "Which term best describes the process of continuously tracking a deployed model's prediction accuracy in production environments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model deployment"
+        },
+        {
+          "key": "B",
+          "text": "Model versioning"
+        },
+        {
+          "key": "C",
+          "text": "Model monitoring"
+        },
+        {
+          "key": "D",
+          "text": "Model training"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Thuật ngữ nào mô tả đúng nhất quá trình theo dõi liên tục độ chính xác dự đoán của mô hình đã triển khai trong môi trường production?",
+        "correct": "Model monitoring\n\n→ Model monitoring (giám sát mô hình) là quá trình theo dõi liên tục độ chính xác dự đoán, chất lượng dữ liệu và các chỉ số hiệu năng của mô hình đang chạy trong production.",
+        "incorrect": [
+          "❌ A. Model deployment\n→ Sai. Model deployment là bước đưa mô hình lên môi trường vận hành để phục vụ dự đoán.",
+          "❌ B. Model versioning\n→ Sai. Model versioning là quản lý các phiên bản khác nhau của mô hình.",
+          "❌ D. Model training\n→ Sai. Model training là quá trình huấn luyện mô hình từ dữ liệu trước khi triển khai."
+        ],
+        "tips": "Từ khóa: continuously tracking prediction accuracy in production → Model monitoring."
+      },
+      "type": "single"
+    },
+    {
+      "number": 55,
+      "status": "Skipped",
+      "stem": "A data scientist at a retail company uses Amazon SageMaker Model Monitor to detect data drift in a deployed model that predicts customer demand. What is the main benefit of this approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It automatically retrains the model without human intervention."
+        },
+        {
+          "key": "B",
+          "text": "It identifies data drift and alerts the team to potential model performance issues."
+        },
+        {
+          "key": "C",
+          "text": "It reduces the cost of model training by optimizing resources."
+        },
+        {
+          "key": "D",
+          "text": "It guarantees the model will never make incorrect predictions."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Lợi ích chính khi dùng Amazon SageMaker Model Monitor để phát hiện data drift ở mô hình dự đoán nhu cầu khách hàng đã triển khai là gì?",
+        "correct": "It identifies data drift and alerts the team to potential model performance issues.\n\n→ SageMaker Model Monitor giúp phát hiện sự thay đổi trong phân phối dữ liệu đầu vào (data drift) và cảnh báo nhóm sớm để xử lý suy giảm hiệu năng mô hình, duy trì chất lượng dự đoán trong production.",
+        "incorrect": [
+          "❌ A. It automatically retrains the model without human intervention.\n→ Sai. Model Monitor chỉ giám sát và phát hiện/cảnh báo drift, không tự động huấn luyện lại mô hình.",
+          "❌ C. It reduces the cost of model training by optimizing resources.\n→ Sai. Mục tiêu chính của Model Monitor là giám sát chất lượng dữ liệu và mô hình trong production, không phải tối ưu chi phí huấn luyện.",
+          "❌ D. It guarantees the model will never make incorrect predictions.\n→ Sai. Không công cụ nào có thể đảm bảo mô hình ML không bao giờ dự đoán sai."
+        ],
+        "tips": "Amazon SageMaker Model Monitor = phát hiện data drift/model drift và cảnh báo vấn đề hiệu năng (không tự động retrain)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 56,
+      "status": "Skipped",
+      "stem": "When deploying a model using Amazon SageMaker, which of the following is NOT a standard endpoint type?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Real-time endpoint"
+        },
+        {
+          "key": "B",
+          "text": "Batch transform endpoint"
+        },
+        {
+          "key": "C",
+          "text": "Asynchronous endpoint"
+        },
+        {
+          "key": "D",
+          "text": "Streaming endpoint"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Khi triển khai mô hình trên Amazon SageMaker, lựa chọn nào KHÔNG phải là loại endpoint tiêu chuẩn?",
+        "correct": "Streaming endpoint\n\n→ Trong Amazon SageMaker, các chế độ suy luận/triển khai tiêu chuẩn được đề cập gồm real-time, batch transform và asynchronous; “streaming endpoint” không phải là một loại endpoint tiêu chuẩn của SageMaker.",
+        "incorrect": [
+          "❌ A. Real-time endpoint\n→ Sai. Real-time endpoint là loại endpoint tiêu chuẩn của SageMaker cho suy luận độ trễ thấp.",
+          "❌ B. Batch transform endpoint\n→ Sai. Batch transform là phương thức suy luận hàng loạt tiêu chuẩn được hỗ trợ trong SageMaker.",
+          "❌ C. Asynchronous endpoint\n→ Sai. Asynchronous endpoint là loại endpoint tiêu chuẩn của SageMaker cho payload lớn và xử lý hàng đợi."
+        ],
+        "tips": "Ghi nhớ các kiểu inference chính của SageMaker: Real-time, Serverless, Asynchronous và Batch transform — không có “streaming endpoint”."
+      },
+      "type": "single"
+    },
+    {
+      "number": 57,
+      "status": "Skipped",
+      "stem": "An ML engineer notices that the latency of predictions from a deployed model on AWS has increased significantly over time. Which monitoring metric should they check first to diagnose the issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model accuracy"
+        },
+        {
+          "key": "B",
+          "text": "Model version number"
+        },
+        {
+          "key": "C",
+          "text": "Invocation latency"
+        },
+        {
+          "key": "D",
+          "text": "Training loss"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Khi độ trễ dự đoán của mô hình đã triển khai tăng mạnh theo thời gian, kỹ sư ML nên kiểm tra chỉ số giám sát nào đầu tiên?",
+        "correct": "Invocation latency\n\n→ Invocation latency đo thời gian mô hình xử lý và trả về kết quả dự đoán cho mỗi yêu cầu, giúp chẩn đoán trực tiếp các nút thắt hiệu năng gây tăng độ trễ.",
+        "incorrect": [
+          "❌ A. Model accuracy\n→ Sai. Model accuracy đánh giá độ chính xác của dự đoán, không phản ánh thời gian phản hồi.",
+          "❌ B. Model version number\n→ Sai. Số phiên bản mô hình chỉ là thông tin quản lý, không phải chỉ số đo hiệu năng độ trễ.",
+          "❌ D. Training loss\n→ Sai. Training loss là chỉ số trong giai đoạn huấn luyện, không đo lường độ trễ khi suy luận trong production."
+        ],
+        "tips": "Từ khóa: latency of predictions increased → Invocation latency."
+      },
+      "type": "single"
+    },
+    {
+      "number": 58,
+      "status": "Skipped",
+      "stem": "Which phase of the MLOps lifecycle on AWS is primarily responsible for monitoring deployed machine learning models for performance and drift?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model monitoring"
+        },
+        {
+          "key": "B",
+          "text": "Model training"
+        },
+        {
+          "key": "C",
+          "text": "Data labeling"
+        },
+        {
+          "key": "D",
+          "text": "Model registration"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Giai đoạn nào trong vòng đời MLOps trên AWS chịu trách nhiệm chính trong việc giám sát hiệu năng và hiện tượng drift của mô hình đã triển khai?",
+        "correct": "Model monitoring\n\n→ Giai đoạn model monitoring đảm bảo các mô hình đã triển khai tiếp tục hoạt động như mong đợi và giúp phát hiện data drift hoặc concept drift để kịp thời huấn luyện lại hoặc cập nhật.",
+        "incorrect": [
+          "❌ B. Model training\n→ Sai. Model training là giai đoạn xây dựng và huấn luyện mô hình từ dữ liệu.",
+          "❌ C. Data labeling\n→ Sai. Data labeling thuộc bước chuẩn bị dữ liệu trước khi huấn luyện.",
+          "❌ D. Model registration\n→ Sai. Model registration là bước lưu trữ và đăng ký phiên bản mô hình vào model registry trước khi triển khai."
+        ],
+        "tips": "Từ khóa: monitoring deployed models for performance and drift → Model monitoring."
+      },
+      "type": "single"
+    },
+    {
+      "number": 59,
+      "status": "Skipped",
+      "stem": "Which of the following is NOT a standard component of the MLOps lifecycle as defined by AWS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model deployment"
+        },
+        {
+          "key": "B",
+          "text": "Model monitoring"
+        },
+        {
+          "key": "C",
+          "text": "Data encryption"
+        },
+        {
+          "key": "D",
+          "text": "Model training"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Thành phần nào dưới đây KHÔNG phải là một giai đoạn/thành phần tiêu chuẩn trong vòng đời MLOps của AWS?",
+        "correct": "Data encryption\n\n→ Data encryption (mã hóa dữ liệu) là biện pháp bảo mật xuyên suốt (security practice), không phải là một giai đoạn cốt lõi riêng biệt trong vòng đời MLOps.",
+        "incorrect": [
+          "❌ A. Model deployment\n→ Sai. Model deployment là thành phần tiêu chuẩn trong vòng đời MLOps.",
+          "❌ B. Model monitoring\n→ Sai. Model monitoring là thành phần tiêu chuẩn trong vòng đời MLOps.",
+          "❌ D. Model training\n→ Sai. Model training là thành phần tiêu chuẩn trong vòng đời MLOps."
+        ],
+        "tips": "Phân biệt giữa quy trình MLOps cốt lõi (training, deployment, monitoring) và các thực hành bảo mật hỗ trợ (như data encryption)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 60,
+      "status": "Skipped",
+      "stem": "In the AWS MLOps lifecycle, which step should be repeated most frequently to ensure model relevance, even if the model is performing well?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model deployment"
+        },
+        {
+          "key": "B",
+          "text": "Model monitoring"
+        },
+        {
+          "key": "C",
+          "text": "Model registration"
+        },
+        {
+          "key": "D",
+          "text": "Data labeling"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Trong vòng đời MLOps trên AWS, bước nào cần được lặp lại thường xuyên nhất để đảm bảo mô hình luôn phù hợp ngay cả khi đang hoạt động tốt?",
+        "correct": "Model monitoring\n\n→ Giám sát liên tục (model monitoring) là bước phải thực hiện thường xuyên nhất để chủ động phát hiện sớm vấn đề (như data drift) và giữ cho mô hình luôn phù hợp với dữ liệu thực tế.",
+        "incorrect": [
+          "❌ A. Model deployment\n→ Sai. Chỉ triển khai lại khi có mô hình mới hoặc bản cập nhật, không lặp lại liên tục khi mô hình vẫn tốt.",
+          "❌ C. Model registration\n→ Sai. Đăng ký mô hình chỉ diễn ra khi có phiên bản mô hình mới cần quản lý.",
+          "❌ D. Data labeling\n→ Sai. Gán nhãn dữ liệu thực hiện khi cần chuẩn bị thêm dữ liệu huấn luyện, không diễn ra liên tục như giám sát production."
+        ],
+        "tips": "Ngay cả khi mô hình hoạt động tốt, bước cần lặp lại liên tục/thường xuyên nhất luôn là Model monitoring."
+      },
+      "type": "single"
+    },
+    {
+      "number": 61,
+      "status": "Skipped",
+      "stem": "A data scientist at a retail company uses Amazon SageMaker to automate retraining of a demand forecasting model whenever new sales data arrives. Which MLOps lifecycle phase does this automation primarily support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Model monitoring"
+        },
+        {
+          "key": "B",
+          "text": "Model deployment"
+        },
+        {
+          "key": "C",
+          "text": "Model registration"
+        },
+        {
+          "key": "D",
+          "text": "Model retraining"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Việc dùng Amazon SageMaker tự động huấn luyện lại mô hình dự báo nhu cầu mỗi khi có dữ liệu bán hàng mới hỗ trợ chính cho giai đoạn MLOps nào?",
+        "correct": "Model retraining\n\n→ Tự động huấn luyện lại được kích hoạt bởi dữ liệu mới thuộc giai đoạn model retraining trong vòng đời MLOps, giúp mô hình duy trì độ chính xác khi dữ liệu thay đổi theo thời gian.",
+        "incorrect": [
+          "❌ A. Model monitoring\n→ Sai. Model monitoring theo dõi hiệu năng và phát hiện drift chứ không thực hiện huấn luyện lại.",
+          "❌ B. Model deployment\n→ Sai. Model deployment là bước đưa mô hình đã huấn luyện lên môi trường phục vụ dự đoán.",
+          "❌ C. Model registration\n→ Sai. Model registration là bước ghi nhận và quản lý phiên bản mô hình trong registry."
+        ],
+        "tips": "Từ khóa: automate retraining whenever new sales data arrives → Model retraining."
+      },
+      "type": "single"
+    }
+  ]
+}

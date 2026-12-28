@@ -1,0 +1,2302 @@
+{
+  "extractedAt": "2026-12-28T16:31:54.000Z",
+  "sourceUrl": "https://www.youtube.com/watch?v=54_bhZlF8m8",
+  "examName": "Practice Test 05 - AWS AIF-C01 (Birdsy Part 1)",
+  "totalQuestions": 62,
+  "questions": [
+    {
+      "number": 1,
+      "status": "Skipped",
+      "stem": "Which term describes the process of improving a machine learning model by adjusting its parameters based on data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inference"
+        },
+        {
+          "key": "B",
+          "text": "Training"
+        },
+        {
+          "key": "C",
+          "text": "Deployment"
+        },
+        {
+          "key": "D",
+          "text": "Labeling"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Thuật ngữ nào mô tả quá trình cải thiện mô hình học máy bằng cách điều chỉnh các tham số của nó dựa trên dữ liệu?",
+        "correct": "Training\n\n→ Training (huấn luyện) là quá trình mô hình học từ dữ liệu bằng cách điều chỉnh các tham số nội bộ để giảm thiểu sai số và cải thiện độ chính xác dự đoán.",
+        "incorrect": [
+          "❌ A. Inference\n→ Sai. Inference (suy luận) là bước dùng mô hình đã huấn luyện để đưa ra dự đoán trên dữ liệu mới, không điều chỉnh tham số.",
+          "❌ C. Deployment\n→ Sai. Deployment (triển khai) là quá trình đưa mô hình vào môi trường thực tế (production) để phục vụ người dùng.",
+          "❌ D. Labeling\n→ Sai. Labeling (gán nhãn) là quá trình gắn nhãn đáp án cho dữ liệu đầu vào trước khi huấn luyện."
+        ],
+        "tips": "Thấy từ khóa \"adjusting parameters\" (điều chỉnh tham số) hoặc \"learns from data\" → Training. Dùng mô hình dự đoán dữ liệu mới → Inference."
+      },
+      "type": "single"
+    },
+    {
+      "number": 2,
+      "status": "Skipped",
+      "stem": "Which of the following is NOT typically considered a type of machine learning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "C",
+          "text": "Data warehousing"
+        },
+        {
+          "key": "D",
+          "text": "Reinforcement learning"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Lựa chọn nào sau đây KHÔNG thường được coi là một loại hình học máy (machine learning)?",
+        "correct": "Data warehousing\n\n→ Data warehousing (kho dữ liệu) là kỹ thuật lưu trữ và quản lý dữ liệu có cấu trúc phục vụ phân tích/BI, không phải phương pháp học máy.",
+        "incorrect": [
+          "❌ A. Supervised learning\n→ Sai. Đây là một loại học máy cơ bản sử dụng dữ liệu đã gán nhãn.",
+          "❌ B. Unsupervised learning\n→ Sai. Đây là một loại học máy cơ bản dùng để tìm mẫu ẩn trong dữ liệu chưa gán nhãn.",
+          "❌ D. Reinforcement learning\n→ Sai. Đây là một loại học máy cơ bản dựa trên phần thưởng và hình phạt."
+        ],
+        "tips": "3 loại học máy cốt lõi: Supervised, Unsupervised, Reinforcement learning. Chú ý từ khóa phủ định \"NOT\" trong câu hỏi."
+      },
+      "type": "single"
+    },
+    {
+      "number": 3,
+      "status": "Skipped",
+      "stem": "Which statement about artificial intelligence and machine learning is always true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All artificial intelligence systems use machine learning."
+        },
+        {
+          "key": "B",
+          "text": "Machine learning models never require human intervention after deployment."
+        },
+        {
+          "key": "C",
+          "text": "Artificial intelligence and machine learning are interchangeable terms."
+        },
+        {
+          "key": "D",
+          "text": "All machine learning is a subset of artificial intelligence."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về trí tuệ nhân tạo (AI) và học máy (ML) luôn đúng?",
+        "correct": "All machine learning is a subset of artificial intelligence.\n\n→ Mọi kỹ thuật Machine Learning (ML) đều là một tập con nằm bên trong lĩnh vực rộng lớn hơn là Artificial Intelligence (AI).",
+        "incorrect": [
+          "❌ A. All artificial intelligence systems use machine learning.\n→ Sai. Có những hệ thống AI truyền thống hoạt động theo luật (rule-based) mà không sử dụng ML.",
+          "❌ B. Machine learning models never require human intervention after deployment.\n→ Sai. Sau khi triển khai, mô hình vẫn cần con người giám sát, đánh giá và huấn luyện lại khi dữ liệu thay đổi (drift).",
+          "❌ C. Artificial intelligence and machine learning are interchangeable terms.\n→ Sai. AI rộng hơn và bao trùm ML, hai khái niệm này không thể dùng thay thế hoàn toàn cho nhau."
+        ],
+        "tips": "Ghi nhớ cấu trúc tập con: AI ⊃ ML ⊃ Deep Learning ⊃ Generative AI. Cẩn thận với các từ tuyệt đối như \"never\" hoặc \"all\"."
+      },
+      "type": "single"
+    },
+    {
+      "number": 4,
+      "status": "Skipped",
+      "stem": "A data scientist at an AWS customer company wants to use a labeled dataset to predict customer churn. Which machine learning approach should they select?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "C",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "D",
+          "text": "Transfer learning"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Nhà khoa học dữ liệu muốn dùng tập dữ liệu đã gán nhãn (labeled dataset) để dự đoán khách hàng rời bỏ (customer churn). Nên chọn phương pháp ML nào?",
+        "correct": "Supervised learning\n\n→ Supervised learning (học có giám sát) được dùng khi tập dữ liệu có nhãn kết quả (labeled outcomes), chẳng hạn dự đoán khách hàng rời bỏ dựa trên dữ liệu lịch sử.",
+        "incorrect": [
+          "❌ B. Unsupervised learning\n→ Sai. Học không giám sát dùng cho dữ liệu chưa gán nhãn để tìm mẫu hoặc phân cụm.",
+          "❌ C. Reinforcement learning\n→ Sai. Học tăng cường huấn luyện tác tử qua tương tác với môi trường bằng phần thưởng/hình phạt, không dựa trên nhãn dữ liệu lịch sử cố định.",
+          "❌ D. Transfer learning\n→ Sai. Học chuyển giao là kỹ thuật tái sử dụng mô hình đã huấn luyện sẵn cho tác vụ mới, không phải phân loại phương pháp theo dữ liệu có nhãn."
+        ],
+        "tips": "Từ khóa \"labeled dataset\" + \"predict\" (classification/regression như churn prediction) → Supervised learning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 5,
+      "status": "Skipped",
+      "stem": "An AWS engineer needs to explain to a client what feature engineering means in the context of preparing data for a machine learning model. What should they say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is the process of labeling data for supervised learning."
+        },
+        {
+          "key": "B",
+          "text": "It refers to deploying a model to production environments."
+        },
+        {
+          "key": "C",
+          "text": "It involves creating and selecting input variables to improve model performance."
+        },
+        {
+          "key": "D",
+          "text": "It is the process of storing data in a data warehouse."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Kỹ sư AWS cần giải thích ý nghĩa của feature engineering (kỹ thuật tạo đặc trưng) khi chuẩn bị dữ liệu cho mô hình ML.",
+        "correct": "It involves creating and selecting input variables to improve model performance.\n\n→ Feature engineering là quá trình lựa chọn, biến đổi hoặc tạo mới các biến đầu vào (features) để giúp mô hình học tốt hơn và cải thiện hiệu suất.",
+        "incorrect": [
+          "❌ A. It is the process of labeling data for supervised learning.\n→ Sai. Đây là mô tả của data labeling (gán nhãn dữ liệu), không phải feature engineering.",
+          "❌ B. It refers to deploying a model to production environments.\n→ Sai. Đây là bước model deployment (triển khai mô hình), diễn ra sau khi huấn luyện.",
+          "❌ D. It is the process of storing data in a data warehouse.\n→ Sai. Đây là lưu trữ dữ liệu (data warehousing), không phải xử lý biến đầu vào."
+        ],
+        "tips": "Feature = biến đầu vào (input variable). Feature engineering → tạo, biến đổi và chọn lọc đặc trưng để tăng hiệu năng mô hình."
+      },
+      "type": "single"
+    },
+    {
+      "number": 6,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of a training dataset in machine learning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To enable the model to learn from labeled examples."
+        },
+        {
+          "key": "B",
+          "text": "To evaluate the final performance of the model."
+        },
+        {
+          "key": "C",
+          "text": "To store the predictions made by the model."
+        },
+        {
+          "key": "D",
+          "text": "To visualize the results of model inference."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Mục đích chính của tập dữ liệu huấn luyện (training dataset) trong học máy là gì?",
+        "correct": "To enable the model to learn from labeled examples.\n\n→ Tập huấn luyện được dùng để dạy mô hình học các mẫu (patterns) và mối quan hệ giữa đầu vào với đầu ra từ các ví dụ có nhãn.",
+        "incorrect": [
+          "❌ B. To evaluate the final performance of the model.\n→ Sai. Đây là vai trò của tập kiểm tra (test dataset), không phải tập huấn luyện.",
+          "❌ C. To store the predictions made by the model.\n→ Sai. Kết quả dự đoán thường được lưu ở kho dữ liệu/CSDL khác, không phải mục đích của tập training.",
+          "❌ D. To visualize the results of model inference.\n→ Sai. Trực quan hóa kết quả suy luận được thực hiện bằng công cụ BI hoặc biểu đồ, không phải training dataset."
+        ],
+        "tips": "Phân biệt 3 tập dữ liệu: Training (học mẫu) → Validation (đánh giá giữa chừng/tinh chỉnh hyperparameter) → Test (đánh giá cuối cùng)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 7,
+      "status": "Skipped",
+      "stem": "Which statement about supervised and unsupervised learning is NOT accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning uses labeled data to train models."
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning finds patterns in data without labels."
+        },
+        {
+          "key": "C",
+          "text": "Unsupervised learning requires labeled outputs for training."
+        },
+        {
+          "key": "D",
+          "text": "Supervised learning can be used for classification tasks."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về học có giám sát (supervised) và không giám sát (unsupervised) là KHÔNG chính xác?",
+        "correct": "Unsupervised learning requires labeled outputs for training.\n\n→ Học không giám sát (unsupervised learning) làm việc với dữ liệu chưa gán nhãn; phát biểu nói rằng nó yêu cầu nhãn đầu ra là sai.",
+        "incorrect": [
+          "❌ A. Supervised learning uses labeled data to train models.\n→ Sai. Phát biểu này đúng — học có giám sát luôn dùng dữ liệu đã gán nhãn để huấn luyện.",
+          "❌ B. Unsupervised learning finds patterns in data without labels.\n→ Sai. Phát biểu này đúng — học không giám sát tự tìm mẫu ẩn trong dữ liệu không nhãn.",
+          "❌ D. Supervised learning can be used for classification tasks.\n→ Sai. Phát biểu này đúng — phân loại (classification) và hồi quy (regression) là hai bài toán điển hình của học có giám sát."
+        ],
+        "tips": "Chú ý từ \"NOT accurate\". Supervised = có nhãn (labeled); Unsupervised = không nhãn (unlabeled)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 8,
+      "status": "Skipped",
+      "stem": "An AWS developer is building a chatbot that can understand customer questions and respond appropriately. Which artificial intelligence technique should they use for interpreting the meaning of user input?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Computer vision"
+        },
+        {
+          "key": "B",
+          "text": "Natural language processing"
+        },
+        {
+          "key": "C",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "D",
+          "text": "Data warehousing"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Nhà phát triển xây dựng chatbot có thể hiểu câu hỏi khách hàng và trả lời phù hợp. Nên dùng kỹ thuật AI nào để diễn giải ý nghĩa đầu vào người dùng?",
+        "correct": "Natural language processing\n\n→ Natural language processing (NLP - xử lý ngôn ngữ tự nhiên) là kỹ thuật AI dùng để hiểu, diễn giải và xử lý ngôn ngữ con người, cốt lõi cho chatbot.",
+        "incorrect": [
+          "❌ A. Computer vision\n→ Sai. Computer vision dùng để phân tích hình ảnh và video, không phải văn bản hội thoại.",
+          "❌ C. Reinforcement learning\n→ Sai. Học tăng cường tập trung vào ra quyết định qua phần thưởng/hình phạt, không phải kỹ thuật chính để hiểu ngữ nghĩa ngôn ngữ tự nhiên.",
+          "❌ D. Data warehousing\n→ Sai. Data warehousing chỉ là kỹ thuật lưu trữ dữ liệu phục vụ phân tích."
+        ],
+        "tips": "Từ khóa \"chatbot\", \"understand customer questions\", \"interpreting human language\" → Natural Language Processing (NLP)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 9,
+      "status": "Skipped",
+      "stem": "Which type of machine learning uses labeled data to train models to predict outcomes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "C",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "D",
+          "text": "Transfer learning"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Loại học máy nào sử dụng dữ liệu đã gán nhãn (labeled data) để huấn luyện mô hình dự đoán kết quả?",
+        "correct": "Supervised learning\n\n→ Học có giám sát ghép mỗi dữ liệu đầu vào với nhãn đầu ra đúng để mô hình học mối quan hệ và dự đoán kết quả cho dữ liệu mới.",
+        "incorrect": [
+          "❌ B. Unsupervised learning\n→ Sai. Học không giám sát sử dụng dữ liệu không có nhãn để khám phá cấu trúc hoặc phân cụm.",
+          "❌ C. Reinforcement learning\n→ Sai. Học tăng cường học từ phần thưởng/hình phạt khi tương tác với môi trường thay vì dữ liệu gán nhãn sẵn.",
+          "❌ D. Transfer learning\n→ Sai. Học chuyển giao là kỹ thuật tái sử dụng mô hình đã huấn luyện sẵn cho bài toán mới."
+        ],
+        "tips": "\"labeled data\" + \"predict outcomes\" → chắc chắn là Supervised learning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 10,
+      "status": "Skipped",
+      "stem": "Which statement about unsupervised learning is NOT correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It can be used for clustering tasks."
+        },
+        {
+          "key": "B",
+          "text": "It helps discover hidden patterns in data."
+        },
+        {
+          "key": "C",
+          "text": "It requires labeled data for training."
+        },
+        {
+          "key": "D",
+          "text": "It can be used for dimensionality reduction."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về học không giám sát (unsupervised learning) là KHÔNG đúng?",
+        "correct": "It requires labeled data for training.\n\n→ Học không giám sát không yêu cầu dữ liệu có nhãn; nó tự tìm mẫu hoặc nhóm trong dữ liệu chưa có nhãn định sẵn.",
+        "incorrect": [
+          "❌ A. It can be used for clustering tasks.\n→ Sai. Phát biểu này đúng — phân cụm (clustering) là ứng dụng phổ biến nhất của unsupervised learning.",
+          "❌ B. It helps discover hidden patterns in data.\n→ Sai. Phát biểu này đúng — mục tiêu cốt lõi của học không giám sát là khám phá cấu trúc/mẫu ẩn.",
+          "❌ D. It can be used for dimensionality reduction.\n→ Sai. Phát biểu này đúng — giảm chiều dữ liệu (như PCA) cũng là tác vụ tiêu biểu của unsupervised learning."
+        ],
+        "tips": "Các tác vụ của Unsupervised learning: Clustering, Dimensionality Reduction, Anomaly Detection, Hidden Patterns — KHÔNG cần nhãn."
+      },
+      "type": "single"
+    },
+    {
+      "number": 11,
+      "status": "Skipped",
+      "stem": "A data scientist at an e-commerce company wants to group customers based on their purchasing behavior without any prior labels. Which machine learning approach should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "C",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "D",
+          "text": "Semi-supervised learning"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Nhà khoa học dữ liệu tại công ty thương mại điện tử muốn nhóm khách hàng theo hành vi mua sắm mà không có nhãn trước đó. Nên dùng phương pháp nào?",
+        "correct": "Unsupervised learning\n\n→ Đây là bài toán phân cụm (clustering) trên dữ liệu không có nhãn, phù hợp nhất với học không giám sát để tự tìm các nhóm tự nhiên.",
+        "incorrect": [
+          "❌ A. Supervised learning\n→ Sai. Học có giám sát cần dữ liệu đã gán nhãn trước khi huấn luyện.",
+          "❌ C. Reinforcement learning\n→ Sai. Học tăng cường dùng phản hồi thưởng/phạt theo hành động của tác tử, không dùng cho phân cụm khách hàng tĩnh.",
+          "❌ D. Semi-supervised learning\n→ Sai. Học bán giám sát vẫn cần một phần dữ liệu có nhãn kết hợp với dữ liệu không nhãn."
+        ],
+        "tips": "Từ khóa \"group customers\" (phân nhóm) + \"without any prior labels\" (không nhãn) → Unsupervised learning (clustering)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 12,
+      "status": "Skipped",
+      "stem": "In reinforcement learning, which of the following is always true about the agent's environment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It must be fully observable at all times."
+        },
+        {
+          "key": "B",
+          "text": "It never changes during training."
+        },
+        {
+          "key": "C",
+          "text": "It provides labeled data for every action."
+        },
+        {
+          "key": "D",
+          "text": "It gives rewards or penalties based on the agent's actions."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Trong học tăng cường (reinforcement learning), điều nào sau đây luôn đúng về môi trường (environment) của tác tử (agent)?",
+        "correct": "It gives rewards or penalties based on the agent's actions.\n\n→ Điểm nhất quán cốt lõi trong RL là môi trường luôn phản hồi bằng phần thưởng (rewards) hoặc hình phạt (penalties) dựa trên hành động của tác tử.",
+        "incorrect": [
+          "❌ A. It must be fully observable at all times.\n→ Sai. Nhiều môi trường RL chỉ quan sát được một phần (partially observable).",
+          "❌ B. It never changes during training.\n→ Sai. Môi trường thực tế thường động (dynamic) và có thể thay đổi liên tục trong quá trình huấn luyện.",
+          "❌ C. It provides labeled data for every action.\n→ Sai. RL không dùng nhãn đúng/sai sẵn cho từng hành động như supervised learning mà dùng tín hiệu thưởng/phạt."
+        ],
+        "tips": "Nhắc đến Reinforcement Learning → luôn nhớ vòng lặp: Agent → Action → Environment → State + Reward/Penalty."
+      },
+      "type": "single"
+    },
+    {
+      "number": 13,
+      "status": "Skipped",
+      "stem": "An AWS engineer is building a recommendation system that learns from user clicks and adapts its suggestions over time. Which learning paradigm is most appropriate for this task?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "C",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "D",
+          "text": "Batch learning"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Kỹ sư AWS xây dựng hệ thống gợi ý tự học từ lượt nhấp của người dùng và thích ứng đề xuất theo thời gian. Mô hình học nào phù hợp nhất?",
+        "correct": "Reinforcement learning\n\n→ Hệ thống thích nghi liên tục dựa trên phản hồi người dùng (lượt nhấp được coi như phần thưởng) để cải thiện gợi ý theo thời gian là đặc trưng của học tăng cường.",
+        "incorrect": [
+          "❌ A. Supervised learning\n→ Sai. Học có giám sát thường học từ dữ liệu tĩnh đã gán nhãn thay vì tối ưu hóa qua vòng phản hồi tương tác liên tục.",
+          "❌ B. Unsupervised learning\n→ Sai. Học không giám sát chỉ tìm cụm/mẫu ẩn mà không có cơ chế tối ưu theo phản hồi thưởng/phạt.",
+          "❌ D. Batch learning\n→ Sai. Học theo lô (batch learning) huấn luyện định kỳ trên dữ liệu thu thập sẵn, không thích ứng ngay theo tương tác thời gian thực."
+        ],
+        "tips": "Từ khóa \"learns from user feedback/clicks\" + \"adapts over time\" → Reinforcement learning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 14,
+      "status": "Skipped",
+      "stem": "An AWS developer is tasked with building a system that automatically groups incoming IoT device data into clusters based on similarity, even though no labels are provided. Which machine learning approach should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Supervised learning"
+        },
+        {
+          "key": "B",
+          "text": "Reinforcement learning"
+        },
+        {
+          "key": "C",
+          "text": "Unsupervised learning"
+        },
+        {
+          "key": "D",
+          "text": "Transfer learning"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Nhà phát triển AWS cần xây dựng hệ thống tự động gom nhóm dữ liệu thiết bị IoT thành các cụm theo độ tương đồng khi không có nhãn. Nên chọn phương pháp nào?",
+        "correct": "Unsupervised learning\n\n→ Dữ liệu không có nhãn và mục tiêu là gom nhóm/phân cụm (clustering) dựa trên sự tương đồng chính là bài toán cốt lõi của học không giám sát.",
+        "incorrect": [
+          "❌ A. Supervised learning\n→ Sai. Học có giám sát yêu cầu dữ liệu phải có nhãn trước khi huấn luyện.",
+          "❌ B. Reinforcement learning\n→ Sai. Học tăng cường tối ưu hóa chuỗi hành động theo thưởng/phạt, không dùng để phân cụm dữ liệu IoT không nhãn.",
+          "❌ D. Transfer learning\n→ Sai. Học chuyển giao là kỹ thuật tái sử dụng mô hình đã huấn luyện sẵn, không phải phương pháp học không cần nhãn để phân cụm."
+        ],
+        "tips": "Từ khóa \"clusters\", \"similarity\", \"no labels provided\" → Unsupervised learning."
+      },
+      "type": "single"
+    },
+    {
+      "number": 15,
+      "status": "Skipped",
+      "stem": "What is the primary purpose of a validation dataset in the context of training a machine learning model on AWS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To store the final trained model."
+        },
+        {
+          "key": "B",
+          "text": "To train the model on new data."
+        },
+        {
+          "key": "C",
+          "text": "To assess model performance during training."
+        },
+        {
+          "key": "D",
+          "text": "To deploy the model for inference."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Mục đích chính của tập dữ liệu xác thực (validation dataset) trong quá trình huấn luyện mô hình ML trên AWS là gì?",
+        "correct": "To assess model performance during training.\n\n→ Tập validation dùng để đánh giá hiệu năng mô hình trong lúc huấn luyện và tinh chỉnh siêu tham số (hyperparameters), giúp ngăn ngừa overfitting.",
+        "incorrect": [
+          "❌ A. To store the final trained model.\n→ Sai. Mô hình sau huấn luyện thường được lưu trữ trên kho đối tượng như Amazon S3, không phải tập validation.",
+          "❌ B. To train the model on new data.\n→ Sai. Nhiệm vụ huấn luyện trực tiếp là của tập training dataset.",
+          "❌ D. To deploy the model for inference.\n→ Sai. Validation dataset là dữ liệu đánh giá, không phải công cụ hay bước triển khai endpoint suy luận."
+        ],
+        "tips": "Validation dataset = đánh giá TRONG khi train + tinh chỉnh hyperparameters + chống overfitting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 16,
+      "status": "Skipped",
+      "stem": "Which statement best describes the inference phase in AWS machine learning workflows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is the process of splitting data into training and test sets."
+        },
+        {
+          "key": "B",
+          "text": "It is when the trained model is used to predict outcomes for new data."
+        },
+        {
+          "key": "C",
+          "text": "It is the process of tuning hyperparameters during model training."
+        },
+        {
+          "key": "D",
+          "text": "It is the evaluation of model accuracy on the training dataset."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào mô tả đúng nhất giai đoạn suy luận (inference) trong quy trình học máy trên AWS?",
+        "correct": "It is when the trained model is used to predict outcomes for new data.\n\n→ Inference là giai đoạn sử dụng mô hình đã huấn luyện để đưa ra dự đoán trên dữ liệu mới chưa từng thấy (unseen data).",
+        "incorrect": [
+          "❌ A. It is the process of splitting data into training and test sets.\n→ Sai. Đây là bước chuẩn bị dữ liệu (data preparation/splitting), diễn ra trước khi huấn luyện.",
+          "❌ C. It is the process of tuning hyperparameters during model training.\n→ Sai. Tinh chỉnh siêu tham số thuộc giai đoạn huấn luyện và xác thực mô hình.",
+          "❌ D. It is the evaluation of model accuracy on the training dataset.\n→ Sai. Đánh giá độ chính xác thuộc giai đoạn validation/evaluation, không phải suy luận thực tế."
+        ],
+        "tips": "Inference = dùng \"trained model\" dự đoán trên \"new/unseen data\" (ví dụ: real-time hoặc batch inference)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 17,
+      "status": "Skipped",
+      "stem": "During a project on AWS, Priya notices her model performs well on the training set, but poorly on the validation set. What does this likely indicate about her model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model is underfitting the data."
+        },
+        {
+          "key": "B",
+          "text": "The validation set is too small."
+        },
+        {
+          "key": "C",
+          "text": "The model needs more training epochs."
+        },
+        {
+          "key": "D",
+          "text": "The model is overfitting the training data."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Nhận diện hiện tượng mô hình đạt kết quả tốt trên tập training nhưng kém trên tập validation.",
+        "correct": "The model is overfitting the training data.\n\n→ Hiệu suất cao trên tập huấn luyện nhưng thấp trên tập kiểm định là dấu hiệu điển hình của overfitting: mô hình học quá sát dữ liệu training (kể cả nhiễu) và không tổng quát hóa tốt sang dữ liệu mới.",
+        "incorrect": [
+          "❌ A. The model is underfitting the data.\n→ Sai. Underfitting khiến mô hình kém trên cả tập training lẫn tập validation.",
+          "❌ B. The validation set is too small.\n→ Sai. Kích thước tập validation nhỏ không phải là nguyên nhân chính gây ra chênh lệch rõ rệt giữa độ chính xác training và validation theo mô tả này.",
+          "❌ C. The model needs more training epochs.\n→ Sai. Huấn luyện thêm epoch khi mô hình đã tốt trên tập training thường làm overfitting nặng hơn."
+        ],
+        "tips": "Từ khóa: well on training + poorly on validation → overfitting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 18,
+      "status": "Skipped",
+      "stem": "In AWS machine learning terminology, what is the main role of a test dataset?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To evaluate the final model on unseen data."
+        },
+        {
+          "key": "B",
+          "text": "To adjust model hyperparameters."
+        },
+        {
+          "key": "C",
+          "text": "To train the model parameters."
+        },
+        {
+          "key": "D",
+          "text": "To store model predictions for future use."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định vai trò chính của tập dữ liệu kiểm thử (test dataset) trong machine learning trên AWS.",
+        "correct": "To evaluate the final model on unseen data.\n\n→ Tập test được dùng sau khi hoàn tất huấn luyện và kiểm định để đánh giá khách quan hiệu suất của mô hình cuối cùng trên dữ liệu hoàn toàn chưa từng thấy.",
+        "incorrect": [
+          "❌ B. To adjust model hyperparameters.\n→ Sai. Việc tinh chỉnh hyperparameter sử dụng tập validation, không dùng tập test.",
+          "❌ C. To train the model parameters.\n→ Sai. Việc học tham số mô hình là vai trò của tập training.",
+          "❌ D. To store model predictions for future use.\n→ Sai. Tập test chứa dữ liệu đầu vào (và nhãn thực tế) để đánh giá mô hình, không phải nơi lưu trữ dự đoán."
+        ],
+        "tips": "Train → học tham số; Validation → tinh chỉnh hyperparameter; Test → đánh giá cuối cùng trên unseen data."
+      },
+      "type": "single"
+    },
+    {
+      "number": 19,
+      "status": "Skipped",
+      "stem": "On Amazon SageMaker, Alex deploys a model and receives unexpected results from new customer data. What is the most likely reason if the model performed well during validation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model was not trained long enough."
+        },
+        {
+          "key": "B",
+          "text": "The validation dataset was too large."
+        },
+        {
+          "key": "C",
+          "text": "The new data has a different distribution from training data."
+        },
+        {
+          "key": "D",
+          "text": "The model was not saved correctly after training."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm nguyên nhân khiến mô hình đã kiểm định tốt trên Amazon SageMaker nhưng cho kết quả bất thường trên dữ liệu khách hàng mới.",
+        "correct": "The new data has a different distribution from training data.\n\n→ Nếu mô hình hoạt động tốt khi validation nhưng kém trên dữ liệu thực tế mới, nguyên nhân khả năng cao nhất là dữ liệu mới bị lệch phân phối (distribution shift / data drift) so với dữ liệu training và validation.",
+        "incorrect": [
+          "❌ A. The model was not trained long enough.\n→ Sai. Nếu huấn luyện chưa đủ lâu (underfitting), mô hình đã cho kết quả kém ngay từ giai đoạn validation.",
+          "❌ B. The validation dataset was too large.\n→ Sai. Tập validation lớn thường giúp đánh giá đáng tin cậy hơn chứ không gây ra kết quả bất thường trên dữ liệu mới.",
+          "❌ D. The model was not saved correctly after training.\n→ Sai. Nếu lưu mô hình lỗi thì thường xảy ra lỗi tải/triển khai endpoint chứ không chỉ cho kết quả dự đoán lệch."
+        ],
+        "tips": "Validation tốt + production/new data bất thường → nghi ngờ distribution shift (data drift)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 20,
+      "status": "Skipped",
+      "stem": "Which term describes the process of using a trained machine learning model to generate predictions on new, unseen data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Training"
+        },
+        {
+          "key": "B",
+          "text": "Validation"
+        },
+        {
+          "key": "C",
+          "text": "Inference"
+        },
+        {
+          "key": "D",
+          "text": "Tuning"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Xác định thuật ngữ mô tả quá trình dùng mô hình đã huấn luyện để tạo dự đoán trên dữ liệu mới.",
+        "correct": "Inference\n\n→ Inference (suy luận) là bước áp dụng mô hình đã được huấn luyện lên dữ liệu mới, chưa từng thấy để đưa ra dự đoán.",
+        "incorrect": [
+          "❌ A. Training\n→ Sai. Training là quá trình mô hình học các mẫu từ dữ liệu huấn luyện.",
+          "❌ B. Validation\n→ Sai. Validation là bước đánh giá hiệu suất mô hình trong quá trình phát triển và lựa chọn mô hình.",
+          "❌ D. Tuning\n→ Sai. Tuning là quá trình tối ưu hóa các hyperparameter của mô hình."
+        ],
+        "tips": "Generate predictions on new, unseen data → Inference."
+      },
+      "type": "single"
+    },
+    {
+      "number": 21,
+      "status": "Skipped",
+      "stem": "What is the primary reason overfitting is a problem in machine learning models on AWS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It reduces the model's ability to generalize to new data."
+        },
+        {
+          "key": "B",
+          "text": "It always increases the speed of model training."
+        },
+        {
+          "key": "C",
+          "text": "It ensures the model is simple and interpretable."
+        },
+        {
+          "key": "D",
+          "text": "It prevents the model from learning any patterns at all."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Giải thích lý do chính khiến overfitting là vấn đề nghiêm trọng đối với mô hình machine learning.",
+        "correct": "It reduces the model's ability to generalize to new data.\n\n→ Overfitting khiến mô hình ghi nhớ quá kỹ dữ liệu training (bao gồm nhiễu) nên hoạt động kém trên dữ liệu mới, làm giảm khả năng tổng quát hóa và giá trị thực tế của mô hình.",
+        "incorrect": [
+          "❌ B. It always increases the speed of model training.\n→ Sai. Overfitting không giúp tăng tốc huấn luyện và thường liên quan đến mô hình phức tạp hoặc huấn luyện quá lâu.",
+          "❌ C. It ensures the model is simple and interpretable.\n→ Sai. Ngược lại, overfitting thường xảy ra khi mô hình quá phức tạp.",
+          "❌ D. It prevents the model from learning any patterns at all.\n→ Sai. Không học được mẫu dữ liệu là biểu hiện của underfitting, không phải overfitting."
+        ],
+        "tips": "Overfitting = nhớ máy móc tập train → mất khả năng generalize sang unseen data."
+      },
+      "type": "single"
+    },
+    {
+      "number": 22,
+      "status": "Skipped",
+      "stem": "Which statement about underfitting in AWS machine learning models is NOT correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Underfitting can result from using too few features."
+        },
+        {
+          "key": "B",
+          "text": "Underfitting leads to poor performance on both training and test data."
+        },
+        {
+          "key": "C",
+          "text": "Underfitting can be addressed by increasing model complexity."
+        },
+        {
+          "key": "D",
+          "text": "Underfitting occurs when a model is too complex for the data."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu KHÔNG đúng về hiện tượng underfitting trong machine learning trên AWS.",
+        "correct": "Underfitting occurs when a model is too complex for the data.\n\n→ Đây là phát biểu sai (đáp án đúng của câu hỏi NOT). Thực tế, underfitting xảy ra khi mô hình quá đơn giản để nắm bắt các mẫu tiềm ẩn trong dữ liệu; mô hình quá phức tạp dẫn đến overfitting.",
+        "incorrect": [
+          "❌ A. Underfitting can result from using too few features.\n→ Sai. Phát biểu này đúng: dùng quá ít đặc trưng khiến mô hình thiếu thông tin và dễ bị underfitting.",
+          "❌ B. Underfitting leads to poor performance on both training and test data.\n→ Sai. Phát biểu này đúng: mô hình underfitting không học tốt nên kém trên cả tập training lẫn test.",
+          "❌ C. Underfitting can be addressed by increasing model complexity.\n→ Sai. Phát biểu này đúng: tăng độ phức tạp mô hình là một cách khắc phục underfitting."
+        ],
+        "tips": "Chú ý từ NOT: too simple = underfitting, too complex = overfitting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 23,
+      "status": "Skipped",
+      "stem": "An AWS data scientist trains a neural network that performs well on training data, but poorly on validation data. What does this indicate about the model's generalization ability?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model is underfitting the data."
+        },
+        {
+          "key": "B",
+          "text": "The model is well regularized and generalizes perfectly."
+        },
+        {
+          "key": "C",
+          "text": "The model is overfitting and has poor generalization."
+        },
+        {
+          "key": "D",
+          "text": "The model is balanced and generalizes well to new data."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Đánh giá khả năng tổng quát hóa của mạng nơ-ron có kết quả tốt trên training nhưng kém trên validation.",
+        "correct": "The model is overfitting and has poor generalization.\n\n→ Kết quả cao trên tập training nhưng thấp trên tập validation cho thấy mô hình đang bị overfitting và khả năng tổng quát hóa sang dữ liệu mới rất kém.",
+        "incorrect": [
+          "❌ A. The model is underfitting the data.\n→ Sai. Underfitting gây ra hiệu suất kém ngay trên chính tập training.",
+          "❌ B. The model is well regularized and generalizes perfectly.\n→ Sai. Nếu regularization tốt và tổng quát hóa tốt thì hiệu suất trên validation phải tương đương với training.",
+          "❌ D. The model is balanced and generalizes well to new data.\n→ Sai. Hiệu suất kém trên validation chứng tỏ mô hình không cân bằng và không tổng quát hóa tốt."
+        ],
+        "tips": "Training cao + validation thấp = overfitting = poor generalization."
+      },
+      "type": "single"
+    },
+    {
+      "number": 24,
+      "status": "Skipped",
+      "stem": "Which of the following best describes generalization in the context of AWS machine learning, even if the model's training accuracy is lower than expected?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Generalization means the model fits the training data perfectly."
+        },
+        {
+          "key": "B",
+          "text": "Generalization means the model performs well on new, unseen data."
+        },
+        {
+          "key": "C",
+          "text": "Generalization means the model is always simple."
+        },
+        {
+          "key": "D",
+          "text": "Generalization is only important for large datasets."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Định nghĩa đúng nhất về khả năng tổng quát hóa (generalization) trong machine learning trên AWS.",
+        "correct": "Generalization means the model performs well on new, unseen data.\n\n→ Generalization phản ánh mức độ hoạt động tốt của mô hình trên dữ liệu mới chưa từng thấy. Ngay cả khi độ chính xác training không quá cao, mô hình vẫn tổng quát hóa tốt nếu tránh được overfitting.",
+        "incorrect": [
+          "❌ A. Generalization means the model fits the training data perfectly.\n→ Sai. Khớp hoàn hảo với tập training thường dẫn đến overfitting và giảm khả năng tổng quát hóa.",
+          "❌ C. Generalization means the model is always simple.\n→ Sai. Generalization nói về hiệu suất trên dữ liệu mới, không đồng nghĩa mô hình luôn phải đơn giản.",
+          "❌ D. Generalization is only important for large datasets.\n→ Sai. Khả năng tổng quát hóa quan trọng với mọi kích thước tập dữ liệu, nhất là tập dữ liệu nhỏ (dễ bị overfit)."
+        ],
+        "tips": "Generalization = perform well on new, unseen data."
+      },
+      "type": "single"
+    },
+    {
+      "number": 25,
+      "status": "Skipped",
+      "stem": "Maria is using Amazon SageMaker and notices her model's validation loss is much higher than its training loss after several epochs. What is the most likely issue she is facing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her model is underfitting the training data."
+        },
+        {
+          "key": "B",
+          "text": "Her model is overfitting the training data."
+        },
+        {
+          "key": "C",
+          "text": "Her model is perfectly balanced between bias and variance."
+        },
+        {
+          "key": "D",
+          "text": "Her model is not learning any patterns from the data."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Chẩn đoán vấn đề khi validation loss cao hơn rất nhiều so với training loss sau vài epoch trên Amazon SageMaker.",
+        "correct": "Her model is overfitting the training data.\n\n→ Training loss thấp nhưng validation loss cao hơn đáng kể là dấu hiệu rõ rệt của overfitting: mô hình ngày càng khớp chặt dữ liệu training nhưng mất khả năng tổng quát hóa sang dữ liệu mới.",
+        "incorrect": [
+          "❌ A. Her model is underfitting the training data.\n→ Sai. Underfitting khiến cả training loss lẫn validation loss đều ở mức cao.",
+          "❌ C. Her model is perfectly balanced between bias and variance.\n→ Sai. Nếu cân bằng bias-variance tốt thì training loss và validation loss sẽ gần nhau và đều thấp.",
+          "❌ D. Her model is not learning any patterns from the data.\n→ Sai. Training loss thấp chứng tỏ mô hình đã học dữ liệu training (thậm chí học quá mức)."
+        ],
+        "tips": "Validation loss >> training loss → overfitting."
+      },
+      "type": "single"
+    },
+    {
+      "number": 26,
+      "status": "Skipped",
+      "stem": "What is the main purpose of an Amazon SageMaker endpoint?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To provide real-time predictions from a deployed model."
+        },
+        {
+          "key": "B",
+          "text": "To store raw training data."
+        },
+        {
+          "key": "C",
+          "text": "To manage IAM user permissions."
+        },
+        {
+          "key": "D",
+          "text": "To schedule training jobs automatically."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định mục đích chính của Amazon SageMaker endpoint.",
+        "correct": "To provide real-time predictions from a deployed model.\n\n→ Amazon SageMaker endpoint được dùng để triển khai mô hình đã huấn luyện cho suy luận thời gian thực (real-time inference), cho phép ứng dụng gửi yêu cầu và nhận dự đoán qua API.",
+        "incorrect": [
+          "❌ B. To store raw training data.\n→ Sai. Dữ liệu huấn luyện thô thường được lưu trữ trên Amazon S3.",
+          "❌ C. To manage IAM user permissions.\n→ Sai. Quản lý quyền người dùng và vai trò là chức năng của AWS IAM.",
+          "❌ D. To schedule training jobs automatically.\n→ Sai. Endpoint phục vụ inference, không dùng để lập lịch training job."
+        ],
+        "tips": "SageMaker endpoint = real-time inference/predictions qua API."
+      },
+      "type": "single"
+    },
+    {
+      "number": 27,
+      "status": "Skipped",
+      "stem": "Which statement about Amazon SageMaker notebooks is NOT accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They allow interactive development and testing of machine learning code."
+        },
+        {
+          "key": "B",
+          "text": "They can access data stored in Amazon S3."
+        },
+        {
+          "key": "C",
+          "text": "They require users to manually install Jupyter before use."
+        },
+        {
+          "key": "D",
+          "text": "They can be stopped and started as needed to save costs."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu KHÔNG chính xác về Amazon SageMaker notebook instances.",
+        "correct": "They require users to manually install Jupyter before use.\n\n→ Đây là phát biểu sai (đáp án đúng của câu hỏi NOT). Amazon SageMaker cung cấp môi trường Jupyter được quản lý sẵn, người dùng không cần tự cài đặt Jupyter thủ công.",
+        "incorrect": [
+          "❌ A. They allow interactive development and testing of machine learning code.\n→ Sai. Phát biểu này đúng: notebook hỗ trợ lập trình và thử nghiệm ML tương tác.",
+          "❌ B. They can access data stored in Amazon S3.\n→ Sai. Phát biểu này đúng: notebook có thể truy cập dữ liệu trong Amazon S3 thông qua IAM role được gán.",
+          "❌ D. They can be stopped and started as needed to save costs.\n→ Sai. Phát biểu này đúng: bạn có thể dừng và khởi động lại notebook instance khi cần để tiết kiệm chi phí."
+        ],
+        "tips": "SageMaker notebooks là dịch vụ managed → Jupyter đã được cài đặt sẵn."
+      },
+      "type": "single"
+    },
+    {
+      "number": 28,
+      "status": "Skipped",
+      "stem": "If you want to retrain a model with new data in Amazon SageMaker, which resource must you always create again?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A new endpoint."
+        },
+        {
+          "key": "B",
+          "text": "A new training job."
+        },
+        {
+          "key": "C",
+          "text": "A new IAM role."
+        },
+        {
+          "key": "D",
+          "text": "A new Amazon S3 bucket."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Xác định tài nguyên luôn bắt buộc phải tạo mới khi huấn luyện lại mô hình với dữ liệu mới trong Amazon SageMaker.",
+        "correct": "A new training job.\n\n→ Mỗi lần muốn huấn luyện lại mô hình trên dữ liệu mới trong SageMaker, bạn luôn phải chạy một training job mới. Các tài nguyên khác như endpoint, IAM role hay S3 bucket có thể tái sử dụng hoặc cập nhật.",
+        "incorrect": [
+          "❌ A. A new endpoint.\n→ Sai. Bạn có thể cập nhật endpoint hiện có bằng model artifact mới mà không bắt buộc tạo endpoint mới.",
+          "❌ C. A new IAM role.\n→ Sai. IAM role hiện có có thể được tái sử dụng cho các lần huấn luyện sau.",
+          "❌ D. A new Amazon S3 bucket.\n→ Sai. Bạn có thể lưu dữ liệu mới và model artifact trong cùng S3 bucket hiện có."
+        ],
+        "tips": "Retrain model in SageMaker → luôn tạo training job mới."
+      },
+      "type": "single"
+    },
+    {
+      "number": 29,
+      "status": "Skipped",
+      "stem": "Maria is deploying a machine learning model for batch predictions using Amazon SageMaker. Which SageMaker feature should she use to process a large dataset at once?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Notebook instances."
+        },
+        {
+          "key": "B",
+          "text": "Endpoints."
+        },
+        {
+          "key": "C",
+          "text": "Ground Truth labeling jobs."
+        },
+        {
+          "key": "D",
+          "text": "Batch transform jobs."
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Chọn tính năng của Amazon SageMaker để thực hiện dự đoán theo lô (batch predictions) trên tập dữ liệu lớn.",
+        "correct": "Batch transform jobs.\n\n→ SageMaker Batch Transform được thiết kế chuyên biệt để xử lý dự đoán hàng loạt cho các tập dữ liệu lớn mà không cần duy trì một endpoint thời gian thực chạy liên tục.",
+        "incorrect": [
+          "❌ A. Notebook instances.\n→ Sai. Notebook instances dùng để khám phá dữ liệu, viết mã và thử nghiệm, không tối ưu cho batch inference quy mô lớn.",
+          "❌ B. Endpoints.\n→ Sai. Endpoints dùng cho suy luận thời gian thực (real-time inference), không phù hợp nhất để chạy batch toàn bộ tập dữ liệu lớn cùng lúc.",
+          "❌ C. Ground Truth labeling jobs.\n→ Sai. SageMaker Ground Truth dùng để gán nhãn dữ liệu, không phải để dự đoán."
+        ],
+        "tips": "Batch predictions / process large dataset at once → Batch Transform."
+      },
+      "type": "single"
+    },
+    {
+      "number": 30,
+      "status": "Skipped",
+      "stem": "A data scientist named Lee wants to automate hyperparameter tuning for a deep learning model in Amazon SageMaker. Which SageMaker capability should Lee use to efficiently search for the best parameters?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Processing jobs."
+        },
+        {
+          "key": "B",
+          "text": "Hyperparameter tuning jobs."
+        },
+        {
+          "key": "C",
+          "text": "Model Registry."
+        },
+        {
+          "key": "D",
+          "text": "Notebook instances."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Chọn tính năng Amazon SageMaker giúp tự động tìm kiếm bộ hyperparameter tối ưu cho mô hình deep learning.",
+        "correct": "Hyperparameter tuning jobs.\n\n→ SageMaker hyperparameter tuning jobs (Automatic Model Tuning) tự động chạy và tìm kiếm tổ hợp siêu tham số tối ưu để đạt hiệu suất mô hình tốt nhất.",
+        "incorrect": [
+          "❌ A. Processing jobs.\n→ Sai. Processing jobs dùng cho tiền xử lý dữ liệu, hậu xử lý và đánh giá mô hình.",
+          "❌ C. Model Registry.\n→ Sai. Model Registry dùng để quản lý phiên bản, siêu dữ liệu và trạng thái phê duyệt của mô hình.",
+          "❌ D. Notebook instances.\n→ Sai. Notebook instances là môi trường phát triển tương tác, không tự động hóa quá trình dò tìm hyperparameter."
+        ],
+        "tips": "Automate hyperparameter tuning → Hyperparameter tuning jobs."
+      },
+      "type": "single"
+    },
+    {
+      "number": 31,
+      "status": "Skipped",
+      "stem": "What is the primary function of an Amazon SageMaker training job?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To train a machine learning model using specified data and algorithms."
+        },
+        {
+          "key": "B",
+          "text": "To deploy a trained model for real-time inference."
+        },
+        {
+          "key": "C",
+          "text": "To store large datasets for future analysis."
+        },
+        {
+          "key": "D",
+          "text": "To monitor the performance of deployed endpoints."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định chức năng chính của Amazon SageMaker training job.",
+        "correct": "To train a machine learning model using specified data and algorithms.\n\n→ Training job quản lý hạ tầng huấn luyện, chạy mã và thuật toán trên dữ liệu đầu vào được chỉ định, sau đó xuất ra model artifact đã huấn luyện.",
+        "incorrect": [
+          "❌ B. To deploy a trained model for real-time inference.\n→ Sai. Đây là chức năng của SageMaker endpoint.",
+          "❌ C. To store large datasets for future analysis.\n→ Sai. Việc lưu trữ tập dữ liệu lớn là vai trò của Amazon S3.",
+          "❌ D. To monitor the performance of deployed endpoints.\n→ Sai. Theo dõi mô hình/endpoint đã triển khai là chức năng của SageMaker Model Monitor (và CloudWatch)."
+        ],
+        "tips": "Training job = huấn luyện mô hình từ dữ liệu + thuật toán → tạo model artifact."
+      },
+      "type": "single"
+    },
+    {
+      "number": 32,
+      "status": "Skipped",
+      "stem": "Which of the following is NOT automatically created when you launch a new Amazon SageMaker notebook instance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An EC2 instance."
+        },
+        {
+          "key": "B",
+          "text": "An IAM role, if specified."
+        },
+        {
+          "key": "C",
+          "text": "A training job."
+        },
+        {
+          "key": "D",
+          "text": "A file system volume for notebooks."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Xác định thành phần KHÔNG được tự động tạo khi khởi chạy một Amazon SageMaker notebook instance mới.",
+        "correct": "A training job.\n\n→ Đây là đáp án đúng của câu hỏi NOT. Khi khởi chạy notebook instance, SageMaker không tự động tạo training job; người dùng phải chủ động khởi tạo training job riêng biệt.",
+        "incorrect": [
+          "❌ A. An EC2 instance.\n→ Sai. SageMaker tự động cấp phát một EC2 instance để chạy notebook instance.",
+          "❌ B. An IAM role, if specified.\n→ Sai. Khi thiết lập notebook instance, bạn có thể tạo mới hoặc gán IAM role đi kèm.",
+          "❌ D. A file system volume for notebooks.\n→ Sai. Một volume lưu trữ (EBS) được tự động gắn để lưu file notebook và dữ liệu làm việc."
+        ],
+        "tips": "Notebook instance tự tạo hạ tầng chạy notebook (EC2 + volume + IAM role nếu chọn), KHÔNG tự chạy training job."
+      },
+      "type": "single"
+    },
+    {
+      "number": 33,
+      "status": "Skipped",
+      "stem": "Priya wants to deploy her trained machine learning model for real-time predictions and needs a fully managed HTTPS endpoint. Which SageMaker feature should she use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SageMaker Batch Transform"
+        },
+        {
+          "key": "B",
+          "text": "SageMaker Processing Jobs"
+        },
+        {
+          "key": "C",
+          "text": "SageMaker Experiments"
+        },
+        {
+          "key": "D",
+          "text": "SageMaker Endpoint"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Priya muốn triển khai mô hình ML đã huấn luyện để dự đoán theo thời gian thực (real-time predictions) thông qua HTTPS endpoint được quản lý hoàn toàn trên SageMaker.",
+        "correct": "SageMaker Endpoint\n\n→ SageMaker Endpoints cung cấp HTTPS endpoint được quản lý hoàn toàn cho suy luận thời gian thực (real-time inference), giúp triển khai mô hình và trả về dự đoán với độ trễ thấp.",
+        "incorrect": [
+          "❌ A. SageMaker Batch Transform\n→ Sai. Dùng để suy luận theo lô (batch inference) trên tập dữ liệu lớn ngoại tuyến, không cung cấp HTTPS endpoint thời gian thực.",
+          "❌ B. SageMaker Processing Jobs\n→ Sai. Dùng cho tiền xử lý dữ liệu, hậu xử lý và đánh giá mô hình, không dùng để phục vụ dự đoán thời gian thực.",
+          "❌ C. SageMaker Experiments\n→ Sai. Dùng để tổ chức, theo dõi và so sánh các lần chạy huấn luyện mô hình (ML experiments), không dùng để triển khai endpoint."
+        ],
+        "tips": "Từ khóa: real-time predictions + fully managed HTTPS endpoint → SageMaker Endpoint; dự đoán hàng loạt dữ liệu lớn ngoại tuyến → Batch Transform."
+      },
+      "type": "single"
+    },
+    {
+      "number": 34,
+      "status": "Skipped",
+      "stem": "Which AWS service provides pre-trained models for image and video analysis tasks, such as object detection and facial recognition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Lex"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định dịch vụ AI huấn luyện sẵn của AWS dùng để phân tích hình ảnh và video như phát hiện đối tượng và nhận diện khuôn mặt.",
+        "correct": "Amazon Rekognition\n\n→ Amazon Rekognition là dịch vụ AI huấn luyện sẵn của AWS cho phân tích hình ảnh và video, bao gồm phát hiện đối tượng và nhận diện khuôn mặt mà không cần tự xây dựng hay huấn luyện mô hình.",
+        "incorrect": [
+          "❌ B. Amazon Lex\n→ Sai. Dùng để xây dựng chatbot/giao diện hội thoại bằng giọng nói và văn bản, không phân tích hình ảnh hay video.",
+          "❌ C. Amazon Polly\n→ Sai. Dịch vụ chuyển văn bản thành giọng nói (text-to-speech), không phải thị giác máy tính.",
+          "❌ D. Amazon Translate\n→ Sai. Dịch vụ dịch ngôn ngữ tự động bằng máy học, không xử lý hình ảnh hay video."
+        ],
+        "tips": "Từ khóa: image and video analysis, object detection, facial recognition → Amazon Rekognition."
+      },
+      "type": "single"
+    },
+    {
+      "number": 35,
+      "status": "Skipped",
+      "stem": "Which AWS pre-trained AI service would NOT be appropriate if your application needs to convert spoken audio into written text?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Transcribe"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm dịch vụ AI huấn luyện sẵn không phù hợp (đối nghịch) cho tác vụ chuyển đổi giọng nói thành văn bản (speech-to-text).",
+        "correct": "Amazon Polly\n\n→ Amazon Polly thực hiện chức năng ngược lại là chuyển văn bản thành giọng nói (text-to-speech), không phải chuyển giọng nói thành văn bản. Trong đề thi, Polly thường được đặt cạnh Transcribe để gây nhầm lẫn.",
+        "incorrect": [
+          "❌ A. Amazon Transcribe\n→ Sai. Đây chính là dịch vụ phù hợp dùng để chuyển giọng nói thành văn bản (speech-to-text).",
+          "❌ B. Amazon Comprehend\n→ Sai. Là dịch vụ NLP phân tích văn bản (sentiment, entity, key phrases); dù không phải STT, đáp án trọng tâm đối lập trực tiếp với Transcribe trong câu này là Polly.",
+          "❌ D. Amazon Translate\n→ Sai. Là dịch vụ dịch thuật giữa các ngôn ngữ; đáp án đối lập trực tiếp về tác vụ giọng nói/văn bản cần loại trừ là Polly."
+        ],
+        "tips": "Ghi nhớ cặp dễ nhầm: Amazon Transcribe = Speech-to-Text (nghe → ghi chép); Amazon Polly = Text-to-Speech (chữ → đọc thành tiếng)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 36,
+      "status": "Skipped",
+      "stem": "Which of the following AWS services is always used for extracting text and data from scanned documents, regardless of document type?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Textract"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Translate"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Polly"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Xác định dịch vụ AWS chuyên dùng để trích xuất văn bản và dữ liệu có cấu trúc từ tài liệu scan.",
+        "correct": "Amazon Textract\n\n→ Amazon Textract được thiết kế chuyên biệt để trích xuất văn bản, biểu mẫu và bảng từ tài liệu scan (PDF, ảnh tài liệu). Dù từ \"always\" hơi tuyệt đối và dễ gây hiểu nhầm, Textract vẫn là dịch vụ duy nhất phù hợp trong các lựa chọn.",
+        "incorrect": [
+          "❌ A. Amazon Rekognition\n→ Sai. Dùng để phân tích hình ảnh/video (đối tượng, khuôn mặt, kiểm duyệt nội dung), không chuyên cho trích xuất dữ liệu biểu mẫu và bảng từ tài liệu scan.",
+          "❌ C. Amazon Translate\n→ Sai. Dùng để dịch văn bản giữa các ngôn ngữ, không đọc hay trích xuất từ tài liệu scan.",
+          "❌ D. Amazon Polly\n→ Sai. Dùng để chuyển văn bản thành giọng nói, không trích xuất văn bản từ tài liệu."
+        ],
+        "tips": "Từ khóa: extract text and data from scanned documents, forms, tables → Amazon Textract."
+      },
+      "type": "single"
+    },
+    {
+      "number": 37,
+      "status": "Skipped",
+      "stem": "A developer wants to add real-time language translation to a customer support chat application using AWS services. Which pre-trained AI service should they integrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Lex"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Translate"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Polly"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Lập trình viên muốn tích hợp tính năng dịch ngôn ngữ thời gian thực vào ứng dụng chat hỗ trợ khách hàng bằng dịch vụ AI huấn luyện sẵn của AWS.",
+        "correct": "Amazon Translate\n\n→ Amazon Translate là dịch vụ dịch máy nơ-ron (neural machine translation) huấn luyện sẵn của AWS, hỗ trợ dịch ngôn ngữ nhanh và theo thời gian thực cho ứng dụng chat.",
+        "incorrect": [
+          "❌ A. Amazon Comprehend\n→ Sai. Dùng cho NLP như phân tích cảm xúc, trích xuất thực thể và chủ đề, không dịch ngôn ngữ.",
+          "❌ B. Amazon Lex\n→ Sai. Dùng để xây dựng chatbot hội thoại, không phải dịch vụ dịch ngôn ngữ chuyên biệt.",
+          "❌ D. Amazon Polly\n→ Sai. Dùng để chuyển văn bản thành giọng nói, không dùng để dịch giữa các ngôn ngữ."
+        ],
+        "tips": "Từ khóa: real-time language translation → Amazon Translate."
+      },
+      "type": "single"
+    },
+    {
+      "number": 38,
+      "status": "Skipped",
+      "stem": "A business analyst needs to quickly understand the sentiment of thousands of customer reviews stored in text files using an AWS pre-trained AI service. Which service should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Textract"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Polly"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Chuyên viên phân tích nghiệp vụ cần nhanh chóng đánh giá cảm xúc (sentiment) từ hàng nghìn đánh giá khách hàng dạng văn bản bằng dịch vụ AI huấn luyện sẵn.",
+        "correct": "Amazon Comprehend\n\n→ Amazon Comprehend là dịch vụ xử lý ngôn ngữ tự nhiên (NLP) huấn luyện sẵn của AWS, chuyên phân tích cảm xúc (tích cực, tiêu cực, trung lập), cụm từ chính và thực thể từ văn bản.",
+        "incorrect": [
+          "❌ B. Amazon Rekognition\n→ Sai. Dịch vụ phân tích hình ảnh và video, không phân tích cảm xúc từ tệp văn bản.",
+          "❌ C. Amazon Textract\n→ Sai. Dùng để trích xuất văn bản và cấu trúc từ tài liệu scan, không phân tích cảm xúc.",
+          "❌ D. Amazon Polly\n→ Sai. Chuyển văn bản thành giọng nói, không hỗ trợ phân tích nội dung văn bản."
+        ],
+        "tips": "Từ khóa: sentiment analysis, customer reviews, NLP on text → Amazon Comprehend."
+      },
+      "type": "single"
+    },
+    {
+      "number": 39,
+      "status": "Skipped",
+      "stem": "Which AWS pre-trained AI service is specifically designed to convert text into lifelike speech?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Xác định dịch vụ AI huấn luyện sẵn của AWS được thiết kế chuyên biệt để chuyển văn bản thành giọng nói tự nhiên.",
+        "correct": "Amazon Polly\n\n→ Amazon Polly chuyển văn bản thành giọng nói tự nhiên (lifelike speech) với nhiều ngôn ngữ và giọng đọc khác nhau, phù hợp cho ứng dụng giọng nói, thông báo tự động và hỗ trợ tiếp cận.",
+        "incorrect": [
+          "❌ A. Amazon Rekognition\n→ Sai. Dịch vụ phân tích hình ảnh và video.",
+          "❌ B. Amazon Comprehend\n→ Sai. Dịch vụ NLP để phân tích cảm xúc, thực thể, chủ đề từ văn bản.",
+          "❌ D. Amazon Translate\n→ Sai. Dịch vụ dịch văn bản giữa các ngôn ngữ."
+        ],
+        "tips": "Từ khóa: convert text into lifelike speech (text-to-speech) → Amazon Polly."
+      },
+      "type": "single"
+    },
+    {
+      "number": 40,
+      "status": "Skipped",
+      "stem": "Which AWS pre-trained AI service would you use if you need to extract entities and key phrases from text, but not if you only want to translate text between languages?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Translate"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Lex"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Chọn dịch vụ AI huấn luyện sẵn để trích xuất thực thể (entities) và cụm từ khóa (key phrases) từ văn bản, phân biệt với tác vụ dịch ngôn ngữ.",
+        "correct": "Amazon Comprehend\n\n→ Cả Comprehend và Translate đều xử lý văn bản, nhưng chỉ Amazon Comprehend trích xuất thực thể (entities) và cụm từ khóa (key phrases) cùng các tác vụ NLP khác.",
+        "incorrect": [
+          "❌ A. Amazon Polly\n→ Sai. Dùng để chuyển văn bản thành giọng nói, không trích xuất thông tin từ văn bản.",
+          "❌ C. Amazon Translate\n→ Sai. Chỉ dùng để dịch văn bản giữa các ngôn ngữ, không trích xuất thực thể hay cụm từ khóa.",
+          "❌ D. Amazon Lex\n→ Sai. Dùng để xây dựng giao diện hội thoại (chatbot), không phải dịch vụ trích xuất thực thể từ tài liệu văn bản."
+        ],
+        "tips": "Từ khóa: extract entities and key phrases → Amazon Comprehend; translate text between languages → Amazon Translate."
+      },
+      "type": "single"
+    },
+    {
+      "number": 41,
+      "status": "Skipped",
+      "stem": "A healthcare startup wants to automate the extraction of structured information, such as patient names and medication details, from medical documents using an AWS pre-trained AI service. Which service should they choose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Translate"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend Medical"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Startup y tế muốn tự động trích xuất thông tin có cấu trúc (tên bệnh nhân, thông tin thuốc) từ văn bản tài liệu y tế bằng dịch vụ AI huấn luyện sẵn.",
+        "correct": "Amazon Comprehend Medical\n\n→ Amazon Comprehend Medical được thiết kế chuyên biệt để trích xuất thông tin y khoa có cấu trúc (bệnh lý, thuốc, liều lượng, thông tin sức khỏe được bảo vệ) từ văn bản y tế phi cấu trúc.",
+        "incorrect": [
+          "❌ A. Amazon Polly\n→ Sai. Dịch vụ chuyển văn bản thành giọng nói.",
+          "❌ B. Amazon Rekognition\n→ Sai. Dịch vụ phân tích hình ảnh và video.",
+          "❌ C. Amazon Translate\n→ Sai. Dịch vụ dịch ngôn ngữ."
+        ],
+        "tips": "Từ khóa: extract medical info (patient names, medications, diagnoses) from unstructured medical text → Amazon Comprehend Medical."
+      },
+      "type": "single"
+    },
+    {
+      "number": 42,
+      "status": "Skipped",
+      "stem": "Which AWS service is primarily used to build, train, and deploy machine learning models at scale?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon SageMaker"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Lex"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định dịch vụ chính của AWS để xây dựng, huấn luyện và triển khai mô hình machine learning ở quy mô lớn.",
+        "correct": "Amazon SageMaker\n\n→ Amazon SageMaker là nền tảng quản lý hoàn toàn của AWS cho toàn bộ vòng đời machine learning: xây dựng, huấn luyện và triển khai mô hình ở quy mô lớn.",
+        "incorrect": [
+          "❌ B. Amazon Rekognition\n→ Sai. Dịch vụ AI huấn luyện sẵn cho hình ảnh và video, không phải nền tảng huấn luyện mô hình tổng quát.",
+          "❌ C. Amazon Polly\n→ Sai. Dịch vụ AI huấn luyện sẵn để chuyển văn bản thành giọng nói.",
+          "❌ D. Amazon Lex\n→ Sai. Dịch vụ AI huấn luyện sẵn để xây dựng chatbot."
+        ],
+        "tips": "Từ khóa: build, train, and deploy ML models at scale → Amazon SageMaker."
+      },
+      "type": "single"
+    },
+    {
+      "number": 43,
+      "status": "Skipped",
+      "stem": "Which statement about foundation models in AWS is NOT accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Foundation models can be fine-tuned for specific tasks."
+        },
+        {
+          "key": "B",
+          "text": "AWS offers access to foundation models through Amazon Bedrock."
+        },
+        {
+          "key": "C",
+          "text": "Foundation models in AWS only process text data."
+        },
+        {
+          "key": "D",
+          "text": "Foundation models are pre-trained on large datasets before deployment."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Tìm phát biểu KHÔNG chính xác về Foundation Models (FM) trên AWS.",
+        "correct": "Foundation models in AWS only process text data.\n\n→ Phát biểu này sai vì Foundation Models trên AWS không bị giới hạn ở văn bản; nhiều mô hình đa phương thức (multimodal) còn xử lý và tạo hình ảnh, âm thanh, video.",
+        "incorrect": [
+          "❌ A. Foundation models can be fine-tuned for specific tasks.\n→ Sai. Đây là phát biểu đúng — FM có thể được tinh chỉnh (fine-tuned) bằng dữ liệu riêng cho tác vụ cụ thể.",
+          "❌ B. AWS offers access to foundation models through Amazon Bedrock.\n→ Sai. Đây là phát biểu đúng — Amazon Bedrock cung cấp quyền truy cập nhiều FM qua một API thống nhất.",
+          "❌ D. Foundation models are pre-trained on large datasets before deployment.\n→ Sai. Đây là phát biểu đúng — FM được huấn luyện trước (pre-trained) trên tập dữ liệu rất lớn."
+        ],
+        "tips": "Cảnh giác từ tuyệt đối \"only\" trong các câu hỏi phủ định (NOT accurate): Foundation Models hỗ trợ đa phương thức (text, image, multimodal), không chỉ riêng text."
+      },
+      "type": "single"
+    },
+    {
+      "number": 44,
+      "status": "Skipped",
+      "stem": "A data scientist at a retail company wants to generate product descriptions automatically using AWS services. Which service should they use to access generative AI models for this purpose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Bedrock"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Translate"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Textract"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Nhà khoa học dữ liệu tại công ty bán lẻ muốn tự động tạo mô tả sản phẩm bằng các mô hình AI tạo sinh (generative AI) trên AWS.",
+        "correct": "Amazon Bedrock\n\n→ Amazon Bedrock cung cấp quyền truy cập không máy chủ (serverless) tới nhiều mô hình nền tảng (FM) phù hợp cho tác vụ sinh văn bản như viết mô tả sản phẩm.",
+        "incorrect": [
+          "❌ A. Amazon Comprehend\n→ Sai. Dùng để phân tích văn bản hiện có (cảm xúc, thực thể, chủ đề), không tạo sinh nội dung mô tả mới.",
+          "❌ C. Amazon Translate\n→ Sai. Chỉ dùng để dịch văn bản giữa các ngôn ngữ.",
+          "❌ D. Amazon Textract\n→ Sai. Dùng để trích xuất văn bản/bảng/biểu mẫu từ tài liệu scan."
+        ],
+        "tips": "Từ khóa: generate product descriptions + access generative AI models → Amazon Bedrock."
+      },
+      "type": "single"
+    },
+    {
+      "number": 45,
+      "status": "Skipped",
+      "stem": "Which AWS service would you use if you need a managed chatbot solution, but do not require generative AI capabilities?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock"
+        },
+        {
+          "key": "B",
+          "text": "Amazon SageMaker"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Lex"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Chọn dịch vụ AWS quản lý hoàn toàn để xây dựng chatbot truyền thống khi không yêu cầu khả năng generative AI.",
+        "correct": "Amazon Lex\n\n→ Amazon Lex là dịch vụ được quản lý để xây dựng giao diện hội thoại (chatbot bằng giọng nói và văn bản) dựa trên intents/slots mà không yêu cầu mô hình generative AI.",
+        "incorrect": [
+          "❌ A. Amazon Bedrock\n→ Sai. Nền tảng cung cấp Foundation Models cho generative AI, dư thừa so với yêu cầu không cần generative AI.",
+          "❌ B. Amazon SageMaker\n→ Sai. Nền tảng xây dựng, huấn luyện và triển khai mô hình ML/GenAI tùy chỉnh, không phải dịch vụ chatbot truyền thống quản lý sẵn.",
+          "❌ C. Amazon Polly\n→ Sai. Chỉ chuyển văn bản thành giọng nói, không quản lý luồng hội thoại hay hiểu ý định người dùng."
+        ],
+        "tips": "Từ khóa: managed chatbot without generative AI → Amazon Lex."
+      },
+      "type": "single"
+    },
+    {
+      "number": 46,
+      "status": "Skipped",
+      "stem": "A healthcare startup needs to extract structured data from scanned medical forms using AWS AI services. Which service should they choose for this task?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Comprehend"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Textract"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Startup y tế cần trích xuất dữ liệu có cấu trúc từ các biểu mẫu y tế đã được scan (scanned medical forms).",
+        "correct": "Amazon Textract\n\n→ Amazon Textract chuyên trích xuất văn bản, cặp khóa-giá trị và bảng từ tài liệu và biểu mẫu scan, phù hợp để số hóa biểu mẫu y tế.",
+        "incorrect": [
+          "❌ A. Amazon Rekognition\n→ Sai. Dịch vụ phân tích hình ảnh và video, không chuyên xử lý cấu trúc biểu mẫu scan.",
+          "❌ B. Amazon Comprehend\n→ Sai. Dịch vụ NLP phân tích văn bản đã được trích xuất sẵn, không đọc trực tiếp biểu mẫu scan (và ở đây không có tùy chọn Comprehend Medical).",
+          "❌ D. Amazon Translate\n→ Sai. Dịch vụ dịch ngôn ngữ giữa các văn bản."
+        ],
+        "tips": "Phân biệt: scanned forms (biểu mẫu scan) → Amazon Textract; trích xuất thực thể y khoa từ văn bản thô → Amazon Comprehend Medical."
+      },
+      "type": "single"
+    },
+    {
+      "number": 47,
+      "status": "Skipped",
+      "stem": "Which AWS service provides access to a variety of foundation models for generative AI tasks, such as text generation and image creation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Bedrock"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Rekognition"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Polly"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Comprehend"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Xác định dịch vụ AWS cung cấp quyền truy cập nhiều foundation models cho các tác vụ AI tạo sinh như sinh văn bản và tạo hình ảnh.",
+        "correct": "Amazon Bedrock\n\n→ Amazon Bedrock cho phép truy cập và sử dụng nhiều Foundation Models từ các nhà cung cấp hàng đầu cho tác vụ generative AI (văn bản, hình ảnh) qua một API duy nhất.",
+        "incorrect": [
+          "❌ B. Amazon Rekognition\n→ Sai. Phân tích hình ảnh/video có sẵn, không tạo hình ảnh hay truy cập foundation models.",
+          "❌ C. Amazon Polly\n→ Sai. Chuyển văn bản thành giọng nói, không cung cấp foundation models đa tác vụ.",
+          "❌ D. Amazon Comprehend\n→ Sai. Dịch vụ NLP phân tích văn bản, không dùng cho text/image generation bằng foundation models."
+        ],
+        "tips": "Từ khóa: variety of foundation models, single API, text generation & image creation → Amazon Bedrock."
+      },
+      "type": "single"
+    },
+    {
+      "number": 48,
+      "status": "Skipped",
+      "stem": "Which statement about AWS foundation models is always true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All AWS foundation models are trained exclusively on public datasets."
+        },
+        {
+          "key": "B",
+          "text": "AWS foundation models can support multiple generative AI tasks, such as text, image, or code generation."
+        },
+        {
+          "key": "C",
+          "text": "Every AWS foundation model is open source."
+        },
+        {
+          "key": "D",
+          "text": "AWS foundation models require manual deployment on Amazon EC2 instances."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về các foundation model (FM) trên AWS luôn đúng?",
+        "correct": "AWS foundation models can support multiple generative AI tasks, such as text, image, or code generation.\n\n→ Foundation model trên AWS (như thông qua Amazon Bedrock) được thiết kế để hỗ trợ đa dạng tác vụ AI tạo sinh như sinh văn bản, hình ảnh hoặc mã nguồn.",
+        "incorrect": [
+          "❌ A. All AWS foundation models are trained exclusively on public datasets.\n→ Sai. Nhiều foundation model được huấn luyện trên cả dữ liệu công khai lẫn dữ liệu độc quyền/được cấp phép, không chỉ riêng dữ liệu công khai.",
+          "❌ C. Every AWS foundation model is open source.\n→ Sai. Nhiều model trên AWS là model thương mại/độc quyền (ví dụ: Anthropic Claude, Amazon Nova/Titan), không phải tất cả đều mã nguồn mở.",
+          "❌ D. AWS foundation models require manual deployment on Amazon EC2 instances.\n→ Sai. Dịch vụ như Amazon Bedrock cung cấp FM theo mô hình serverless qua API mà không cần tự triển khai thủ công trên Amazon EC2."
+        ],
+        "tips": "Chú ý từ khóa \"always\": loại bỏ ngay các đáp án khẳng định tuyệt đối như \"exclusively\", \"every\" hoặc \"require manual\"."
+      },
+      "type": "single"
+    },
+    {
+      "number": 49,
+      "status": "Skipped",
+      "stem": "A marketing analyst at a media company wants to summarize large volumes of customer feedback using AWS generative AI services. Which service should they use to access pre-trained language models for this purpose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon Lex"
+        },
+        {
+          "key": "B",
+          "text": "Amazon SageMaker Ground Truth"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Bedrock"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Translate"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Chuyên viên marketing muốn tóm tắt lượng lớn phản hồi khách hàng bằng dịch vụ AI tạo sinh của AWS để truy cập các mô hình ngôn ngữ đã được huấn luyện sẵn.",
+        "correct": "Amazon Bedrock\n\n→ Amazon Bedrock là dịch vụ được quản lý hoàn toàn (serverless) cung cấp quyền truy cập vào các foundation model đã huấn luyện sẵn thông qua API, rất phù hợp cho tác vụ tóm tắt văn bản.",
+        "incorrect": [
+          "❌ A. Amazon Lex\n→ Sai. Amazon Lex dùng để xây dựng giao diện hội thoại (chatbot, voicebot), không chuyên dùng để truy cập FM tóm tắt lượng lớn văn bản.",
+          "❌ B. Amazon SageMaker Ground Truth\n→ Sai. Dịch vụ này dùng để gán nhãn dữ liệu (data labeling) phục vụ huấn luyện mô hình ML, không cung cấp LLM tóm tắt văn bản.",
+          "❌ D. Amazon Translate\n→ Sai. Amazon Translate chỉ chuyên về dịch thuật ngôn ngữ, không phải tóm tắt văn bản."
+        ],
+        "tips": "Từ khóa \"generative AI\", \"summarize\", \"access pre-trained language models\" → chọn Amazon Bedrock."
+      },
+      "type": "single"
+    },
+    {
+      "number": 50,
+      "status": "Skipped",
+      "stem": "Which AWS service is primarily designed to store and retrieve any amount of data for AI and machine learning workloads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3"
+        },
+        {
+          "key": "B",
+          "text": "Amazon SageMaker"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "D",
+          "text": "AWS Glue"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Dịch vụ AWS nào được thiết kế chủ yếu để lưu trữ và truy xuất bất kỳ lượng dữ liệu nào cho các workload AI và ML?",
+        "correct": "Amazon S3\n\n→ Amazon Simple Storage Service (Amazon S3) là dịch vụ lưu trữ đối tượng (object storage) chủ lực của AWS, có khả năng mở rộng gần như vô hạn và đóng vai trò nền tảng data lake cho AI/ML.",
+        "incorrect": [
+          "❌ B. Amazon SageMaker\n→ Sai. Amazon SageMaker dùng để xây dựng, huấn luyện và triển khai mô hình ML, còn dữ liệu thường được lưu trên Amazon S3.",
+          "❌ C. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu (data warehouse) cho dữ liệu có cấu trúc phục vụ phân tích BI, không phải dịch vụ lưu trữ mọi loại/mọi lượng dữ liệu.",
+          "❌ D. AWS Glue\n→ Sai. AWS Glue là dịch vụ ETL không máy chủ dùng để chuẩn bị và chuyển đổi dữ liệu, không phải kho lưu trữ."
+        ],
+        "tips": "Thấy cụm từ \"store and retrieve any amount of data\" hoặc \"data lake\" → chọn ngay Amazon S3."
+      },
+      "type": "single"
+    },
+    {
+      "number": 51,
+      "status": "Skipped",
+      "stem": "Which AWS service is not typically used for storing structured tabular data for AI model training?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon DynamoDB"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "C",
+          "text": "Amazon S3"
+        },
+        {
+          "key": "D",
+          "text": "Amazon RDS"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Dịch vụ AWS nào không thường được dùng như cơ sở dữ liệu để lưu trữ dữ liệu dạng bảng có cấu trúc cho việc huấn luyện AI?",
+        "correct": "Amazon S3\n\n→ Amazon S3 là dịch vụ lưu trữ đối tượng (object storage), không quản lý dữ liệu dạng bảng theo cấu trúc cơ sở dữ liệu gốc (dù nó vẫn có thể lưu các tệp CSV/Parquet chứa dữ liệu đó).",
+        "incorrect": [
+          "❌ A. Amazon DynamoDB\n→ Sai. DynamoDB là cơ sở dữ liệu NoSQL lưu trữ dữ liệu có cấu trúc dạng bảng (key-value/document).",
+          "❌ B. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu (data warehouse) chuyên lưu trữ dữ liệu dạng bảng có cấu trúc cho phân tích quy mô lớn.",
+          "❌ D. Amazon RDS\n→ Sai. Amazon RDS là dịch vụ cơ sở dữ liệu quan hệ chuyên lưu trữ dữ liệu dạng bảng có cấu trúc."
+        ],
+        "tips": "Chú ý từ khóa \"NOT typically used\" + \"structured tabular data\". Phân biệt giữa database/data warehouse (RDS, Redshift, DynamoDB) với object storage (Amazon S3)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 52,
+      "status": "Skipped",
+      "stem": "Which AWS data service guarantees strong consistency for all read and write operations by default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Aurora"
+        },
+        {
+          "key": "C",
+          "text": "Amazon DynamoDB"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Redshift"
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Dịch vụ dữ liệu AWS nào đảm bảo tính nhất quán mạnh (strong consistency) mặc định cho mọi thao tác đọc và ghi?",
+        "correct": "Amazon Aurora\n\n→ Theo đáp án câu hỏi, Amazon Aurora (cơ sở dữ liệu quan hệ tương thích MySQL/PostgreSQL thuộc hệ sinh thái RDS) đảm bảo strong consistency mặc định cho các thao tác đọc/ghi, khác với Amazon DynamoDB mặc định là eventually consistent khi đọc (cần bật tham số để đọc strong consistency).",
+        "incorrect": [
+          "❌ A. Amazon S3\n→ Sai theo đáp án nguồn câu hỏi (lưu ý thực tế AWS: từ tháng 12/2020, Amazon S3 cũng đã hỗ trợ strong read-after-write consistency mặc định cho PUT/DELETE và LIST).",
+          "❌ C. Amazon DynamoDB\n→ Sai. Theo mặc định, thao tác đọc trên DynamoDB dùng eventual consistency; strong consistency chỉ áp dụng khi người dùng yêu cầu rõ ràng.",
+          "❌ D. Amazon Redshift\n→ Sai. Redshift là kho dữ liệu OLAP tập trung vào phân tích hàng loạt, không được nhấn mạnh cho kịch bản đảm bảo strong consistency mặc định mọi read/write như Aurora/RDS."
+        ],
+        "tips": "Phân biệt trong đề thi: DynamoDB mặc định eventual consistency cho read (chọn strongly consistent reads khi cần), còn Aurora/RDS cung cấp giao dịch ACID và strong consistency mặc định. Lưu ý thực tế Amazon S3 hiện cũng đã có strong read-after-write consistency."
+      },
+      "type": "single"
+    },
+    {
+      "number": 53,
+      "status": "Skipped",
+      "stem": "A data scientist needs to prepare and transform large volumes of semi-structured data before training a machine learning model in Amazon SageMaker. Which AWS service should they use to automate this ETL process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon RDS"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "C",
+          "text": "AWS Glue"
+        },
+        {
+          "key": "D",
+          "text": "Amazon S3"
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Nhà khoa học dữ liệu cần chuẩn bị và chuyển đổi lượng lớn dữ liệu bán cấu trúc để tự động hóa quy trình ETL trước khi huấn luyện trên Amazon SageMaker.",
+        "correct": "AWS Glue\n\n→ AWS Glue là dịch vụ ETL (Extract, Transform, Load) serverless được thiết kế để tự động hóa việc khám phá, chuẩn bị và chuyển đổi dữ liệu (bao gồm dữ liệu bán cấu trúc) trước khi đưa vào huấn luyện ML.",
+        "incorrect": [
+          "❌ A. Amazon RDS\n→ Sai. Amazon RDS là cơ sở dữ liệu quan hệ, không phải công cụ tự động hóa quy trình ETL.",
+          "❌ B. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu phân tích, không chuyên dùng để tự động hóa ETL cho dữ liệu bán cấu trúc thô.",
+          "❌ D. Amazon S3\n→ Sai. Amazon S3 chỉ là nơi lưu trữ dữ liệu, không tự thực hiện các tác vụ chuyển đổi ETL."
+        ],
+        "tips": "Thấy từ khóa \"prepare and transform\", \"semi-structured data\", \"automate ETL\" → chọn AWS Glue."
+      },
+      "type": "single"
+    },
+    {
+      "number": 54,
+      "status": "Skipped",
+      "stem": "A retail company wants to analyze real-time streaming data from its online store to improve product recommendations. Which AWS service should they use to ingest and process this data for AI workloads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3"
+        },
+        {
+          "key": "B",
+          "text": "Amazon Athena"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "D",
+          "text": "Amazon Kinesis Data Streams"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Công ty bán lẻ muốn phân tích dữ liệu luồng thời gian thực (real-time streaming) từ cửa hàng trực tuyến để cải thiện gợi ý sản phẩm.",
+        "correct": "Amazon Kinesis Data Streams\n\n→ Amazon Kinesis Data Streams được thiết kế chuyên biệt để thu thập (ingest) và xử lý dữ liệu streaming theo thời gian thực với độ trễ thấp, phù hợp cho các ứng dụng AI cần phản hồi tức thì.",
+        "incorrect": [
+          "❌ A. Amazon S3\n→ Sai. Amazon S3 là dịch vụ lưu trữ đối tượng, không phải dịch vụ xử lý luồng dữ liệu thời gian thực.",
+          "❌ B. Amazon Athena\n→ Sai. Amazon Athena dùng để truy vấn SQL tương tác (ad-hoc/batch) trên dữ liệu lưu ở Amazon S3, không phải ingest/xử lý streaming thời gian thực.",
+          "❌ C. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu dùng cho phân tích tổng hợp và báo cáo BI, không phải công cụ ingest luồng dữ liệu trực tiếp."
+        ],
+        "tips": "Từ khóa \"real-time streaming data\", \"ingest and process\", \"immediate analysis\" → chọn Amazon Kinesis Data Streams."
+      },
+      "type": "single"
+    },
+    {
+      "number": 55,
+      "status": "Skipped",
+      "stem": "A machine learning engineer at a healthcare startup needs to store large volumes of unstructured medical images and make them easily accessible for AI model training using AWS services. Which AWS data service should they choose for this purpose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amazon S3"
+        },
+        {
+          "key": "B",
+          "text": "Amazon RDS"
+        },
+        {
+          "key": "C",
+          "text": "Amazon Redshift"
+        },
+        {
+          "key": "D",
+          "text": "Amazon DynamoDB"
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Kỹ sư ML tại startup y tế cần lưu trữ lượng lớn hình ảnh y tế phi cấu trúc (unstructured medical images) để dễ dàng truy cập khi huấn luyện AI.",
+        "correct": "Amazon S3\n\n→ Amazon S3 là giải pháp tối ưu để lưu trữ và truy xuất lượng lớn dữ liệu phi cấu trúc (hình ảnh, video, âm thanh, văn bản) và tích hợp liền mạch với các dịch vụ AI/ML như Amazon SageMaker.",
+        "incorrect": [
+          "❌ B. Amazon RDS\n→ Sai. Amazon RDS tối ưu cho dữ liệu quan hệ có cấu trúc, không phù hợp để lưu trữ lượng lớn tệp hình ảnh phi cấu trúc.",
+          "❌ C. Amazon Redshift\n→ Sai. Amazon Redshift là kho dữ liệu dạng cột cho phân tích có cấu trúc, không dùng để lưu trữ ảnh y tế.",
+          "❌ D. Amazon DynamoDB\n→ Sai. DynamoDB là NoSQL database có giới hạn kích thước mỗi item (400 KB), không phù hợp để lưu trực tiếp các tệp ảnh y tế lớn."
+        ],
+        "tips": "Lưu trữ \"unstructured data\" (images, audio, video, PDF) cho AI/ML → luôn chọn Amazon S3."
+      },
+      "type": "single"
+    },
+    {
+      "number": 56,
+      "status": "Skipped",
+      "stem": "What is the primary function of the attention mechanism in a large language model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To identify and weigh important words in the input sequence."
+        },
+        {
+          "key": "B",
+          "text": "To generate random outputs for each input."
+        },
+        {
+          "key": "C",
+          "text": "To store all previous outputs in memory permanently."
+        },
+        {
+          "key": "D",
+          "text": "To reduce the size of the training dataset."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Chức năng chính của cơ chế attention (chú ý) trong mô hình ngôn ngữ lớn (LLM) là gì?",
+        "correct": "To identify and weigh important words in the input sequence.\n\n→ Cơ chế attention cho phép LLM xác định và gán trọng số cho những từ/token quan trọng trong chuỗi đầu vào, giúp mô hình hiểu ngữ cảnh và mối quan hệ giữa các từ chính xác hơn.",
+        "incorrect": [
+          "❌ B. To generate random outputs for each input.\n→ Sai. Attention không dùng để tạo đầu ra ngẫu nhiên; độ ngẫu nhiên do tham số giải mã (như temperature) điều khiển.",
+          "❌ C. To store all previous outputs in memory permanently.\n→ Sai. Attention chỉ hoạt động trong phạm vi cửa sổ ngữ cảnh (context window) của phiên xử lý hiện tại, không lưu trữ vĩnh viễn.",
+          "❌ D. To reduce the size of the training dataset.\n→ Sai. Attention không làm giảm kích thước bộ dữ liệu huấn luyện mà giúp xử lý mối quan hệ ngữ cảnh trong chuỗi đầu vào."
+        ],
+        "tips": "Nhớ từ khóa: \"attention mechanism\" = tập trung/gán trọng số (weigh) cho các từ quan trọng để hiểu ngữ cảnh (context)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 57,
+      "status": "Skipped",
+      "stem": "Which statement about the term token in large language models is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A token can represent a word, part of a word, or punctuation mark."
+        },
+        {
+          "key": "B",
+          "text": "Tokenization is the process of splitting text into tokens for processing."
+        },
+        {
+          "key": "C",
+          "text": "Tokens are always complete words in every language model."
+        },
+        {
+          "key": "D",
+          "text": "The number of tokens affects the model's input length limit."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về khái niệm token trong LLM là không chính xác?",
+        "correct": "Tokens are always complete words in every language model.\n\n→ Đây là phát biểu sai (đáp án cần chọn). Token không nhất thiết là từ hoàn chỉnh; tùy thuộc vào tokenizer của mô hình, token có thể là từ con (subword), ký tự hoặc dấu câu.",
+        "incorrect": [
+          "❌ A. A token can represent a word, part of a word, or punctuation mark.\n→ Sai (vì đây là phát biểu đúng). Token hoàn toàn có thể là một từ, một phần của từ hoặc dấu câu.",
+          "❌ B. Tokenization is the process of splitting text into tokens for processing.\n→ Sai (vì đây là phát biểu đúng). Tokenization đúng là quá trình tách văn bản thành các token trước khi mô hình xử lý.",
+          "❌ D. The number of tokens affects the model's input length limit.\n→ Sai (vì đây là phát biểu đúng). Giới hạn đầu vào (context window) của LLM được đo bằng số lượng token."
+        ],
+        "tips": "Câu hỏi có từ \"NOT accurate\": 1 token ≠ luôn là 1 từ. Token có thể là word, subword, character hoặc punctuation."
+      },
+      "type": "single"
+    },
+    {
+      "number": 58,
+      "status": "Skipped",
+      "stem": "A data scientist is fine-tuning a large language model and notices that the model's context window is too small for long documents. What does the context window refer to in this situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The total number of training examples used."
+        },
+        {
+          "key": "B",
+          "text": "The maximum number of tokens the model can process at one time."
+        },
+        {
+          "key": "C",
+          "text": "The number of layers in the neural network."
+        },
+        {
+          "key": "D",
+          "text": "The amount of memory available on the server."
+        }
+      ],
+      "correctAnswer": [
+        "B"
+      ],
+      "explanation": {
+        "summary": "Cửa sổ ngữ cảnh (context window) của một LLM dùng để chỉ thông số nào khi xử lý tài liệu dài?",
+        "correct": "The maximum number of tokens the model can process at one time.\n\n→ Context window là số lượng token tối đa mà mô hình có thể xem xét và xử lý trong một lần suy luận (input/output), từ đó giới hạn độ dài tài liệu mà mô hình đọc được cùng lúc.",
+        "incorrect": [
+          "❌ A. The total number of training examples used.\n→ Sai. Đây là kích thước tập dữ liệu huấn luyện (training dataset size), không phải context window.",
+          "❌ C. The number of layers in the neural network.\n→ Sai. Số lớp mạng nơ-ron liên quan đến độ sâu kiến trúc mô hình, không phải giới hạn token ngữ cảnh.",
+          "❌ D. The amount of memory available on the server.\n→ Sai. Dung lượng bộ nhớ máy chủ là tài nguyên hạ tầng phần cứng, không phải định nghĩa context window."
+        ],
+        "tips": "Từ khóa: \"context window\" = maximum number of tokens the model can process at one time."
+      },
+      "type": "single"
+    },
+    {
+      "number": 59,
+      "status": "Skipped",
+      "stem": "During a chatbot deployment, a product manager asks why the model sometimes generates repetitive phrases. What large language model concept best explains this behavior?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tokenization errors"
+        },
+        {
+          "key": "B",
+          "text": "Model pre-training objectives"
+        },
+        {
+          "key": "C",
+          "text": "Attention head dropout"
+        },
+        {
+          "key": "D",
+          "text": "Decoding strategy limitations"
+        }
+      ],
+      "correctAnswer": [
+        "D"
+      ],
+      "explanation": {
+        "summary": "Khái niệm nào của LLM giải thích rõ nhất lý do chatbot đôi khi sinh ra các cụm từ lặp đi lặp lại?",
+        "correct": "Decoding strategy limitations\n\n→ Việc lặp từ/cụm từ thường xuất phát từ hạn chế của chiến lược giải mã (decoding strategy) như greedy search, khi mô hình liên tục chọn token có xác suất cao nhất thay vì tạo sự đa dạng (có thể khắc phục bằng temperature, top-k, top-p hoặc repetition penalty).",
+        "incorrect": [
+          "❌ A. Tokenization errors\n→ Sai. Lỗi tokenization liên quan đến việc chia tách văn bản đầu vào/đầu ra, không phải nguyên nhân chính gây lặp cụm từ khi sinh văn bản.",
+          "❌ B. Model pre-training objectives\n→ Sai. Mục tiêu tiền huấn luyện giúp mô hình học ngôn ngữ tổng quát, không trực tiếp giải thích hành vi lặp khi suy luận như chiến lược decoding.",
+          "❌ C. Attention head dropout\n→ Sai. Dropout là kỹ thuật điều chuẩn (regularization) dùng trong lúc huấn luyện, không áp dụng làm nguyên nhân lặp cụm từ khi triển khai chatbot."
+        ],
+        "tips": "Thấy hiện tượng \"repetitive phrases\" hoặc kiểm soát độ sáng tạo/đa dạng đầu ra → liên hệ ngay tới decoding strategies (greedy, temperature, top-k, top-p)."
+      },
+      "type": "single"
+    },
+    {
+      "number": 60,
+      "status": "Skipped",
+      "stem": "Which of the following best describes parameter count in the context of large language models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The total number of trainable weights in the model."
+        },
+        {
+          "key": "B",
+          "text": "The number of unique words in the training data."
+        },
+        {
+          "key": "C",
+          "text": "The number of layers in the neural network."
+        },
+        {
+          "key": "D",
+          "text": "The number of input tokens processed per second."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Mô tả nào đúng nhất về số lượng tham số (parameter count) trong mô hình ngôn ngữ lớn (LLM)?",
+        "correct": "The total number of trainable weights in the model.\n\n→ Parameter count là tổng số trọng số/tham số có thể huấn luyện được (trainable weights & biases) trong mạng nơ-ron, được mô hình điều chỉnh trong quá trình học để dự đoán chính xác hơn.",
+        "incorrect": [
+          "❌ B. The number of unique words in the training data.\n→ Sai. Đó là kích thước từ vựng (vocabulary size), không phải parameter count.",
+          "❌ C. The number of layers in the neural network.\n→ Sai. Số lớp mạng chỉ là một yếu tố kiến trúc; mỗi lớp chứa rất nhiều tham số bên trong.",
+          "❌ D. The number of input tokens processed per second.\n→ Sai. Đó là thông lượng xử lý (throughput), không phải số lượng tham số của mô hình."
+        ],
+        "tips": "Phân biệt nhanh: \"parameter count\" = trainable weights (ví dụ: 7B, 70B parameters). Không nhầm với vocabulary size hay số layer."
+      },
+      "type": "single"
+    },
+    {
+      "number": 61,
+      "status": "Skipped",
+      "stem": "What does the term pre-training refer to in the context of large language models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The initial phase where the model learns from large text datasets."
+        },
+        {
+          "key": "B",
+          "text": "The process of evaluating model outputs for accuracy."
+        },
+        {
+          "key": "C",
+          "text": "The step where a model is deployed to production systems."
+        },
+        {
+          "key": "D",
+          "text": "The method of compressing model size after training."
+        }
+      ],
+      "correctAnswer": [
+        "A"
+      ],
+      "explanation": {
+        "summary": "Thuật ngữ tiền huấn luyện (pre-training) trong LLM dùng để chỉ giai đoạn nào?",
+        "correct": "The initial phase where the model learns from large text datasets.\n\n→ Pre-training là giai đoạn đầu tiên khi LLM học các quy luật ngôn ngữ tổng quát, ngữ pháp, kiến thức và ngữ cảnh từ khối lượng dữ liệu văn bản khổng lồ trước khi được tinh chỉnh (fine-tuning) cho tác vụ cụ thể.",
+        "incorrect": [
+          "❌ B. The process of evaluating model outputs for accuracy.\n→ Sai. Đây là bước đánh giá mô hình (model evaluation), diễn ra sau khi huấn luyện.",
+          "❌ C. The step where a model is deployed to production systems.\n→ Sai. Đây là bước triển khai mô hình (model deployment).",
+          "❌ D. The method of compressing model size after training.\n→ Sai. Đây là kỹ thuật nén/tối ưu mô hình sau huấn luyện như quantization hoặc pruning."
+        ],
+        "tips": "Pre-training = học tổng quát từ dữ liệu lớn ban đầu; Fine-tuning = tinh chỉnh thêm cho tác vụ/miền dữ liệu cụ thể sau đó."
+      },
+      "type": "single"
+    },
+    {
+      "number": 62,
+      "status": "Skipped",
+      "stem": "Which of the following statements about prompt engineering in large language models is not accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prompt engineering involves designing effective input prompts."
+        },
+        {
+          "key": "B",
+          "text": "Prompt engineering can improve the relevance of model outputs."
+        },
+        {
+          "key": "C",
+          "text": "Prompt engineering requires modifying the model's internal parameters."
+        },
+        {
+          "key": "D",
+          "text": "Prompt engineering is useful for tailoring responses to specific tasks."
+        }
+      ],
+      "correctAnswer": [
+        "C"
+      ],
+      "explanation": {
+        "summary": "Phát biểu nào về kỹ thuật thiết kế câu lệnh (prompt engineering) trong LLM là không chính xác?",
+        "correct": "Prompt engineering requires modifying the model's internal parameters.\n\n→ Đây là phát biểu sai (đáp án cần chọn). Prompt engineering KHÔNG thay đổi trọng số hay kiến trúc bên trong mô hình mà chỉ tập trung tối ưu hóa câu lệnh đầu vào để định hướng đầu ra.",
+        "incorrect": [
+          "❌ A. Prompt engineering involves designing effective input prompts.\n→ Sai (vì đây là phát biểu đúng). Thiết kế prompt đầu vào hiệu quả chính là bản chất của prompt engineering.",
+          "❌ B. Prompt engineering can improve the relevance of model outputs.\n→ Sai (vì đây là phát biểu đúng). Prompt rõ ràng và giàu ngữ cảnh giúp đầu ra phù hợp và chính xác hơn.",
+          "❌ D. Prompt engineering is useful for tailoring responses to specific tasks.\n→ Sai (vì đây là phát biểu đúng). Prompt engineering giúp điều chỉnh định dạng, giọng điệu và hành vi phản hồi cho từng tác vụ cụ thể."
+        ],
+        "tips": "Nhớ nguyên tắc cốt lõi: Prompt engineering và RAG KHÔNG làm thay đổi trọng số (weights/parameters) của mô hình — chỉ fine-tuning/pre-training mới cập nhật tham số."
+      },
+      "type": "single"
+    }
+  ]
+}
