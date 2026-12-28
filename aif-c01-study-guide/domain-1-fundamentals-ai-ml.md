@@ -197,41 +197,71 @@ Khi triển khai các mô hình AI/ML quy mô lớn, AWS cung cấp các dòng c
 
 ## Phần 2: Bảng khái niệm chuẩn ASD-STE100
 
-| Term (Thuật ngữ) | ASD-STE100 Definition (English) | Exam Trigger Keywords | Chú giải thực tế (Tiếng Việt) |
-| :--- | :--- | :--- | :--- |
-| **Artificial Intelligence** | Artificial intelligence is technology that mimics human thinking. It solves problems and makes decisions. | Mimics human cognitive functions, reasoning, problem solving. | Hệ thống công nghệ mô phỏng nhận thức và khả năng ra quyết định của con người. |
-| **Machine Learning** | Machine learning is a part of AI. Computers learn patterns from data to make predictions without direct rules. | Learns from data, statistical models, predictive analytics. | Tập con của AI, hệ thống tự học từ dữ liệu để đưa ra dự đoán mà không cần hard-code luật. |
-| **Deep Learning** | Deep learning uses neural networks with many layers. It extracts features from complex and unstructured data. | Multi-layer neural networks, unstructured data, feature extraction. | Tập con của ML dùng mạng nơ-ron nhiều tầng để xử lý dữ liệu phức tạp như ảnh, âm thanh. |
-| **Supervised Learning** | Supervised learning trains a model with labeled data. The model learns inputs to produce known outputs. | Labeled training data, ground truth, input-output mapping. | Phương pháp huấn luyện có nhãn đầu vào và đầu ra rõ ràng. |
-| **Classification** | Classification predicts discrete category labels for data. For example, it identifies spam emails. | Discrete labels, categories, fraud detection, spam filter. | Bài toán dự đoán nhãn danh mục rời rạc (Ví dụ: Email Spam hay Không Spam). |
-| **Regression** | Regression predicts continuous numerical values. For example, it predicts house prices from features. | Continuous numeric output, house price prediction, forecasting. | Bài toán dự đoán một giá trị số thực liên tục (Ví dụ: Giá nhà, nhiệt độ). |
-| **Unsupervised Learning** | Unsupervised learning finds hidden patterns in unlabeled data. It groups similar items together. | Unlabeled data, discover patterns, customer segmentation. | Phương pháp tìm cấu trúc tiềm ẩn trong dữ liệu không được gắn nhãn trước. |
-| **Clustering** | Clustering groups similar data points together without labels. It separates different groups. | Grouping similar items, K-Means, market segmentation. | Kỹ thuật gom nhóm các điểm dữ liệu có đặc tính tương đồng (phân khúc thị trường). |
-| **Overfitting** | Overfitting occurs when a model learns training noise. The model performs poorly on new data. | High variance, memorizing noise, poor generalization. | Hiện tượng mô hình học vẹt cả nhiễu, kiểm tra dữ liệu huấn luyện rất cao nhưng dữ liệu thực tế rất tệ. |
-| **Underfitting** | Underfitting occurs when a model is too simple. The model fails to capture data patterns. | High bias, overly simple model, poor training accuracy. | Hiện tượng mô hình quá đơn giản, không học được quy luật cơ bản của dữ liệu. |
-| **Amazon SageMaker** | Amazon SageMaker is a managed service to prepare, build, train, and deploy machine learning models. | Fully managed ML service, build train deploy, end-to-end MLOps. | Nền tảng quản lý toàn diện giúp xây dựng, huấn luyện và triển khai mô hình ML. |
-| **SageMaker Data Wrangler** | SageMaker Data Wrangler prepares and transforms tabular and image data. It exports data preparation workflows. | Clean tabular data, visual transformation, feature engineering. | Công cụ giao diện trực quan giúp làm sạch và biến đổi dữ liệu nhanh chóng. |
-| **SageMaker Autopilot** | SageMaker Autopilot automates algorithm selection, model training, and hyperparameter tuning. | AutoML, automatic model selection, explainable code generation. | Công cụ tự động hóa toàn bộ quy trình lựa chọn thuật toán và huấn luyện mô hình (AutoML). |
-| **Amazon Rekognition** | Amazon Rekognition analyzes images and videos. It detects objects, faces, text, and unsafe content. | Computer vision, facial analysis, object detection, content moderation. | Dịch vụ thị giác máy tính nhận diện khuôn mặt, vật thể và kiểm duyệt ảnh/video. |
-| **Amazon Textract** | Amazon Textract extracts printed text, forms, and tables from scanned documents automatically. | Optical character recognition, tables, key-value pairs, PDF forms. | Dịch vụ OCR thông minh giữ nguyên cấu trúc bảng biểu và form dữ liệu từ tài liệu scan. |
-| **Amazon Comprehend** | Amazon Comprehend uses natural language processing to extract insights, sentiments, and entities from text. | NLP, sentiment analysis, entity detection, PII extraction. | Dịch vụ phân tích ngôn ngữ tự nhiên, đo lường cảm xúc và phát hiện thông tin PII. |
-| **Amazon Transcribe** | Amazon Transcribe converts speech audio into accurate text transcripts automatically. | Speech-to-text, audio files, speaker diarization, call analytics. | Dịch vụ chuyển đổi giọng nói thành văn bản, phân biệt người nói trong cuộc gọi. |
-| **Amazon Polly** | Amazon Polly converts written text into lifelike speech in multiple languages. | Text-to-speech, lifelike voices, SSML, audio output. | Dịch vụ chuyển văn bản thành giọng đọc tự nhiên đa ngôn ngữ. |
-| **Amazon Lex** | Amazon Lex builds conversational interfaces with voice and text for applications. | Conversational AI, chatbots, intents, utterances, slots. | Dịch vụ xây dựng chatbot và trợ lý đàm thoại tương tác hai chiều. |
-| **Amazon Personalize** | Amazon Personalize generates real-time product recommendations. It uses customer interaction data to rank items. | Recommendation engine, personalized items, user ranking. | Dịch vụ gợi ý sản phẩm cá nhân hóa theo thời gian thực dựa trên lịch sử người dùng. |
-| **Amazon Forecast** | Amazon Forecast delivers accurate time-series forecasts. It predicts future values with machine learning algorithms. | Time-series forecasting, future demand, inventory planning. | Dịch vụ dự báo chuỗi thời gian kết hợp học máy và dữ liệu lịch sử. |
-| **Amazon Fraud Detector** | Amazon Fraud Detector identifies potentially fraudulent online activities automatically. It generates risk scores for transactions. | Online fraud detection, stolen credit cards, fake account risk. | Dịch vụ tự động phát hiện các giao dịch gian lận và đánh giá điểm rủi ro. |
-| **Confusion Matrix** | A confusion matrix is a table that shows classification performance. It compares predicted values with actual values. | TP, FP, TN, FN, Type I error, Type II error. | Bảng ma trận thể hiện 4 khả năng dự đoán: Dương thật (TP), Âm thật (TN), Dương giả (FP) và Âm giả (FN). |
-| **Precision** | Precision measures correct positive predictions. It divides true positives by all positive predictions. | Minimize False Positives, spam filter, avoid false alarms. | Tỷ lệ dự đoán đúng trong các ca mô hình báo Dương tính. Tối ưu khi cần tránh báo động nhầm. |
-| **Recall** | Recall measures identified positive cases. It divides true positives by all actual positives. | Minimize False Negatives, cancer detection, avoid missing fraud. | Tỷ lệ tìm thấy trong tất cả các ca thực tế Dương tính. Tối ưu khi việc bỏ sót gây hậu quả nghiêm trọng. |
-| **F1 Score** | F1 score is the harmonic mean of precision and recall. It evaluates models on imbalanced datasets. | Harmonic mean, balanced metric, imbalanced classes, churn prediction, extractive QA. | Trung bình điều hòa giữa Precision và Recall. Chỉ số tối ưu cho dữ liệu mất cân bằng (như churn, gian lận) hoặc Extractive Q&A. |
-| **Root Mean Squared Error** | Root mean squared error measures differences between predicted and actual values. It uses the same scale as the target variable. | Regression metric, continuous numeric error, penalizes outliers. | Căn bậc hai sai số toàn phương trung bình, chỉ số đo lường lỗi cho mô hình hồi quy. |
-| **AWS Trainium** | AWS Trainium is a purpose-built ML chip. It optimizes deep learning model training with the lowest environmental impact. | Purpose-built chip, model training, lower cost, sustainability. | Chip ASIC chuyên dụng của AWS tối ưu cho huấn luyện mô hình học sâu và tiết kiệm năng lượng. |
-| **AWS Inferentia** | AWS Inferentia is a purpose-built ML chip. It provides low-cost and low-latency inference for deep learning models. | Low-cost inference, high throughput, low latency endpoints. | Chip ASIC chuyên biệt của AWS giúp suy luận mô hình thời gian thực với chi phí rẻ nhất. |
-| **AWS HealthScribe** | AWS HealthScribe uses speech recognition and generative AI. It generates structured clinical notes from doctor and patient conversations. | Clinical notes, healthcare conversation, physician consultation. | Dịch vụ GenAI chuyên biệt ngành y tế chuyển cuộc trò chuyện khám bệnh thành tóm tắt lâm sàng. |
-| **Amazon Comprehend Medical** | Amazon Comprehend Medical extracts medical information from clinical text. It identifies conditions, dosages, and test results securely. | HIPAA eligible, clinical entities, medical condition extraction. | Dịch vụ NLP chuyên sâu y tế trích xuất tên thuốc, liều dùng, bệnh lý từ bệnh án. |
-| **Exploratory Data Analysis** | Exploratory data analysis calculates summary statistics and correlation matrices. It visualizes data distributions before model training. | Summary statistics, correlation matrix, data distribution, EDA. | Phân tích khám phá dữ liệu ban đầu bằng thống kê mô tả và ma trận tương quan trước khi train. |
-| **Batch Transform** | Batch transform runs offline predictions on large datasets. It processes non-real-time data and releases compute resources after completion. | Offline predictions, static datasets, weekend batch processing. | Chế độ suy luận ngoại tuyến trên tập dữ liệu tĩnh lớn theo chu kỳ, tự động giải phóng tài nguyên sau khi xong. |
+| Thuật ngữ (English) | Tiếng Việt |
+| :--- | :--- |
+| **Artificial Intelligence** | Hệ thống công nghệ mô phỏng nhận thức và khả năng ra quyết định của con người. |
+| **Machine Learning** | Tập con của AI, hệ thống tự học từ dữ liệu để đưa ra dự đoán mà không cần hard-code luật. |
+| **Deep Learning** | Tập con của ML dùng mạng nơ-ron nhiều tầng để xử lý dữ liệu phức tạp như ảnh, âm thanh. |
+| **Supervised Learning** | Phương pháp huấn luyện có nhãn đầu vào và đầu ra rõ ràng. |
+| **Classification** | Bài toán dự đoán nhãn danh mục rời rạc (Ví dụ: Email Spam hay Không Spam). |
+| **Regression** | Bài toán dự đoán một giá trị số thực liên tục (Ví dụ: Giá nhà, nhiệt độ). |
+| **Unsupervised Learning** | Phương pháp tìm cấu trúc tiềm ẩn trong dữ liệu không được gắn nhãn trước. |
+| **Clustering** | Kỹ thuật gom nhóm các điểm dữ liệu có đặc tính tương đồng (phân khúc thị trường). |
+| **Semi-Supervised Learning** | Học bán giám sát: kết hợp một ít dữ liệu có nhãn với lượng lớn dữ liệu không nhãn để tiết kiệm chi phí gán nhãn. |
+| **Self-Supervised Learning** | Học tự giám sát: mô hình tự tạo nhãn từ chính dữ liệu đầu vào (ví dụ: đoán từ tiếp theo), nền tảng để huấn luyện FM. |
+| **Reinforcement Learning** | Học tăng cường: tác tử tự học qua thử và sai trong môi trường để tối đa hóa phần thưởng tích lũy. |
+| **Synthetic Data** | Dữ liệu tổng hợp: dữ liệu được tạo nhân tạo mô phỏng dữ liệu thật, dùng khi thiếu dữ liệu hoặc cần bảo vệ quyền riêng tư. |
+| **ML Lifecycle** | Vòng đời ML: gồm chuẩn bị dữ liệu, huấn luyện, đánh giá, triển khai và giám sát mô hình trong thực tế. |
+| **Exploratory Data Analysis** | Phân tích khám phá dữ liệu ban đầu bằng thống kê mô tả và ma trận tương quan trước khi train. |
+| **Feature Engineering** | Kỹ thuật đặc trưng: chọn lọc, biến đổi và tạo các biến đầu vào giúp mô hình học máy dự đoán chính xác hơn. |
+| **Data Augmentation** | Tăng cường dữ liệu: tạo thêm biến thể từ dữ liệu sẵn có (xoay/cắt ảnh, biến đổi văn bản) để tăng đa dạng và giảm học vẹt. |
+| **Dimensionality Reduction** | Giảm chiều dữ liệu: giảm số lượng đặc trưng đầu vào mà vẫn giữ thông tin chính, giúp huấn luyện nhanh và bớt nhiễu. |
+| **Hyperparameter Tuning** | Tinh chỉnh siêu tham số: điều chỉnh các tham số cấu hình trước khi huấn luyện (learning rate, số epoch) để tối ưu mô hình. |
+| **Overfitting** | Hiện tượng mô hình học vẹt cả nhiễu, kiểm tra dữ liệu huấn luyện rất cao nhưng dữ liệu thực tế rất tệ. |
+| **Underfitting** | Hiện tượng mô hình quá đơn giản, không học được quy luật cơ bản của dữ liệu. |
+| **Confusion Matrix** | Bảng ma trận thể hiện 4 khả năng dự đoán: Dương thật (TP), Âm thật (TN), Dương giả (FP) và Âm giả (FN). |
+| **Accuracy** | Độ chính xác tổng thể: tỷ lệ dự đoán đúng trên tổng số mẫu; phù hợp nhất khi dữ liệu giữa các lớp cân bằng. |
+| **Precision** | Tỷ lệ dự đoán đúng trong các ca mô hình báo Dương tính. Tối ưu khi cần tránh báo động nhầm. |
+| **Recall** | Tỷ lệ tìm thấy trong tất cả các ca thực tế Dương tính. Tối ưu khi việc bỏ sót gây hậu quả nghiêm trọng. |
+| **F1 Score** | Trung bình điều hòa giữa Precision và Recall. Chỉ số tối ưu cho dữ liệu mất cân bằng (như churn, gian lận) hoặc Extractive Q&A. |
+| **False Positive** | Dương tính giả (lỗi loại I): mô hình báo nhầm là có trong khi thực tế không có; giảm bằng cách tối ưu Precision. |
+| **False Negative** | Âm tính giả (lỗi loại II): mô hình bỏ sót ca thực sự dương tính (ví dụ: bỏ sót bệnh); giảm bằng cách tối ưu Recall. |
+| **AUC-ROC** | Chỉ số đo khả năng phân tách giữa lớp dương và lớp âm của mô hình phân loại trên mọi ngưỡng quyết định. |
+| **Mean Absolute Error (MAE)** | Sai số tuyệt đối trung bình (đánh giá hồi quy); ít bị ảnh hưởng bởi giá trị ngoại lai (outliers) hơn RMSE. |
+| **Mean Squared Error (MSE)** | Sai số toàn phương trung bình (đánh giá hồi quy); phạt nặng hơn các sai số lớn. |
+| **Root Mean Squared Error** | Căn bậc hai sai số toàn phương trung bình, chỉ số đo lường lỗi cho mô hình hồi quy. |
+| **R-Squared** | Hệ số xác định ($R^2$): cho biết mô hình hồi quy giải thích được bao nhiêu phần trăm sự biến thiên của dữ liệu. |
+| **Data Drift** | Trôi dạt dữ liệu: phân phối dữ liệu đầu vào thực tế thay đổi so với lúc huấn luyện, làm suy giảm dự đoán. |
+| **Model Drift** | Trôi dạt mô hình: chất lượng dự đoán của mô hình giảm dần theo thời gian khi vận hành thực tế, cần huấn luyện lại. |
+| **Concept Drift** | Trôi dạt khái niệm: mối quan hệ giữa đầu vào và kết quả cần dự đoán thay đổi theo thời gian (ví dụ: hành vi mua sắm đổi). |
+| **Real-Time Inference** | Suy luận thời gian thực: duy trì endpoint liên tục để trả kết quả tức thì với độ trễ thấp (API, chatbot). |
+| **Batch Transform** | Chế độ suy luận ngoại tuyến trên tập dữ liệu tĩnh lớn theo chu kỳ, tự động giải phóng tài nguyên sau khi xong. |
+| **Serverless Inference** | Suy luận serverless: tự động co giãn không cần quản lý máy chủ, tối ưu cho lưu lượng thưa hoặc không dự đoán trước. |
+| **Asynchronous Inference** | Suy luận bất đồng bộ: xếp hàng các yêu cầu có kích thước lớn (lên tới 1 GB) và xử lý nền trong thời gian dài. |
+| **AWS Trainium** | Chip ASIC chuyên dụng của AWS tối ưu cho huấn luyện mô hình học sâu và tiết kiệm năng lượng. |
+| **AWS Inferentia** | Chip ASIC chuyên biệt của AWS giúp suy luận mô hình thời gian thực với chi phí rẻ nhất. |
+| **Amazon SageMaker** | Nền tảng quản lý toàn diện (tên mới: Amazon SageMaker AI) giúp xây dựng, huấn luyện và triển khai mô hình ML. |
+| **SageMaker Studio** | Môi trường phát triển tích hợp (IDE) tập trung trên web cho toàn bộ quy trình xây dựng và triển khai ML. |
+| **SageMaker Canvas** | Công cụ ML không cần viết code (no-code) giúp chuyên viên nghiệp vụ tự tạo dự đoán qua giao diện trực quan. |
+| **SageMaker Data Wrangler** | Công cụ giao diện trực quan giúp làm sạch và biến đổi dữ liệu nhanh chóng. |
+| **SageMaker Ground Truth** | Dịch vụ gán nhãn dữ liệu huấn luyện (kèm Ground Truth Plus có đội ngũ nhân sự gán nhãn do AWS quản lý). |
+| **SageMaker Feature Store** | Kho lưu trữ tập trung giúp chia sẻ và tái sử dụng đặc trưng ML nhất quán giữa huấn luyện và suy luận. |
+| **SageMaker Autopilot** | Công cụ tự động hóa toàn bộ quy trình lựa chọn thuật toán và huấn luyện mô hình (AutoML). |
+| **SageMaker Model Registry** | Kho quản lý phiên bản mô hình, siêu dữ liệu và quy trình phê duyệt trước khi triển khai production. |
+| **SageMaker Model Monitor** | Dịch vụ giám sát mô hình sau triển khai, tự động cảnh báo khi xảy ra data drift hoặc chất lượng dự đoán giảm. |
+| **Amazon Rekognition** | Dịch vụ thị giác máy tính nhận diện khuôn mặt, vật thể và kiểm duyệt ảnh/video. |
+| **Amazon Textract** | Dịch vụ OCR thông minh giữ nguyên cấu trúc bảng biểu và form dữ liệu từ tài liệu scan. |
+| **Amazon Comprehend** | Dịch vụ phân tích ngôn ngữ tự nhiên, đo lường cảm xúc và phát hiện thông tin PII. |
+| **Amazon Translate** | Dịch vụ dịch máy nơ-ron chuyên biệt của AWS (nhanh, rẻ, ưu tiên hơn LLM cho nhu cầu dịch thuật đơn thuần). |
+| **Amazon Transcribe** | Dịch vụ chuyển đổi giọng nói thành văn bản, phân biệt người nói trong cuộc gọi. |
+| **Amazon Polly** | Dịch vụ chuyển văn bản thành giọng đọc tự nhiên đa ngôn ngữ. |
+| **Amazon Lex** | Dịch vụ xây dựng chatbot và trợ lý đàm thoại tương tác hai chiều. |
+| **Amazon Personalize** | Dịch vụ gợi ý sản phẩm cá nhân hóa theo thời gian thực dựa trên lịch sử người dùng. |
+| **Amazon Forecast** | Dịch vụ dự báo chuỗi thời gian kết hợp học máy và dữ liệu lịch sử. |
+| **Amazon Fraud Detector** | Dịch vụ tự động phát hiện các giao dịch gian lận và đánh giá điểm rủi ro. |
+| **Amazon Augmented AI (A2I)** | Dịch vụ đưa con người vào rà soát (Human-in-the-Loop) các dự đoán ML có độ tin cậy thấp. |
+| **AWS HealthScribe** | Dịch vụ GenAI chuyên biệt ngành y tế chuyển cuộc trò chuyện khám bệnh thành tóm tắt lâm sàng. |
+| **Amazon Comprehend Medical** | Dịch vụ NLP chuyên sâu y tế trích xuất tên thuốc, liều dùng, bệnh lý từ bệnh án. |
 
 ---
 

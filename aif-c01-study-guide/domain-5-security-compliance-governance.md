@@ -98,28 +98,53 @@ Trong đề thi, khi xảy ra sự cố dữ liệu bí mật/nhạy cảm vô t
 
 ## Phần 2: Bảng khái niệm chuẩn ASD-STE100
 
-| Term (Thuật ngữ) | ASD-STE100 Definition (English) | Exam Trigger Keywords | Chú giải thực tế (Tiếng Việt) |
-| :--- | :--- | :--- | :--- |
-| **Shared Responsibility** | The shared responsibility model defines security roles. AWS secures cloud infrastructure. Customers secure data and applications. | Security OF the cloud, security IN the cloud, division of responsibilities. | Mô hình phân chia trách nhiệm: AWS bảo vệ hạ tầng đám mây, khách hàng bảo vệ dữ liệu và ứng dụng. |
-| **AWS KMS** | AWS KMS creates and controls cryptographic keys. It encrypts data across AWS services and customer applications. | Encryption at rest, customer managed keys, key rotation, envelope encryption. | Dịch vụ quản lý và tạo khóa mã hóa để bảo vệ dữ liệu lưu trữ trên các dịch vụ AWS. |
-| **AWS PrivateLink** | AWS PrivateLink provides private connectivity between VPCs and services. It prevents network traffic from using the public internet. | Private connectivity, VPC interface endpoint, no public internet. | Dịch vụ kết nối mạng riêng tư an toàn, đảm bảo dữ liệu không đi qua mạng internet công cộng. |
-| **Prompt Injection** | Prompt injection manipulates model outputs with malicious inputs. It tricks models into ignoring original instructions. | Overriding system instructions, jailbreaking, unauthorized actions. | Kỹ thuật tấn công chèn câu lệnh độc hại để ép mô hình bỏ qua hướng dẫn bảo vệ ban đầu. |
-| **Jailbreaking** | Jailbreaking bypasses model safety filters through creative prompts. It forces models to generate restricted content. | Bypassing safety guardrails, direct prompt attack, restricted content. | Hành vi cố tình vượt qua rào cản kiểm duyệt an toàn của LLM bằng các câu lệnh lắt léo. |
-| **Data Poisoning** | Data poisoning corrupts training datasets with manipulated data. It creates hidden backdoors or intentional biases. | Tampering training data, compromised integrity, backdoor attacks. | Cuộc tấn công cố ý chèn dữ liệu bẩn vào tập huấn luyện để làm sai lệch hành vi của mô hình. |
-| **OWASP Top 10 for LLMs** | OWASP Top 10 for LLMs lists the most critical vulnerabilities. It guides developers to build secure generative AI. | Critical LLM vulnerabilities, security checklist, application defense. | Danh sách 10 lỗ hổng bảo mật nguy hiểm hàng đầu đối với ứng dụng tích hợp mô hình ngôn ngữ lớn. |
-| **AWS Artifact** | AWS Artifact provides on-demand access to AWS compliance reports. It lets customers download independent audit documents. | Download SOC reports, ISO certificates, compliance agreements, BAA. | Cổng thông tin cho phép khách hàng tải về các báo cáo kiểm toán tuân thủ chính thức của AWS. |
-| **AWS Audit Manager** | AWS Audit Manager automates evidence collection for audits. It assesses compliance against industry standards continuously. | Automated evidence collection, compliance assessments, audit reports. | Công cụ tự động hóa việc gom bằng chứng kỹ thuật để phục vụ cho các đợt kiểm toán tuân thủ. |
-| **AWS Config** | AWS Config tracks resource configuration changes over time. It evaluates resource configurations against defined compliance rules. | Track configuration history, configuration drift, compliance rules. | Dịch vụ theo dõi lịch sử thay đổi cấu hình tài nguyên và cảnh báo khi tài nguyên sai lệch quy chuẩn. |
-| **AWS CloudTrail** | AWS CloudTrail records user and service API calls in your account. It provides an audit trail of account actions. | API call history, user action audit, forensic trail, governance. | Dịch vụ ghi log toàn bộ hoạt động gọi API trên tài khoản để phục vụ truy vết điều tra an ninh. |
-| **Amazon Inspector** | Amazon Inspector automates vulnerability management. It scans workloads for software vulnerabilities and network exposures. | Vulnerability scanning, CVE detection, EC2 scans, container images. | Công cụ tự động quét tìm lỗ hổng bảo mật và phần mềm độc hại trên máy chủ và container. |
-| **EU AI Act** | The EU AI Act regulates artificial intelligence by risk tiers. It prohibits unacceptable systems and enforces high-risk rules. | European regulation, risk-based classification, unacceptable risk, high-risk. | Đạo luật quản lý AI của Liên minh Châu Âu phân loại rủi ro từ cấm tuyệt đối đến rủi ro tối thiểu. |
-| **ISO/IEC 27002** | ISO/IEC 27002 provides information security control guidelines. It establishes best practices for data management security. | Global security standard, information security controls, best practices. | Tiêu chuẩn quốc tế hướng dẫn các biện pháp thực hành bảo mật thông tin và quản lý dữ liệu. |
-| **NIST 800-53** | NIST 800-53 catalog provides security controls for federal systems. It establishes a benchmark for robust organizational security. | Federal security benchmark, security controls catalog, federal compliance. | Bộ tiêu chuẩn các biện pháp kiểm soát an ninh nghiêm ngặt thường dùng cho các cơ quan chính phủ. |
-| **Network Isolation** | Network isolation disconnects training and inference containers from internet access. It prevents data exfiltration and external communication. | No internet access, enable network isolation, prevent data exfiltration. | Chế độ ngắt hoàn toàn kết nối mạng ra bên ngoài cho container huấn luyện ML để chống rò rỉ dữ liệu. |
-| **Model Invocation Logging** | Model invocation logging captures full prompt text and model responses. It saves audit logs to S3 or CloudWatch for compliance reviews. | Full prompt logging, completion audit, Bedrock invocation log. | Tính năng ghi lại toàn bộ nội dung prompt và câu trả lời hoàn chỉnh để phục vụ kiểm toán tuân thủ. |
-| **Federated Learning** | Federated learning trains models across decentralized devices without moving raw data. Devices share only model weight updates to protect privacy. | Decentralized training, privacy-preserving ML, keep data local. | Phương pháp huấn luyện học máy phân tán bảo vệ quyền riêng tư, dữ liệu thô giữ tại chỗ và chỉ chia sẻ trọng số. |
-| **Gateway VPC Endpoint** | A gateway VPC endpoint routes private traffic to S3 directly without traversing internet networks. It uses VPC route table entries without cost. | Route table entry, free endpoint, private S3 access. | Điểm cuối mạng VPC kết nối riêng tư trực tiếp tới Amazon S3 qua bảng định tuyến mà không tốn phí. |
-| **Data Residency** | Data residency specifies legal requirements for storing data within a geographic region. Organizations configure single-region deployments to maintain compliance. | Geographic data storage, regulatory compliance, single-region deployment. | Quy định pháp lý bắt buộc dữ liệu và xử lý AI phải lưu trữ trong biên giới một khu vực địa lý nhất định. |
+| Thuật ngữ (English) | Tiếng Việt |
+| :--- | :--- |
+| **Shared Responsibility** | Mô hình phân chia trách nhiệm: AWS bảo vệ hạ tầng đám mây, khách hàng bảo vệ dữ liệu và ứng dụng. |
+| **AWS IAM** | Dịch vụ quản lý định danh và phân quyền truy cập tài nguyên AWS (ai được phép gọi Bedrock, SageMaker, S3). |
+| **Authentication & Authorization** | Xác thực (chứng minh bạn là ai) và phân quyền (xác định bạn được phép làm gì trên hệ thống). |
+| **Least Privilege** | Nguyên tắc đặc quyền tối thiểu: chỉ cấp đúng quyền tối thiểu cần thiết cho người dùng hoặc dịch vụ. |
+| **Temporary Credentials** | Thông tin xác thực tạm thời (qua IAM Role/STS) tự hết hạn, an toàn hơn khóa truy cập tĩnh dài hạn. |
+| **Separation of Duties** | Phân tách trách nhiệm: chia nhỏ quyền nhạy cảm cho nhiều vai trò khác nhau để tránh rủi ro lạm quyền. |
+| **AWS KMS** | Dịch vụ quản lý và tạo khóa mã hóa để bảo vệ dữ liệu lưu trữ trên các dịch vụ AWS. |
+| **Customer-Managed Key (CMK)** | Khóa mã hóa do khách hàng tự tạo và kiểm soát hoàn toàn chính sách/xoay vòng khóa trong AWS KMS. |
+| **Encryption at Rest** | Mã hóa dữ liệu khi lưu trữ trên S3, EBS, database hoặc mô hình tùy chỉnh bằng khóa KMS. |
+| **Encryption in Transit** | Mã hóa dữ liệu khi đang truyền tải qua mạng bằng giao thức TLS/HTTPS (khác với kết nối riêng tư PrivateLink). |
+| **AWS Secrets Manager** | Dịch vụ lưu trữ và tự động xoay vòng API key, mật khẩu DB (không bao giờ hard-code khóa bí mật trong code). |
+| **AWS PrivateLink** | Dịch vụ kết nối mạng riêng tư an toàn, đảm bảo dữ liệu không đi qua mạng internet công cộng. |
+| **Interface VPC Endpoint** | Điểm cuối VPC dạng interface (dùng PrivateLink) kết nối riêng tư tới Bedrock/SageMaker không đi qua Internet. |
+| **Gateway VPC Endpoint** | Điểm cuối mạng VPC kết nối riêng tư trực tiếp tới Amazon S3 qua bảng định tuyến mà không tốn phí. |
+| **Network Isolation** | Chế độ ngắt hoàn toàn kết nối mạng ra bên ngoài cho container huấn luyện ML để chống rò rỉ dữ liệu. |
+| **Amazon Macie** | Dịch vụ tự động quét, phát hiện và phân loại dữ liệu nhạy cảm/PII đang lưu trữ trong Amazon S3. |
+| **Amazon GuardDuty** | Dịch vụ phát hiện mối đe dọa và hành vi bất thường trong tài khoản AWS (thường dùng làm distractor với Macie). |
+| **Amazon Inspector** | Công cụ tự động quét tìm lỗ hổng bảo mật và phần mềm độc hại trên máy chủ và container. |
+| **AWS WAF** | Tường lửa ứng dụng web (lớp 7) bảo vệ endpoint API của AI khỏi bot, lỗ hổng web và giới hạn tốc độ truy cập. |
+| **AWS Shield** | Dịch vụ chống tấn công từ chối dịch vụ phân tán (DDoS) bảo vệ tính sẵn sàng cho ứng dụng và API AI. |
+| **DDoS** | Tấn công từ chối dịch vụ phân tán: làm nghẽn API/hạ tầng bằng lưu lượng khổng lồ, phòng thủ bằng Shield & WAF. |
+| **Rate Limiting** | Giới hạn tần suất request để ngăn bot spam làm cạn kiệt quota token và đội chi phí Bedrock. |
+| **Prompt Injection** | Kỹ thuật tấn công chèn câu lệnh độc hại để ép mô hình bỏ qua hướng dẫn bảo vệ ban đầu. |
+| **Jailbreaking** | Hành vi cố tình vượt qua rào cản kiểm duyệt an toàn của LLM bằng các câu lệnh lắt léo. |
+| **Data Poisoning** | Cuộc tấn công cố ý chèn dữ liệu bẩn vào tập huấn luyện để làm sai lệch hành vi của mô hình. |
+| **OWASP Top 10 for LLMs** | Danh sách 10 lỗ hổng bảo mật nguy hiểm hàng đầu đối với ứng dụng tích hợp mô hình ngôn ngữ lớn. |
+| **Amazon CloudWatch** | Dịch vụ giám sát metrics, logs và cảnh báo hiệu năng hệ thống (phân biệt với CloudTrail chỉ ghi log API). |
+| **AWS CloudTrail** | Dịch vụ ghi log toàn bộ hoạt động gọi API trên tài khoản để phục vụ truy vết điều tra an ninh. |
+| **AWS CloudTrail Lake** | Kho dữ liệu sự kiện cho phép lưu trữ dài hạn và chạy truy vấn SQL trực tiếp trên log API CloudTrail. |
+| **Model Invocation Logging** | Tính năng ghi lại toàn bộ nội dung prompt và câu trả lời hoàn chỉnh để phục vụ kiểm toán tuân thủ. |
+| **AWS Config** | Dịch vụ theo dõi lịch sử thay đổi cấu hình tài nguyên và cảnh báo khi tài nguyên sai lệch quy chuẩn. |
+| **AWS Audit Manager** | Công cụ tự động hóa việc gom bằng chứng kỹ thuật để phục vụ cho các đợt kiểm toán tuân thủ. |
+| **AWS Artifact** | Cổng thông tin cho phép khách hàng tải về các báo cáo kiểm toán tuân thủ chính thức của AWS. |
+| **Data Residency** | Quy định pháp lý bắt buộc dữ liệu và xử lý AI phải lưu trữ trong biên giới một khu vực địa lý nhất định. |
+| **Data Sovereignty** | Chủ quyền dữ liệu: dữ liệu chịu sự điều chỉnh pháp luật của quốc gia nơi dữ liệu được lưu trữ hoặc xử lý. |
+| **Data Lineage** | Nguồn gốc và hành trình dữ liệu: truy vết dữ liệu đến từ đâu, biến đổi ra sao và dùng cho mô hình nào. |
+| **Federated Learning** | Phương pháp huấn luyện học máy phân tán bảo vệ quyền riêng tư, dữ liệu thô giữ tại chỗ và chỉ chia sẻ trọng số. |
+| **EU AI Act** | Đạo luật quản lý AI của Liên minh Châu Âu phân loại rủi ro từ cấm tuyệt đối đến rủi ro tối thiểu. |
+| **GDPR** | Quy định bảo vệ dữ liệu chung của EU (quyền đồng ý, quyền được xóa dữ liệu cá nhân). |
+| **HIPAA** | Đạo luật của Mỹ bảo vệ quyền riêng tư thông tin y tế và bệnh án của bệnh nhân (PHI). |
+| **SOC 2** | Tiêu chuẩn kiểm toán độc lập về bảo mật, tính sẵn sàng và bảo mật thông tin (tải báo cáo AWS tại AWS Artifact). |
+| **PCI DSS** | Tiêu chuẩn bảo mật bắt buộc đối với hệ thống lưu trữ, xử lý hoặc truyền dữ liệu thẻ thanh toán. |
+| **ISO/IEC 27002** | Tiêu chuẩn quốc tế hướng dẫn các biện pháp thực hành bảo mật thông tin và quản lý dữ liệu. |
+| **NIST 800-53** | Bộ tiêu chuẩn các biện pháp kiểm soát an ninh nghiêm ngặt thường dùng cho các cơ quan chính phủ. |
+| **AWS Well-Architected Framework** | Khung kiến trúc chuẩn của AWS giúp thiết kế hệ thống AI tối ưu về bảo mật, chi phí, độ tin cậy và vận hành. |
 
 ---
 

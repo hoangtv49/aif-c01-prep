@@ -125,31 +125,48 @@
 
 ## Phần 2: Bảng khái niệm chuẩn ASD-STE100
 
-| Term (Thuật ngữ) | ASD-STE100 Definition (English) | Exam Trigger Keywords | Chú giải thực tế (Tiếng Việt) |
-| :--- | :--- | :--- | :--- |
-| **Amazon Bedrock** | Amazon Bedrock is a managed serverless service. It provides access to foundation models through a single API. | Serverless, unified API, foundation models, no infrastructure. | Dịch vụ serverless cung cấp quyền truy cập nhiều mô hình nền tảng qua một API duy nhất. |
-| **Bedrock Knowledge Bases** | Bedrock Knowledge Bases connects foundation models to company data. It automates retrieval-augmented generation. | Managed RAG, vector store, document retrieval, S3 integration. | Tính năng RAG tự động hóa của Bedrock, liên kết kho tài liệu doanh nghiệp với mô hình. |
-| **Bedrock Agents** | Bedrock Agents executes multi-step tasks for users automatically. It calls enterprise APIs through AWS Lambda. | Multi-step reasoning, action groups, API execution, OpenAPI schema. | Tác tử tự hành của Bedrock có khả năng lập kế hoạch nhiều bước và tự động gọi API hệ thống. |
-| **Bedrock Guardrails** | Bedrock Guardrails enforces safety policies on model interactions. It filters harmful content and redacts sensitive PII. | Content filtering, PII redaction, denied topics, hallucination detection. | Hàng rào bảo vệ an toàn nội dung, chặn chủ đề cấm và che giấu dữ liệu cá nhân nhạy cảm. |
-| **Amazon Q Business** | Amazon Q Business is an enterprise conversational assistant. It searches corporate data and obeys user access permissions. | Enterprise search, 40+ connectors, ACL inheritance, business assistant. | Trợ lý hội thoại doanh nghiệp kết nối hơn 40 nguồn dữ liệu và tôn trọng phân quyền người dùng. |
-| **Amazon Q Developer** | Amazon Q Developer is an AI coding assistant. It generates code, scans vulnerabilities, and upgrades software versions. | Coding assistant, code generation, security scan, software upgrade. | Trợ lý lập trình AI hỗ trợ viết code, kiểm tra bảo mật và nâng cấp mã nguồn. |
-| **AWS PartyRock** | AWS PartyRock is an intuitive web playground. It lets users build generative AI apps with no code. | No-code playground, learning tool, shareable mini-apps, Amazon Bedrock. | Môi trường web không cần code giúp người dùng dễ dàng thử nghiệm và chia sẻ ứng dụng GenAI. |
-| **SageMaker JumpStart** | SageMaker JumpStart provides pre-trained models within SageMaker. It requires deploying endpoints to dedicated instances. | Model hub, deploy to dedicated instance, full infrastructure control. | Thư viện mô hình mở trong SageMaker, yêu cầu người dùng tự chọn máy chủ endpoint để chạy. |
-| **Prompt Engineering** | Prompt engineering optimizes textual inputs to models. It guides models to produce accurate desired outputs. | Optimizing prompt text, prompt structure, guide model outputs. | Kỹ thuật thiết kế và tối ưu câu lệnh đầu vào để mô hình tạo ra câu trả lời chính xác nhất. |
-| **Zero-Shot Prompting** | Zero-shot prompting gives instructions to a model without any examples. The model uses pre-trained knowledge only. | No examples provided, direct instruction, baseline evaluation. | Kỹ thuật ra lệnh trực tiếp cho mô hình mà không cần cung cấp bất kỳ ví dụ mẫu nào. |
-| **Few-Shot Prompting** | Few-shot prompting provides input and output examples in the prompt. It guides the response format clearly. | Demonstration examples, input-output pairs, format guidance. | Kỹ thuật đưa kèm một vài ví dụ mẫu vào câu lệnh để định hình chuẩn xác định dạng đầu ra. |
-| **Chain-of-Thought** | Chain-of-thought prompting asks the model to show intermediate reasoning steps. It improves complex logical problem solving. | Step-by-step reasoning, complex problem solving, intermediate thoughts. | Kỹ thuật hướng dẫn mô hình suy nghĩ từng bước để giải quyết các bài toán suy luận phức tạp. |
-| **PEFT** | PEFT adapts large foundation models efficiently. It updates only a small subset of model parameters. | Parameter-efficient, freezes base weights, reduces GPU memory. | Kỹ thuật tinh chỉnh mô hình chỉ cập nhật một phần nhỏ tham số, giúp tiết kiệm bộ nhớ GPU. |
-| **LoRA** | LoRA injects trainable low-rank matrices into transformer layers. It freezes original pre-trained model weights. | Low-rank adaptation, trainable rank matrices, efficient fine-tuning. | Phương pháp chèn các ma trận hạng thấp để tinh chỉnh mô hình mà không thay đổi trọng số gốc. |
-| **RLHF** | RLHF aligns foundation models with human preferences. It uses human feedback to train reward models. | Human preferences, reward model, model alignment, safety. | Phương pháp căn chỉnh mô hình theo giá trị con người bằng học tăng cường từ phản hồi thực tế. |
-| **Amazon Kendra** | Amazon Kendra is an intelligent enterprise search service. It searches internal documents with natural language queries. | Enterprise search, document retrieval, search engine, natural language. | Dịch vụ tìm kiếm tài liệu thông minh dành cho doanh nghiệp bằng ngôn ngữ tự nhiên. |
-| **BLEU Score** | BLEU calculates n-gram precision between generated text and references. It evaluates machine translation quality. | Precision metric, machine translation benchmark, n-gram overlap. | Thang đo độ chính xác so khớp từ ngữ, dùng phổ biến nhất cho bài toán dịch máy. |
-| **ROUGE Score** | ROUGE calculates n-gram recall between generated text and references. It evaluates text summarization quality. | Recall metric, summarization benchmark, ROUGE-N, ROUGE-L. | Thang đo độ bao phủ từ ngữ, dùng làm tiêu chuẩn đánh giá bài toán tóm tắt văn bản. |
-| **Prompt Chaining** | Prompt chaining breaks a complex task into sequential sub-tasks. The output of one prompt becomes the input for the next prompt. | Sequential prompts, multi-step pipeline, decompose complex task. | Kỹ thuật chia nhỏ tác vụ phức tạp thành chuỗi các câu lệnh tuần tự, kết quả bước trước làm đầu vào bước sau. |
-| **Tree of Thoughts** | Tree of thoughts explores multiple reasoning paths in a tree structure. The model evaluates intermediate thoughts and backtracks from dead ends. | Multiple reasoning paths, tree exploration, backtracking. | Kỹ thuật khám phá nhiều nhánh suy luận theo mô hình cây, tự đánh giá và quay lui khi bế tắc. |
-| **Adversarial Prompting** | Adversarial prompting designs inputs to bypass safety filters or manipulate responses. Systems use external guardrails to detect and block these attacks. | Jailbreak, prompt injection, bypass filters, adversarial input. | Kỹ thuật cố tình thiết kế câu lệnh hiểm hóc để đánh lừa mô hình hoặc vượt rào kiểm duyệt. |
-| **Amazon Q in QuickSight** | Amazon Q in QuickSight generates interactive dashboards and executive summaries. Business analysts ask questions with natural language to explore data. | Generative BI, natural language queries, executive summaries, dashboards. | Trợ lý Generative BI cho phép đặt câu hỏi bằng ngôn ngữ tự nhiên để tự động sinh biểu đồ và báo cáo. |
-| **Prompt Injection** | Prompt injection occurs when user input alters system instructions maliciously. Guardrails inspect and sanitize prompts to maintain system control. | Direct instruction override, ignore previous instructions, system hijack. | Cuộc tấn công người dùng chèn câu lệnh độc hại để ghi đè chỉ thị hệ thống của mô hình. |
+| Thuật ngữ (English) | Tiếng Việt |
+| :--- | :--- |
+| **Amazon Bedrock** | Dịch vụ serverless cung cấp quyền truy cập nhiều mô hình nền tảng qua một API duy nhất. |
+| **Bedrock Knowledge Bases** | Tính năng RAG tự động hóa của Bedrock, liên kết kho tài liệu doanh nghiệp với mô hình. |
+| **Bedrock Agents** | Tác tử tự hành của Bedrock có khả năng lập kế hoạch nhiều bước và tự động gọi API hệ thống. |
+| **Bedrock Guardrails** | Hàng rào bảo vệ an toàn nội dung, chặn chủ đề cấm và che giấu dữ liệu cá nhân nhạy cảm. |
+| **Bedrock Prompt Management** | Tính năng của Amazon Bedrock giúp tạo, quản lý phiên bản, kiểm thử và tái sử dụng prompt tập trung. |
+| **Bedrock Model Evaluation** | Tính năng trên Bedrock giúp đánh giá và so sánh nhiều FM theo chỉ số tự động hoặc đánh giá của con người. |
+| **Action Group** | Nhóm hành động xác định các tác vụ mà Bedrock Agent có thể thực thi (gắn với hàm AWS Lambda và schema API). |
+| **OpenAPI Schema** | Tệp đặc tả API (JSON/YAML) giúp Bedrock Agent hiểu chính xác tên tham số và cách gọi dịch vụ bên ngoài. |
+| **Amazon Q Business** | Trợ lý hội thoại doanh nghiệp kết nối hơn 40 nguồn dữ liệu và tôn trọng phân quyền người dùng. |
+| **Amazon Q Developer** | Trợ lý lập trình AI hỗ trợ viết code, kiểm tra bảo mật và nâng cấp mã nguồn. |
+| **Amazon Q in QuickSight** | Trợ lý Generative BI cho phép đặt câu hỏi bằng ngôn ngữ tự nhiên để tự động sinh biểu đồ và báo cáo. |
+| **Amazon Kendra** | Dịch vụ tìm kiếm tài liệu thông minh dành cho doanh nghiệp bằng ngôn ngữ tự nhiên. |
+| **AWS PartyRock** | Môi trường web không cần code giúp người dùng dễ dàng thử nghiệm và chia sẻ ứng dụng GenAI. |
+| **SageMaker JumpStart** | Thư viện mô hình mở trong SageMaker, yêu cầu người dùng tự chọn máy chủ endpoint để chạy. |
+| **Prompt Engineering** | Kỹ thuật thiết kế và tối ưu câu lệnh đầu vào để mô hình tạo ra câu trả lời chính xác nhất. |
+| **System Prompt** | Câu lệnh hệ thống: thiết lập vai trò, quy tắc hành xử và giới hạn an toàn cố định cho toàn bộ phiên hội thoại. |
+| **Prompt Template** | Mẫu prompt có biến giữ chỗ (placeholders) giúp tái sử dụng nhất quán cho nhiều yêu cầu hoặc khách hàng. |
+| **Zero-Shot Prompting** | Kỹ thuật ra lệnh trực tiếp cho mô hình mà không cần cung cấp bất kỳ ví dụ mẫu nào. |
+| **One-Shot Prompting** | Kỹ thuật cung cấp đúng một ví dụ mẫu trong câu lệnh để minh họa định dạng hoặc cách trả lời mong muốn. |
+| **Few-Shot Prompting** | Kỹ thuật đưa kèm một vài ví dụ mẫu vào câu lệnh để định hình chuẩn xác định dạng đầu ra. |
+| **Role Prompting** | Kỹ thuật gán vai trò/nhân vật cụ thể cho mô hình (ví dụ: chuyên gia bảo mật) để định hướng giọng văn và độ sâu. |
+| **Chain-of-Thought** | Kỹ thuật hướng dẫn mô hình suy nghĩ từng bước để giải quyết các bài toán suy luận phức tạp. |
+| **Tree of Thoughts** | Kỹ thuật khám phá nhiều nhánh suy luận theo mô hình cây, tự đánh giá và quay lui khi bế tắc. |
+| **Prompt Chaining** | Kỹ thuật chia nhỏ tác vụ phức tạp thành chuỗi các câu lệnh tuần tự, kết quả bước trước làm đầu vào bước sau. |
+| **ReAct** | Kỹ thuật kết hợp suy luận và hành động (Reasoning + Acting) giúp tác tử AI lập kế hoạch, gọi công cụ và quan sát. |
+| **Prompt Caching** | Lưu đệm phần đầu prompt lặp lại để tái sử dụng qua nhiều request, giúp giảm đáng kể chi phí token và độ trễ. |
+| **Adversarial Prompting** | Kỹ thuật cố tình thiết kế câu lệnh hiểm hóc để đánh lừa mô hình hoặc vượt rào kiểm duyệt. |
+| **PEFT** | Kỹ thuật tinh chỉnh mô hình chỉ cập nhật một phần nhỏ tham số, giúp tiết kiệm bộ nhớ GPU. |
+| **LoRA** | Phương pháp chèn các ma trận hạng thấp để tinh chỉnh mô hình mà không thay đổi trọng số gốc. |
+| **RLHF** | Phương pháp căn chỉnh mô hình theo giá trị con người bằng học tăng cường từ phản hồi thực tế. |
+| **Quantization** | Lượng tử hóa: giảm độ chính xác số của trọng số (VD: từ 16-bit xuống 8/4-bit) để giảm VRAM và tăng tốc suy luận. |
+| **Model Distillation** | Chưng cất mô hình: truyền tri thức từ mô hình lớn (teacher) sang mô hình nhỏ (student) để chạy nhanh và rẻ hơn. |
+| **Automatic Evaluation** | Đánh giá tự động bằng thuật toán/thang đo có sẵn (BLEU, ROUGE, BERTScore) để chấm nhanh trên quy mô lớn. |
+| **Human Evaluation** | Đánh giá bằng con người cho các tiêu chí định tính mà máy khó chấm (độ tự nhiên, hữu ích, phù hợp thương hiệu). |
+| **BLEU Score** | Thang đo độ chính xác so khớp từ ngữ, dùng phổ biến nhất cho bài toán dịch máy. |
+| **ROUGE Score** | Thang đo độ bao phủ từ ngữ, dùng làm tiêu chuẩn đánh giá bài toán tóm tắt văn bản. |
+| **BERTScore** | Thang đo dùng embedding ngữ cảnh để so sánh độ tương đồng ý nghĩa (không chỉ khớp từng từ như BLEU/ROUGE). |
+| **Perplexity** | Chỉ số đo mức độ bối rối khi mô hình dự đoán token tiếp theo; điểm càng thấp thì mô hình càng khớp dữ liệu. |
+| **Faithfulness** | Chỉ số đánh giá RAG: kiểm tra câu trả lời có trung thành với tài liệu truy xuất hay tự bịa thêm thông tin. |
+| **Context Relevance** | Chỉ số đánh giá bước truy xuất RAG: kiểm tra các đoạn tài liệu tìm được có thực sự liên quan đến câu hỏi không. |
 
 ---
 

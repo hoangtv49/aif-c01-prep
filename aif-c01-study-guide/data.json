@@ -54,6 +54,66 @@
           "note": "Kỹ thuật gom nhóm các điểm dữ liệu có đặc tính tương đồng (phân khúc thị trường)."
         },
         {
+          "term": "Semi-Supervised Learning",
+          "definition": "Semi-supervised learning uses a small set of labeled data and a large set of unlabeled data to train a model.",
+          "keywords": "Small labeled dataset, large unlabeled dataset, reduced labeling cost.",
+          "note": "Học bán giám sát: kết hợp một ít dữ liệu có nhãn với lượng lớn dữ liệu không nhãn để tiết kiệm chi phí gán nhãn."
+        },
+        {
+          "term": "Self-Supervised Learning",
+          "definition": "Self-supervised learning generates labels from the input data itself. Foundation models use this method during pre-training.",
+          "keywords": "No manual labels, pre-training foundation models, predicts masked tokens.",
+          "note": "Học tự giám sát: mô hình tự tạo nhãn từ chính dữ liệu đầu vào (ví dụ: đoán từ tiếp theo), nền tảng để huấn luyện FM."
+        },
+        {
+          "term": "Reinforcement Learning",
+          "definition": "Reinforcement learning trains an agent through trial and error. The agent learns actions that maximize cumulative rewards.",
+          "keywords": "Agent, environment, reward, penalty, trial and error.",
+          "note": "Học tăng cường: tác tử tự học qua thử và sai trong môi trường để tối đa hóa phần thưởng tích lũy."
+        },
+        {
+          "term": "Synthetic Data",
+          "definition": "Synthetic data is artificially generated data that mimics real-world distributions. Teams use it when real data is scarce or sensitive.",
+          "keywords": "Artificially generated, protects privacy, addresses data scarcity.",
+          "note": "Dữ liệu tổng hợp: dữ liệu được tạo nhân tạo mô phỏng dữ liệu thật, dùng khi thiếu dữ liệu hoặc cần bảo vệ quyền riêng tư."
+        },
+        {
+          "term": "ML Lifecycle",
+          "definition": "The ML lifecycle defines the stages to build, train, deploy, and monitor machine learning models in production.",
+          "keywords": "Data prep, training, evaluation, deployment, monitoring.",
+          "note": "Vòng đời ML: gồm chuẩn bị dữ liệu, huấn luyện, đánh giá, triển khai và giám sát mô hình trong thực tế."
+        },
+        {
+          "term": "Exploratory Data Analysis",
+          "definition": "Exploratory data analysis calculates summary statistics and correlation matrices. It visualizes data distributions before model training.",
+          "keywords": "Summary statistics, correlation matrix, data distribution, EDA.",
+          "note": "Phân tích khám phá dữ liệu ban đầu bằng thống kê mô tả và ma trận tương quan trước khi train."
+        },
+        {
+          "term": "Feature Engineering",
+          "definition": "Feature engineering selects, transforms, and creates input variables to improve machine learning model accuracy.",
+          "keywords": "Transform raw data, create features, improve model performance.",
+          "note": "Kỹ thuật đặc trưng: chọn lọc, biến đổi và tạo các biến đầu vào giúp mô hình học máy dự đoán chính xác hơn."
+        },
+        {
+          "term": "Data Augmentation",
+          "definition": "Data augmentation creates modified copies of existing training data. It increases dataset diversity and reduces overfitting.",
+          "keywords": "Rotate or flip images, expand dataset, reduce overfitting.",
+          "note": "Tăng cường dữ liệu: tạo thêm biến thể từ dữ liệu sẵn có (xoay/cắt ảnh, biến đổi văn bản) để tăng đa dạng và giảm học vẹt."
+        },
+        {
+          "term": "Dimensionality Reduction",
+          "definition": "Dimensionality reduction reduces the number of input features while keeping essential information.",
+          "keywords": "Fewer features, PCA, faster training, less noise.",
+          "note": "Giảm chiều dữ liệu: giảm số lượng đặc trưng đầu vào mà vẫn giữ thông tin chính, giúp huấn luyện nhanh và bớt nhiễu."
+        },
+        {
+          "term": "Hyperparameter Tuning",
+          "definition": "Hyperparameter tuning adjusts model configuration settings before training to find the best model performance.",
+          "keywords": "Learning rate, batch size, epochs, optimize model.",
+          "note": "Tinh chỉnh siêu tham số: điều chỉnh các tham số cấu hình trước khi huấn luyện (learning rate, số epoch) để tối ưu mô hình."
+        },
+        {
           "term": "Overfitting",
           "definition": "Overfitting occurs when a model learns training noise. The model performs poorly on new data.",
           "keywords": "High variance, memorizing noise, poor generalization.",
@@ -66,10 +126,148 @@
           "note": "Hiện tượng mô hình quá đơn giản, không học được quy luật cơ bản của dữ liệu."
         },
         {
+          "term": "Confusion Matrix",
+          "definition": "A confusion matrix is a table that shows classification performance. It compares predicted values with actual values.",
+          "keywords": "TP, FP, TN, FN, Type I error, Type II error.",
+          "note": "Bảng ma trận thể hiện 4 khả năng dự đoán: Dương thật (TP), Âm thật (TN), Dương giả (FP) và Âm giả (FN)."
+        },
+        {
+          "term": "Accuracy",
+          "definition": "Accuracy measures the percentage of total predictions that the model gets right. It works best on balanced datasets.",
+          "keywords": "Correct predictions over total, balanced classes.",
+          "note": "Độ chính xác tổng thể: tỷ lệ dự đoán đúng trên tổng số mẫu; phù hợp nhất khi dữ liệu giữa các lớp cân bằng."
+        },
+        {
+          "term": "Precision",
+          "definition": "Precision measures correct positive predictions. It divides true positives by all positive predictions.",
+          "keywords": "Minimize False Positives, spam filter, avoid false alarms.",
+          "note": "Tỷ lệ dự đoán đúng trong các ca mô hình báo Dương tính. Tối ưu khi cần tránh báo động nhầm."
+        },
+        {
+          "term": "Recall",
+          "definition": "Recall measures identified positive cases. It divides true positives by all actual positives.",
+          "keywords": "Minimize False Negatives, cancer detection, avoid missing fraud.",
+          "note": "Tỷ lệ tìm thấy trong tất cả các ca thực tế Dương tính. Tối ưu khi việc bỏ sót gây hậu quả nghiêm trọng."
+        },
+        {
+          "term": "F1 Score",
+          "definition": "F1 score is the harmonic mean of precision and recall. It evaluates models on imbalanced datasets.",
+          "keywords": "Harmonic mean, balanced metric, imbalanced classes, churn prediction, extractive QA.",
+          "note": "Trung bình điều hòa giữa Precision và Recall. Chỉ số tối ưu cho dữ liệu mất cân bằng (như churn, gian lận) hoặc Extractive Q&A."
+        },
+        {
+          "term": "False Positive",
+          "definition": "A false positive occurs when a model predicts positive for a negative case. High precision reduces false positives.",
+          "keywords": "Type I error, false alarm, minimize with Precision.",
+          "note": "Dương tính giả (lỗi loại I): mô hình báo nhầm là có trong khi thực tế không có; giảm bằng cách tối ưu Precision."
+        },
+        {
+          "term": "False Negative",
+          "definition": "A false negative occurs when a model misses an actual positive case. High recall reduces false negatives.",
+          "keywords": "Type II error, missed detection, minimize with Recall.",
+          "note": "Âm tính giả (lỗi loại II): mô hình bỏ sót ca thực sự dương tính (ví dụ: bỏ sót bệnh); giảm bằng cách tối ưu Recall."
+        },
+        {
+          "term": "AUC-ROC",
+          "definition": "AUC-ROC measures how well a classification model separates positive and negative classes across all thresholds.",
+          "keywords": "ROC curve, threshold-independent, binary classification quality.",
+          "note": "Chỉ số đo khả năng phân tách giữa lớp dương và lớp âm của mô hình phân loại trên mọi ngưỡng quyết định."
+        },
+        {
+          "term": "Mean Absolute Error (MAE)",
+          "definition": "MAE measures the average absolute difference between predicted and actual values. It is less sensitive to outliers than RMSE.",
+          "keywords": "Regression metric, average absolute error, robust to outliers.",
+          "note": "Sai số tuyệt đối trung bình (đánh giá hồi quy); ít bị ảnh hưởng bởi giá trị ngoại lai (outliers) hơn RMSE."
+        },
+        {
+          "term": "Mean Squared Error (MSE)",
+          "definition": "MSE measures the average squared difference between predicted and actual values. It penalizes large errors heavily.",
+          "keywords": "Regression metric, squared error, penalizes large errors.",
+          "note": "Sai số toàn phương trung bình (đánh giá hồi quy); phạt nặng hơn các sai số lớn."
+        },
+        {
+          "term": "Root Mean Squared Error",
+          "definition": "Root mean squared error measures differences between predicted and actual values. It uses the same scale as the target variable.",
+          "keywords": "Regression metric, continuous numeric error, penalizes outliers.",
+          "note": "Căn bậc hai sai số toàn phương trung bình, chỉ số đo lường lỗi cho mô hình hồi quy."
+        },
+        {
+          "term": "R-Squared",
+          "definition": "R-squared shows the proportion of variance in the target variable that a regression model explains.",
+          "keywords": "Coefficient of determination, regression fit, 0 to 1.",
+          "note": "Hệ số xác định ($R^2$): cho biết mô hình hồi quy giải thích được bao nhiêu phần trăm sự biến thiên của dữ liệu."
+        },
+        {
+          "term": "Data Drift",
+          "definition": "Data drift happens when live input data changes distribution compared to the original training data.",
+          "keywords": "Input distribution shift, stale model, detected by Model Monitor.",
+          "note": "Trôi dạt dữ liệu: phân phối dữ liệu đầu vào thực tế thay đổi so với lúc huấn luyện, làm suy giảm dự đoán."
+        },
+        {
+          "term": "Model Drift",
+          "definition": "Model drift is the decline in model prediction accuracy over time in a production environment.",
+          "keywords": "Degrading accuracy over time, requires retraining.",
+          "note": "Trôi dạt mô hình: chất lượng dự đoán của mô hình giảm dần theo thời gian khi vận hành thực tế, cần huấn luyện lại."
+        },
+        {
+          "term": "Concept Drift",
+          "definition": "Concept drift happens when the relationship between input features and the target label changes over time.",
+          "keywords": "Changed input-output relationship, shifting user behavior.",
+          "note": "Trôi dạt khái niệm: mối quan hệ giữa đầu vào và kết quả cần dự đoán thay đổi theo thời gian (ví dụ: hành vi mua sắm đổi)."
+        },
+        {
+          "term": "Real-Time Inference",
+          "definition": "Real-time inference hosts a persistent endpoint to return predictions immediately with low latency.",
+          "keywords": "Persistent endpoint, low latency, live APIs and chatbots.",
+          "note": "Suy luận thời gian thực: duy trì endpoint liên tục để trả kết quả tức thì với độ trễ thấp (API, chatbot)."
+        },
+        {
+          "term": "Batch Transform",
+          "definition": "Batch transform runs offline predictions on large datasets. It processes non-real-time data and releases compute resources after completion.",
+          "keywords": "Offline predictions, static datasets, weekend batch processing.",
+          "note": "Chế độ suy luận ngoại tuyến trên tập dữ liệu tĩnh lớn theo chu kỳ, tự động giải phóng tài nguyên sau khi xong."
+        },
+        {
+          "term": "Serverless Inference",
+          "definition": "Serverless inference scales compute automatically without managing instances. It suits intermittent and unpredictable traffic.",
+          "keywords": "Intermittent traffic, cold starts, no instance management.",
+          "note": "Suy luận serverless: tự động co giãn không cần quản lý máy chủ, tối ưu cho lưu lượng thưa hoặc không dự đoán trước."
+        },
+        {
+          "term": "Asynchronous Inference",
+          "definition": "Asynchronous inference queues large payloads and processes them in the background with long timeout limits.",
+          "keywords": "Large payloads, queued requests, up to 1 GB / 1 hour.",
+          "note": "Suy luận bất đồng bộ: xếp hàng các yêu cầu có kích thước lớn (lên tới 1 GB) và xử lý nền trong thời gian dài."
+        },
+        {
+          "term": "AWS Trainium",
+          "definition": "AWS Trainium is a purpose-built ML chip. It optimizes deep learning model training with the lowest environmental impact.",
+          "keywords": "Purpose-built chip, model training, lower cost, sustainability.",
+          "note": "Chip ASIC chuyên dụng của AWS tối ưu cho huấn luyện mô hình học sâu và tiết kiệm năng lượng."
+        },
+        {
+          "term": "AWS Inferentia",
+          "definition": "AWS Inferentia is a purpose-built ML chip. It provides low-cost and low-latency inference for deep learning models.",
+          "keywords": "Low-cost inference, high throughput, low latency endpoints.",
+          "note": "Chip ASIC chuyên biệt của AWS giúp suy luận mô hình thời gian thực với chi phí rẻ nhất."
+        },
+        {
           "term": "Amazon SageMaker",
           "definition": "Amazon SageMaker is a managed service to prepare, build, train, and deploy machine learning models.",
           "keywords": "Fully managed ML service, build train deploy, end-to-end MLOps.",
-          "note": "Nền tảng quản lý toàn diện giúp xây dựng, huấn luyện và triển khai mô hình ML."
+          "note": "Nền tảng quản lý toàn diện (tên mới: Amazon SageMaker AI) giúp xây dựng, huấn luyện và triển khai mô hình ML."
+        },
+        {
+          "term": "SageMaker Studio",
+          "definition": "SageMaker Studio is a unified web-based IDE for data scientists to build, train, and deploy ML models.",
+          "keywords": "Unified IDE, Jupyter notebooks, end-to-end ML workspace.",
+          "note": "Môi trường phát triển tích hợp (IDE) tập trung trên web cho toàn bộ quy trình xây dựng và triển khai ML."
+        },
+        {
+          "term": "SageMaker Canvas",
+          "definition": "SageMaker Canvas is a no-code visual tool that lets business analysts build ML predictions without coding.",
+          "keywords": "No-code ML, business analysts, drag-and-drop interface.",
+          "note": "Công cụ ML không cần viết code (no-code) giúp chuyên viên nghiệp vụ tự tạo dự đoán qua giao diện trực quan."
         },
         {
           "term": "SageMaker Data Wrangler",
@@ -78,10 +276,34 @@
           "note": "Công cụ giao diện trực quan giúp làm sạch và biến đổi dữ liệu nhanh chóng."
         },
         {
+          "term": "SageMaker Ground Truth",
+          "definition": "SageMaker Ground Truth builds accurate labeled training datasets using human annotators and automated pre-labeling.",
+          "keywords": "Data labeling, human annotators, Ground Truth Plus managed workforce.",
+          "note": "Dịch vụ gán nhãn dữ liệu huấn luyện (kèm Ground Truth Plus có đội ngũ nhân sự gán nhãn do AWS quản lý)."
+        },
+        {
+          "term": "SageMaker Feature Store",
+          "definition": "SageMaker Feature Store is a centralized repository to store, share, and reuse ML features consistently.",
+          "keywords": "Reusable features, online and offline store, avoid skew.",
+          "note": "Kho lưu trữ tập trung giúp chia sẻ và tái sử dụng đặc trưng ML nhất quán giữa huấn luyện và suy luận."
+        },
+        {
           "term": "SageMaker Autopilot",
           "definition": "SageMaker Autopilot automates algorithm selection, model training, and hyperparameter tuning.",
           "keywords": "AutoML, automatic model selection, explainable code generation.",
           "note": "Công cụ tự động hóa toàn bộ quy trình lựa chọn thuật toán và huấn luyện mô hình (AutoML)."
+        },
+        {
+          "term": "SageMaker Model Registry",
+          "definition": "SageMaker Model Registry catalogs model versions, metadata, and approval status for deployment governance.",
+          "keywords": "Model versioning, approval workflows, deployment tracking.",
+          "note": "Kho quản lý phiên bản mô hình, siêu dữ liệu và quy trình phê duyệt trước khi triển khai production."
+        },
+        {
+          "term": "SageMaker Model Monitor",
+          "definition": "SageMaker Model Monitor watches deployed models in production and alerts teams about data drift and quality drops.",
+          "keywords": "Production monitoring, data drift, model quality alerts.",
+          "note": "Dịch vụ giám sát mô hình sau triển khai, tự động cảnh báo khi xảy ra data drift hoặc chất lượng dự đoán giảm."
         },
         {
           "term": "Amazon Rekognition",
@@ -100,6 +322,12 @@
           "definition": "Amazon Comprehend uses natural language processing to extract insights, sentiments, and entities from text.",
           "keywords": "NLP, sentiment analysis, entity detection, PII extraction.",
           "note": "Dịch vụ phân tích ngôn ngữ tự nhiên, đo lường cảm xúc và phát hiện thông tin PII."
+        },
+        {
+          "term": "Amazon Translate",
+          "definition": "Amazon Translate is a managed neural machine translation service for fast and accurate language translation.",
+          "keywords": "Language translation, multilingual text, managed service.",
+          "note": "Dịch vụ dịch máy nơ-ron chuyên biệt của AWS (nhanh, rẻ, ưu tiên hơn LLM cho nhu cầu dịch thuật đơn thuần)."
         },
         {
           "term": "Amazon Transcribe",
@@ -138,46 +366,10 @@
           "note": "Dịch vụ tự động phát hiện các giao dịch gian lận và đánh giá điểm rủi ro."
         },
         {
-          "term": "Confusion Matrix",
-          "definition": "A confusion matrix is a table that shows classification performance. It compares predicted values with actual values.",
-          "keywords": "TP, FP, TN, FN, Type I error, Type II error.",
-          "note": "Bảng ma trận thể hiện 4 khả năng dự đoán: Dương thật (TP), Âm thật (TN), Dương giả (FP) và Âm giả (FN)."
-        },
-        {
-          "term": "Precision",
-          "definition": "Precision measures correct positive predictions. It divides true positives by all positive predictions.",
-          "keywords": "Minimize False Positives, spam filter, avoid false alarms.",
-          "note": "Tỷ lệ dự đoán đúng trong các ca mô hình báo Dương tính. Tối ưu khi cần tránh báo động nhầm."
-        },
-        {
-          "term": "Recall",
-          "definition": "Recall measures identified positive cases. It divides true positives by all actual positives.",
-          "keywords": "Minimize False Negatives, cancer detection, avoid missing fraud.",
-          "note": "Tỷ lệ tìm thấy trong tất cả các ca thực tế Dương tính. Tối ưu khi việc bỏ sót gây hậu quả nghiêm trọng."
-        },
-        {
-          "term": "F1 Score",
-          "definition": "F1 score is the harmonic mean of precision and recall. It evaluates models on imbalanced datasets.",
-          "keywords": "Harmonic mean, balanced metric, imbalanced classes, churn prediction, extractive QA.",
-          "note": "Trung bình điều hòa giữa Precision và Recall. Chỉ số tối ưu cho dữ liệu mất cân bằng (như churn, gian lận) hoặc Extractive Q&A."
-        },
-        {
-          "term": "Root Mean Squared Error",
-          "definition": "Root mean squared error measures differences between predicted and actual values. It uses the same scale as the target variable.",
-          "keywords": "Regression metric, continuous numeric error, penalizes outliers.",
-          "note": "Căn bậc hai sai số toàn phương trung bình, chỉ số đo lường lỗi cho mô hình hồi quy."
-        },
-        {
-          "term": "AWS Trainium",
-          "definition": "AWS Trainium is a purpose-built ML chip. It optimizes deep learning model training with the lowest environmental impact.",
-          "keywords": "Purpose-built chip, model training, lower cost, sustainability.",
-          "note": "Chip ASIC chuyên dụng của AWS tối ưu cho huấn luyện mô hình học sâu và tiết kiệm năng lượng."
-        },
-        {
-          "term": "AWS Inferentia",
-          "definition": "AWS Inferentia is a purpose-built ML chip. It provides low-cost and low-latency inference for deep learning models.",
-          "keywords": "Low-cost inference, high throughput, low latency endpoints.",
-          "note": "Chip ASIC chuyên biệt của AWS giúp suy luận mô hình thời gian thực với chi phí rẻ nhất."
+          "term": "Amazon Augmented AI (A2I)",
+          "definition": "Amazon A2I routes low-confidence ML predictions to human reviewers to verify and improve accuracy.",
+          "keywords": "Human-in-the-loop, low-confidence review, Textract/Rekognition.",
+          "note": "Dịch vụ đưa con người vào rà soát (Human-in-the-Loop) các dự đoán ML có độ tin cậy thấp."
         },
         {
           "term": "AWS HealthScribe",
@@ -190,18 +382,6 @@
           "definition": "Amazon Comprehend Medical extracts medical information from clinical text. It identifies conditions, dosages, and test results securely.",
           "keywords": "HIPAA eligible, clinical entities, medical condition extraction.",
           "note": "Dịch vụ NLP chuyên sâu y tế trích xuất tên thuốc, liều dùng, bệnh lý từ bệnh án."
-        },
-        {
-          "term": "Exploratory Data Analysis",
-          "definition": "Exploratory data analysis calculates summary statistics and correlation matrices. It visualizes data distributions before model training.",
-          "keywords": "Summary statistics, correlation matrix, data distribution, EDA.",
-          "note": "Phân tích khám phá dữ liệu ban đầu bằng thống kê mô tả và ma trận tương quan trước khi train."
-        },
-        {
-          "term": "Batch Transform",
-          "definition": "Batch transform runs offline predictions on large datasets. It processes non-real-time data and releases compute resources after completion.",
-          "keywords": "Offline predictions, static datasets, weekend batch processing.",
-          "note": "Chế độ suy luận ngoại tuyến trên tập dữ liệu tĩnh lớn theo chu kỳ, tự động giải phóng tài nguyên sau khi xong."
         }
       ],
       "questions": [
@@ -630,6 +810,18 @@
           "note": "Mô hình quy mô lớn được huấn luyện trước trên dữ liệu rộng, có thể áp dụng cho nhiều bài toán."
         },
         {
+          "term": "Large Language Model (LLM)",
+          "definition": "A large language model is a deep neural network trained on massive text data to understand and generate human language.",
+          "keywords": "Massive text corpus, billions of parameters, text generation.",
+          "note": "Mô hình ngôn ngữ lớn (nhánh chuyên về văn bản của Foundation Model) được huấn luyện trên dữ liệu chữ khổng lồ."
+        },
+        {
+          "term": "Multimodal Model",
+          "definition": "A multimodal model processes and relates multiple types of data. It connects text, images, and audio together.",
+          "keywords": "Multiple input modalities, image-to-text, vision-language model.",
+          "note": "Mô hình có khả năng hiểu và xử lý đồng thời nhiều loại dữ liệu (ảnh, chữ, giọng nói)."
+        },
+        {
           "term": "Transformer",
           "definition": "A transformer is a neural architecture. It processes sequential tokens in parallel with self-attention mechanisms.",
           "keywords": "Self-attention, parallel processing, non-sequential training, LLM backbone.",
@@ -642,16 +834,34 @@
           "note": "Cơ chế tính toán mức độ liên quan ngữ nghĩa giữa các từ trong cùng một văn bản."
         },
         {
+          "term": "Positional Encoding",
+          "definition": "Positional encoding adds word-order information to embeddings so a Transformer understands sequence order.",
+          "keywords": "Word order, Transformer input, parallel processing.",
+          "note": "Mã hóa vị trí: gắn thêm thông tin thứ tự từ vào embedding để kiến trúc Transformer hiểu đúng ngữ pháp câu."
+        },
+        {
+          "term": "Autoregressive",
+          "definition": "An autoregressive model generates text one token at a time using all previous tokens as context.",
+          "keywords": "Next-token prediction, sequential generation, decoder-only.",
+          "note": "Cơ chế sinh văn bản tự hồi quy: dự đoán từng token tiếp theo dựa trên toàn bộ chuỗi token đã có phía trước."
+        },
+        {
           "term": "Diffusion Model",
           "definition": "A diffusion model adds noise to training images. It then learns to remove noise to generate clear images.",
           "keywords": "Denoising process, text-to-image, Stable Diffusion, Titan Image Generator.",
           "note": "Mô hình tạo ảnh bằng cách học quy trình khử nhiễu ngược từ nhiễu ngẫu nhiên thành ảnh rõ nét."
         },
         {
-          "term": "Multimodal Model",
-          "definition": "A multimodal model processes and relates multiple types of data. It connects text, images, and audio together.",
-          "keywords": "Multiple input modalities, image-to-text, vision-language model.",
-          "note": "Mô hình có khả năng hiểu và xử lý đồng thời nhiều loại dữ liệu (ảnh, chữ, giọng nói)."
+          "term": "Generative Adversarial Network",
+          "definition": "A generative adversarial network trains two neural networks together. A generator creates synthetic data while a discriminator detects fake data.",
+          "keywords": "Two competing networks, generator and discriminator, minimax game.",
+          "note": "Mạng nơ-ron đối nghịch gồm bộ tạo sinh và bộ phân biệt thi đấu để sinh dữ liệu nhân tạo chân thực."
+        },
+        {
+          "term": "Variational Autoencoder (VAE)",
+          "definition": "A VAE compresses data into a probabilistic latent space and reconstructs new, similar samples from it.",
+          "keywords": "Encoder-decoder, latent space, generates variations.",
+          "note": "Mô hình tự mã hóa biến phân: nén dữ liệu vào không gian ẩn xác suất rồi tái tạo các mẫu mới tương tự."
         },
         {
           "term": "Latent Space",
@@ -660,10 +870,76 @@
           "note": "Không gian toán học nhiều chiều chứa các biểu diễn nén của dữ liệu ngữ nghĩa."
         },
         {
+          "term": "Amazon Nova",
+          "definition": "Amazon Nova is AWS family of foundation models available in Amazon Bedrock for text, multimodal, and media tasks.",
+          "keywords": "AWS native FM, Bedrock, multimodal models.",
+          "note": "Họ Foundation Model thế hệ mới do AWS phát triển trên Amazon Bedrock (hỗ trợ văn bản, đa phương thức)."
+        },
+        {
+          "term": "Token",
+          "definition": "A token is a basic unit of text, such as a word or subword, that an LLM reads and generates.",
+          "keywords": "Pricing unit, context window limit, word or subword.",
+          "note": "Đơn vị văn bản nhỏ (từ hoặc mảnh từ) mà LLM đọc/sinh; là đơn vị tính chi phí và giới hạn context window."
+        },
+        {
+          "term": "Tokenization",
+          "definition": "Tokenization splits input text into smaller units called tokens. Models convert tokens into numerical vectors for processing.",
+          "keywords": "Splitting text, subwords, token representation, context length.",
+          "note": "Quá trình bóc tách chuỗi văn bản thành các đơn vị từ hoặc cụm từ nhỏ (tokens) để mô hình xử lý."
+        },
+        {
           "term": "Context Window",
           "definition": "The context window is the maximum number of tokens a model can accept in a single prompt.",
           "keywords": "Maximum token limit, prompt capacity, long document processing.",
           "note": "Số lượng token tối đa mà mô hình có thể tiếp nhận và ghi nhớ trong một phiên tương tác."
+        },
+        {
+          "term": "Temperature",
+          "definition": "Temperature controls randomness in model outputs. Low values give deterministic answers; high values give creative answers.",
+          "keywords": "Randomness, creativity vs determinism, 0 for factual.",
+          "note": "Tham số kiểm soát độ ngẫu nhiên: giá trị thấp (gần 0) cho câu trả lời ổn định/chính xác; cao cho sáng tạo."
+        },
+        {
+          "term": "Top-P",
+          "definition": "Top-P (nucleus sampling) limits token selection to the smallest group whose combined probability reaches P.",
+          "keywords": "Nucleus sampling, cumulative probability threshold.",
+          "note": "Lấy mẫu theo xác suất tích lũy (nucleus sampling): chỉ chọn trong nhóm token có tổng xác suất đạt ngưỡng P."
+        },
+        {
+          "term": "Top-K",
+          "definition": "Top-K restricts the model to choose the next token only from the K most likely candidates.",
+          "keywords": "Top K candidates, limit vocabulary choices.",
+          "note": "Giới hạn mô hình chỉ chọn token tiếp theo từ K ứng viên có xác suất cao nhất."
+        },
+        {
+          "term": "Max Tokens",
+          "definition": "Max tokens defines the maximum number of tokens a model can generate in a single response.",
+          "keywords": "Output length limit, control cost and latency.",
+          "note": "Giới hạn số lượng token tối đa mô hình được phép sinh ra trong một câu trả lời (kiểm soát độ dài và chi phí)."
+        },
+        {
+          "term": "Stop Sequences",
+          "definition": "Stop sequences are specific strings that tell the model to stop generating more text immediately.",
+          "keywords": "Halt generation, delimiter string, format control.",
+          "note": "Chuỗi ký tự dừng: khi mô hình sinh tới chuỗi này sẽ lập tức ngừng xuất văn bản tiếp."
+        },
+        {
+          "term": "Negative Prompt",
+          "definition": "A negative prompt specifies content that the model must not generate. It removes unwanted objects and styles from generated images.",
+          "keywords": "Exclude unwanted features, avoid blurry images, unwanted elements.",
+          "note": "Câu lệnh cấm chỉ định các chi tiết, khuyết tật hoặc phong cách không được phép xuất hiện trong ảnh."
+        },
+        {
+          "term": "Random Seed",
+          "definition": "A random seed is an integer that initializes randomness. The same seed and prompt produce identical outputs across generations.",
+          "keywords": "Reproducibility, deterministic output, fixed seed value.",
+          "note": "Giá trị số nguyên khởi tạo ma trận nhiễu, giúp tái lập chính xác 100% hình ảnh đã tạo ở các lần sinh sau."
+        },
+        {
+          "term": "Classifier-Free Guidance Scale",
+          "definition": "Classifier-free guidance scale controls prompt adherence in diffusion models. Higher values force the model to follow the prompt closely.",
+          "keywords": "CFG scale, prompt adherence, image fidelity, Titan Image Generator.",
+          "note": "Hệ số định hướng trong mô hình khuếch tán, giá trị càng cao thì hình ảnh sinh ra càng bám sát prompt."
         },
         {
           "term": "Hallucination",
@@ -678,16 +954,16 @@
           "note": "Kỹ thuật tìm kiếm tài liệu bên ngoài và đưa vào prompt để mô hình trả lời chính xác, tránh bịa đặt."
         },
         {
-          "term": "Fine-Tuning",
-          "definition": "Fine-tuning trains an existing foundation model on a labeled dataset. It changes model weights for specific domains.",
-          "keywords": "Updates model weights, specialized tone, domain adaptation, labeled pairs.",
-          "note": "Quá trình cập nhật trọng số của mô hình bằng tập dữ liệu nhỏ có nhãn để thích ứng nghiệp vụ riêng."
+          "term": "Document Parsing",
+          "definition": "Document parsing extracts raw text and structure from source files like PDF, Word, or HTML before chunking.",
+          "keywords": "RAG ingestion, extract text from PDFs/HTML.",
+          "note": "Bước bóc tách nội dung văn bản và cấu trúc từ file nguồn (PDF, Word, HTML) ở đầu pipeline RAG."
         },
         {
-          "term": "Transfer Learning",
-          "definition": "Transfer learning uses knowledge from an earlier task. It applies this knowledge to solve a new task.",
-          "keywords": "Pre-trained knowledge, adaptation, saves training time, downstream tasks.",
-          "note": "Phương pháp tái sử dụng tri thức từ mô hình đã học trước đó để giải quyết bài toán mới."
+          "term": "Chunking",
+          "definition": "Chunking splits long documents into smaller segments before creating embeddings for accurate RAG retrieval.",
+          "keywords": "Split documents, RAG pipeline, improve retrieval relevance.",
+          "note": "Chia nhỏ tài liệu thành các đoạn (chunks) vừa phải trước khi tạo embedding để tăng độ chính xác khi truy xuất RAG."
         },
         {
           "term": "Embedding",
@@ -699,37 +975,73 @@
           "term": "Vector Database",
           "definition": "A vector database indexes and searches high-dimensional vector embeddings quickly. It uses similarity search algorithms.",
           "keywords": "High-dimensional index, similarity search, nearest neighbors, RAG storage.",
-          "note": "Cơ sở dữ liệu chuyên dụng để lưu trữ và tìm kiếm vector tương đồng (ví dụ: OpenSearch, pgvector)."
+          "note": "Cơ sở dữ liệu (Vector Store) chuyên dụng để lưu trữ và tìm kiếm vector tương đồng (OpenSearch, Aurora/RDS PostgreSQL, pgvector)."
         },
         {
-          "term": "Classifier-Free Guidance Scale",
-          "definition": "Classifier-free guidance scale controls prompt adherence in diffusion models. Higher values force the model to follow the prompt closely.",
-          "keywords": "CFG scale, prompt adherence, image fidelity, Titan Image Generator.",
-          "note": "Hệ số định hướng trong mô hình khuếch tán, giá trị càng cao thì hình ảnh sinh ra càng bám sát prompt."
+          "term": "Semantic Search",
+          "definition": "Semantic search finds results based on meaning and context rather than exact keyword matches.",
+          "keywords": "Meaning-based search, vector embeddings, nearest-neighbor.",
+          "note": "Tìm kiếm ngữ nghĩa: tìm tài liệu theo ý nghĩa và ngữ cảnh bằng vector thay vì chỉ so khớp từ khóa chính xác."
         },
         {
-          "term": "Generative Adversarial Network",
-          "definition": "A generative adversarial network trains two neural networks together. A generator creates synthetic data while a discriminator detects fake data.",
-          "keywords": "Two competing networks, generator and discriminator, minimax game.",
-          "note": "Mạng nơ-ron đối nghịch gồm bộ tạo sinh và bộ phân biệt thi đấu để sinh dữ liệu nhân tạo chân thực."
+          "term": "Amazon OpenSearch Service",
+          "definition": "Amazon OpenSearch Service provides managed search and vector engine capabilities, including Serverless, for RAG.",
+          "keywords": "Vector engine, nearest-neighbor search, OpenSearch Serverless.",
+          "note": "Dịch vụ tìm kiếm và lưu trữ vector được AWS quản lý (có bản Serverless), phổ biến nhất cho RAG trên Bedrock."
         },
         {
-          "term": "Negative Prompt",
-          "definition": "A negative prompt specifies content that the model must not generate. It removes unwanted objects and styles from generated images.",
-          "keywords": "Exclude unwanted features, avoid blurry images, unwanted elements.",
-          "note": "Câu lệnh cấm chỉ định các chi tiết, khuyết tật hoặc phong cách không được phép xuất hiện trong ảnh."
+          "term": "Transfer Learning",
+          "definition": "Transfer learning uses knowledge from an earlier task. It applies this knowledge to solve a new task.",
+          "keywords": "Pre-trained knowledge, adaptation, saves training time, downstream tasks.",
+          "note": "Phương pháp tái sử dụng tri thức từ mô hình đã học trước đó để giải quyết bài toán mới."
         },
         {
-          "term": "Tokenization",
-          "definition": "Tokenization splits input text into smaller units called tokens. Models convert tokens into numerical vectors for processing.",
-          "keywords": "Splitting text, subwords, token representation, context length.",
-          "note": "Quá trình bóc tách chuỗi văn bản thành các đơn vị từ hoặc cụm từ nhỏ (tokens) để mô hình xử lý."
+          "term": "Fine-Tuning",
+          "definition": "Fine-tuning trains an existing foundation model on a labeled dataset. It changes model weights for specific domains.",
+          "keywords": "Updates model weights, specialized tone, domain adaptation, labeled pairs.",
+          "note": "Quá trình cập nhật trọng số của mô hình bằng tập dữ liệu nhỏ có nhãn để thích ứng nghiệp vụ riêng."
         },
         {
-          "term": "Random Seed",
-          "definition": "A random seed is an integer that initializes randomness. The same seed and prompt produce identical outputs across generations.",
-          "keywords": "Reproducibility, deterministic output, fixed seed value.",
-          "note": "Giá trị số nguyên khởi tạo ma trận nhiễu, giúp tái lập chính xác 100% hình ảnh đã tạo ở các lần sinh sau."
+          "term": "Continued Pre-training",
+          "definition": "Continued pre-training trains an existing foundation model further on large unlabeled domain-specific data.",
+          "keywords": "Unlabeled domain data, deep domain vocabulary adaptation.",
+          "note": "Tiếp tục tiền huấn luyện FM trên dữ liệu miền chuyên ngành không nhãn quy mô lớn để bổ sung tri thức nền."
+        },
+        {
+          "term": "Domain Adaptation",
+          "definition": "Domain adaptation tailors a general foundation model to perform well in a specialized industry or vocabulary.",
+          "keywords": "Industry-specific knowledge, legal/medical terminology.",
+          "note": "Thích nghi miền: điều chỉnh mô hình nền tảng tổng quát để hiểu sâu thuật ngữ và nghiệp vụ một ngành cụ thể."
+        },
+        {
+          "term": "Catastrophic Forgetting",
+          "definition": "Catastrophic forgetting occurs when fine-tuning causes a model to lose previously learned general knowledge.",
+          "keywords": "Fine-tuning risk, forgets prior skills, mitigated by PEFT/RAG.",
+          "note": "Hiện tượng quên thảm khốc: mô hình bị mất kiến thức tổng quát đã học trước đó sau khi fine-tuning quá mức."
+        },
+        {
+          "term": "Latency",
+          "definition": "Latency is the time a system takes to return a response after receiving a request.",
+          "keywords": "Response time, TTFT, real-time performance.",
+          "note": "Độ trễ: khoảng thời gian từ lúc gửi yêu cầu đến khi mô hình bắt đầu hoặc hoàn tất trả kết quả."
+        },
+        {
+          "term": "Throughput",
+          "definition": "Throughput measures how many requests or tokens a model processes per unit of time.",
+          "keywords": "Tokens per second, requests per minute, capacity.",
+          "note": "Thông lượng: số lượng yêu cầu hoặc token mô hình xử lý được trong một đơn vị thời gian."
+        },
+        {
+          "term": "On-Demand Throughput",
+          "definition": "On-demand throughput charges per token used without reserving capacity, ideal for variable workloads.",
+          "keywords": "Pay-per-token, no commitment, variable usage.",
+          "note": "Chế độ trả phí theo token thực dùng trên Bedrock, không cần cam kết dung lượng trước, hợp với tải biến động."
+        },
+        {
+          "term": "Provisioned Throughput",
+          "definition": "Provisioned throughput reserves dedicated Bedrock model capacity for guaranteed latency and custom models.",
+          "keywords": "Dedicated capacity, custom models, consistent high volume.",
+          "note": "Gói mua sẵn năng lực xử lý riêng trên Bedrock (bắt buộc cho mô hình custom, đảm bảo hiệu năng ổn định tải cao)."
         }
       ],
       "questions": [
@@ -1160,6 +1472,30 @@
           "note": "Hàng rào bảo vệ an toàn nội dung, chặn chủ đề cấm và che giấu dữ liệu cá nhân nhạy cảm."
         },
         {
+          "term": "Bedrock Prompt Management",
+          "definition": "Bedrock Prompt Management lets teams create, version, test, and share reusable prompts across applications.",
+          "keywords": "Prompt versioning, shared library, Amazon Bedrock.",
+          "note": "Tính năng của Amazon Bedrock giúp tạo, quản lý phiên bản, kiểm thử và tái sử dụng prompt tập trung."
+        },
+        {
+          "term": "Bedrock Model Evaluation",
+          "definition": "Bedrock Model Evaluation compares foundation models using automatic metrics or human review workflows.",
+          "keywords": "Compare FMs, accuracy/robustness/toxicity, Bedrock.",
+          "note": "Tính năng trên Bedrock giúp đánh giá và so sánh nhiều FM theo chỉ số tự động hoặc đánh giá của con người."
+        },
+        {
+          "term": "Action Group",
+          "definition": "An action group defines the tasks a Bedrock Agent can execute, backed by Lambda functions and API schemas.",
+          "keywords": "Bedrock Agents, AWS Lambda, task execution.",
+          "note": "Nhóm hành động xác định các tác vụ mà Bedrock Agent có thể thực thi (gắn với hàm AWS Lambda và schema API)."
+        },
+        {
+          "term": "OpenAPI Schema",
+          "definition": "An OpenAPI schema describes API endpoints and parameters so a Bedrock Agent knows how to invoke tools.",
+          "keywords": "API contract, JSON/YAML, Bedrock Agent parameters.",
+          "note": "Tệp đặc tả API (JSON/YAML) giúp Bedrock Agent hiểu chính xác tên tham số và cách gọi dịch vụ bên ngoài."
+        },
+        {
           "term": "Amazon Q Business",
           "definition": "Amazon Q Business is an enterprise conversational assistant. It searches corporate data and obeys user access permissions.",
           "keywords": "Enterprise search, 40+ connectors, ACL inheritance, business assistant.",
@@ -1170,6 +1506,18 @@
           "definition": "Amazon Q Developer is an AI coding assistant. It generates code, scans vulnerabilities, and upgrades software versions.",
           "keywords": "Coding assistant, code generation, security scan, software upgrade.",
           "note": "Trợ lý lập trình AI hỗ trợ viết code, kiểm tra bảo mật và nâng cấp mã nguồn."
+        },
+        {
+          "term": "Amazon Q in QuickSight",
+          "definition": "Amazon Q in QuickSight generates interactive dashboards and executive summaries. Business analysts ask questions with natural language to explore data.",
+          "keywords": "Generative BI, natural language queries, executive summaries, dashboards.",
+          "note": "Trợ lý Generative BI cho phép đặt câu hỏi bằng ngôn ngữ tự nhiên để tự động sinh biểu đồ và báo cáo."
+        },
+        {
+          "term": "Amazon Kendra",
+          "definition": "Amazon Kendra is an intelligent enterprise search service. It searches internal documents with natural language queries.",
+          "keywords": "Enterprise search, document retrieval, search engine, natural language.",
+          "note": "Dịch vụ tìm kiếm tài liệu thông minh dành cho doanh nghiệp bằng ngôn ngữ tự nhiên."
         },
         {
           "term": "AWS PartyRock",
@@ -1190,10 +1538,28 @@
           "note": "Kỹ thuật thiết kế và tối ưu câu lệnh đầu vào để mô hình tạo ra câu trả lời chính xác nhất."
         },
         {
+          "term": "System Prompt",
+          "definition": "A system prompt sets persistent instructions, persona, and safety rules that guide how the model behaves.",
+          "keywords": "Global behavior rules, persona, higher priority than user prompt.",
+          "note": "Câu lệnh hệ thống: thiết lập vai trò, quy tắc hành xử và giới hạn an toàn cố định cho toàn bộ phiên hội thoại."
+        },
+        {
+          "term": "Prompt Template",
+          "definition": "A prompt template is a reusable prompt structure with placeholders filled dynamically by input variables.",
+          "keywords": "Reusable variables, consistent format, automation.",
+          "note": "Mẫu prompt có biến giữ chỗ (placeholders) giúp tái sử dụng nhất quán cho nhiều yêu cầu hoặc khách hàng."
+        },
+        {
           "term": "Zero-Shot Prompting",
           "definition": "Zero-shot prompting gives instructions to a model without any examples. The model uses pre-trained knowledge only.",
           "keywords": "No examples provided, direct instruction, baseline evaluation.",
           "note": "Kỹ thuật ra lệnh trực tiếp cho mô hình mà không cần cung cấp bất kỳ ví dụ mẫu nào."
+        },
+        {
+          "term": "One-Shot Prompting",
+          "definition": "One-shot prompting includes exactly one example in the prompt to demonstrate the desired output.",
+          "keywords": "Single example, format guidance, between zero-shot and few-shot.",
+          "note": "Kỹ thuật cung cấp đúng một ví dụ mẫu trong câu lệnh để minh họa định dạng hoặc cách trả lời mong muốn."
         },
         {
           "term": "Few-Shot Prompting",
@@ -1202,10 +1568,46 @@
           "note": "Kỹ thuật đưa kèm một vài ví dụ mẫu vào câu lệnh để định hình chuẩn xác định dạng đầu ra."
         },
         {
+          "term": "Role Prompting",
+          "definition": "Role prompting tells the model to adopt a specific persona or profession to shape tone and depth.",
+          "keywords": "Act as an expert, persona, tailored tone.",
+          "note": "Kỹ thuật gán vai trò/nhân vật cụ thể cho mô hình (ví dụ: chuyên gia bảo mật) để định hướng giọng văn và độ sâu."
+        },
+        {
           "term": "Chain-of-Thought",
           "definition": "Chain-of-thought prompting asks the model to show intermediate reasoning steps. It improves complex logical problem solving.",
           "keywords": "Step-by-step reasoning, complex problem solving, intermediate thoughts.",
           "note": "Kỹ thuật hướng dẫn mô hình suy nghĩ từng bước để giải quyết các bài toán suy luận phức tạp."
+        },
+        {
+          "term": "Tree of Thoughts",
+          "definition": "Tree of thoughts explores multiple reasoning paths in a tree structure. The model evaluates intermediate thoughts and backtracks from dead ends.",
+          "keywords": "Multiple reasoning paths, tree exploration, backtracking.",
+          "note": "Kỹ thuật khám phá nhiều nhánh suy luận theo mô hình cây, tự đánh giá và quay lui khi bế tắc."
+        },
+        {
+          "term": "Prompt Chaining",
+          "definition": "Prompt chaining breaks a complex task into sequential sub-tasks. The output of one prompt becomes the input for the next prompt.",
+          "keywords": "Sequential prompts, multi-step pipeline, decompose complex task.",
+          "note": "Kỹ thuật chia nhỏ tác vụ phức tạp thành chuỗi các câu lệnh tuần tự, kết quả bước trước làm đầu vào bước sau."
+        },
+        {
+          "term": "ReAct",
+          "definition": "ReAct combines reasoning traces with tool actions so an agent plans, acts, observes, and repeats.",
+          "keywords": "Reasoning + Acting, agent loop, tool use.",
+          "note": "Kỹ thuật kết hợp suy luận và hành động (Reasoning + Acting) giúp tác tử AI lập kế hoạch, gọi công cụ và quan sát."
+        },
+        {
+          "term": "Prompt Caching",
+          "definition": "Prompt caching reuses repeated prompt prefixes across requests to cut input token costs and latency.",
+          "keywords": "Repeated prefix, lower cost, reduced latency.",
+          "note": "Lưu đệm phần đầu prompt lặp lại để tái sử dụng qua nhiều request, giúp giảm đáng kể chi phí token và độ trễ."
+        },
+        {
+          "term": "Adversarial Prompting",
+          "definition": "Adversarial prompting designs inputs to bypass safety filters or manipulate responses. Systems use external guardrails to detect and block these attacks.",
+          "keywords": "Jailbreak, prompt injection, bypass filters, adversarial input.",
+          "note": "Kỹ thuật cố tình thiết kế câu lệnh hiểm hóc để đánh lừa mô hình hoặc vượt rào kiểm duyệt."
         },
         {
           "term": "PEFT",
@@ -1226,10 +1628,28 @@
           "note": "Phương pháp căn chỉnh mô hình theo giá trị con người bằng học tăng cường từ phản hồi thực tế."
         },
         {
-          "term": "Amazon Kendra",
-          "definition": "Amazon Kendra is an intelligent enterprise search service. It searches internal documents with natural language queries.",
-          "keywords": "Enterprise search, document retrieval, search engine, natural language.",
-          "note": "Dịch vụ tìm kiếm tài liệu thông minh dành cho doanh nghiệp bằng ngôn ngữ tự nhiên."
+          "term": "Quantization",
+          "definition": "Quantization lowers numerical precision of model weights to shrink memory usage and speed up inference.",
+          "keywords": "FP16 to INT8/INT4, smaller footprint, faster inference.",
+          "note": "Lượng tử hóa: giảm độ chính xác số của trọng số (VD: từ 16-bit xuống 8/4-bit) để giảm VRAM và tăng tốc suy luận."
+        },
+        {
+          "term": "Model Distillation",
+          "definition": "Model distillation transfers knowledge from a large teacher model to a smaller, faster, cheaper student model.",
+          "keywords": "Teacher-student, smaller cheaper model, preserve accuracy.",
+          "note": "Chưng cất mô hình: truyền tri thức từ mô hình lớn (teacher) sang mô hình nhỏ (student) để chạy nhanh và rẻ hơn."
+        },
+        {
+          "term": "Automatic Evaluation",
+          "definition": "Automatic evaluation scores model outputs quickly using built-in algorithms and metrics like ROUGE, BLEU, or BERTScore.",
+          "keywords": "Scalable benchmarking, quantitative metrics, fast comparison.",
+          "note": "Đánh giá tự động bằng thuật toán/thang đo có sẵn (BLEU, ROUGE, BERTScore) để chấm nhanh trên quy mô lớn."
+        },
+        {
+          "term": "Human Evaluation",
+          "definition": "Human evaluation uses reviewers to judge subjective qualities like helpfulness, tone, and brand fit.",
+          "keywords": "Subjective quality, helpfulness, naturalness, reviewers.",
+          "note": "Đánh giá bằng con người cho các tiêu chí định tính mà máy khó chấm (độ tự nhiên, hữu ích, phù hợp thương hiệu)."
         },
         {
           "term": "BLEU Score",
@@ -1244,34 +1664,28 @@
           "note": "Thang đo độ bao phủ từ ngữ, dùng làm tiêu chuẩn đánh giá bài toán tóm tắt văn bản."
         },
         {
-          "term": "Prompt Chaining",
-          "definition": "Prompt chaining breaks a complex task into sequential sub-tasks. The output of one prompt becomes the input for the next prompt.",
-          "keywords": "Sequential prompts, multi-step pipeline, decompose complex task.",
-          "note": "Kỹ thuật chia nhỏ tác vụ phức tạp thành chuỗi các câu lệnh tuần tự, kết quả bước trước làm đầu vào bước sau."
+          "term": "BERTScore",
+          "definition": "BERTScore uses contextual embeddings to measure semantic similarity between generated and reference text.",
+          "keywords": "Semantic similarity, embeddings, better than exact word match.",
+          "note": "Thang đo dùng embedding ngữ cảnh để so sánh độ tương đồng ý nghĩa (không chỉ khớp từng từ như BLEU/ROUGE)."
         },
         {
-          "term": "Tree of Thoughts",
-          "definition": "Tree of thoughts explores multiple reasoning paths in a tree structure. The model evaluates intermediate thoughts and backtracks from dead ends.",
-          "keywords": "Multiple reasoning paths, tree exploration, backtracking.",
-          "note": "Kỹ thuật khám phá nhiều nhánh suy luận theo mô hình cây, tự đánh giá và quay lui khi bế tắc."
+          "term": "Perplexity",
+          "definition": "Perplexity measures how well a language model predicts the next token; lower values mean better fit.",
+          "keywords": "Lower is better, prediction uncertainty, language modeling.",
+          "note": "Chỉ số đo mức độ bối rối khi mô hình dự đoán token tiếp theo; điểm càng thấp thì mô hình càng khớp dữ liệu."
         },
         {
-          "term": "Adversarial Prompting",
-          "definition": "Adversarial prompting designs inputs to bypass safety filters or manipulate responses. Systems use external guardrails to detect and block these attacks.",
-          "keywords": "Jailbreak, prompt injection, bypass filters, adversarial input.",
-          "note": "Kỹ thuật cố tình thiết kế câu lệnh hiểm hóc để đánh lừa mô hình hoặc vượt rào kiểm duyệt."
+          "term": "Faithfulness",
+          "definition": "Faithfulness measures whether a RAG answer relies strictly on the retrieved context without adding unsupported facts.",
+          "keywords": "RAG metric, grounded in context, no fabrication.",
+          "note": "Chỉ số đánh giá RAG: kiểm tra câu trả lời có trung thành với tài liệu truy xuất hay tự bịa thêm thông tin."
         },
         {
-          "term": "Amazon Q in QuickSight",
-          "definition": "Amazon Q in QuickSight generates interactive dashboards and executive summaries. Business analysts ask questions with natural language to explore data.",
-          "keywords": "Generative BI, natural language queries, executive summaries, dashboards.",
-          "note": "Trợ lý Generative BI cho phép đặt câu hỏi bằng ngôn ngữ tự nhiên để tự động sinh biểu đồ và báo cáo."
-        },
-        {
-          "term": "Prompt Injection",
-          "definition": "Prompt injection occurs when user input alters system instructions maliciously. Guardrails inspect and sanitize prompts to maintain system control.",
-          "keywords": "Direct instruction override, ignore previous instructions, system hijack.",
-          "note": "Cuộc tấn công người dùng chèn câu lệnh độc hại để ghi đè chỉ thị hệ thống của mô hình."
+          "term": "Context Relevance",
+          "definition": "Context relevance measures whether the retrieved RAG passages actually address the user question.",
+          "keywords": "RAG retrieval quality, relevant passages.",
+          "note": "Chỉ số đánh giá bước truy xuất RAG: kiểm tra các đoạn tài liệu tìm được có thực sự liên quan đến câu hỏi không."
         }
       ],
       "questions": [
@@ -1720,10 +2134,124 @@
           "note": "Nguyên tắc đảm bảo hệ thống đối xử bình đẳng, không phân biệt chủng tộc, giới tính, tôn giáo."
         },
         {
+          "term": "Transparency",
+          "definition": "Transparency means openly documenting how an AI system works, its data sources, capabilities, and limits.",
+          "keywords": "Open documentation, disclosures, builds trust.",
+          "note": "Tính minh bạch: công khai cách hệ thống AI hoạt động, nguồn dữ liệu, khả năng và giới hạn để tạo niềm tin."
+        },
+        {
+          "term": "Privacy",
+          "definition": "Privacy protects personal and sensitive user data from unauthorized access, leakage, or misuse in AI systems.",
+          "keywords": "Protect personal data, consent, PII safeguards.",
+          "note": "Quyền riêng tư: bảo vệ dữ liệu cá nhân và nhạy cảm khỏi rò rỉ hoặc sử dụng sai mục đích trong hệ thống AI."
+        },
+        {
+          "term": "Safety",
+          "definition": "Safety ensures an AI system does not cause physical, digital, or societal harm during operation.",
+          "keywords": "Prevent harm, guardrails, safe outputs.",
+          "note": "Tính an toàn: đảm bảo hệ thống AI hoạt động không gây hại về con người, dữ liệu hoặc xã hội."
+        },
+        {
+          "term": "Accountability",
+          "definition": "Accountability assigns clear human ownership for the design, deployment, and outcomes of AI systems.",
+          "keywords": "Human ownership, answerable for outcomes, governance.",
+          "note": "Trách nhiệm giải trình: xác định rõ con người/tổ chức chịu trách nhiệm về thiết kế và hệ quả của hệ thống AI."
+        },
+        {
+          "term": "Robustness",
+          "definition": "Robustness measures how reliably an AI model performs under noisy, unexpected, or adversarial inputs.",
+          "keywords": "Stable under noise, adversarial resilience, reliability.",
+          "note": "Tính bền vững: khả năng mô hình duy trì hiệu năng ổn định ngay cả khi đầu vào nhiễu hoặc bị tấn công đối kháng."
+        },
+        {
+          "term": "Governance",
+          "definition": "AI governance establishes policies, processes, and controls to manage AI risk and regulatory compliance.",
+          "keywords": "Policies and controls, compliance oversight, lifecycle audit.",
+          "note": "Quản trị AI: thiết lập chính sách, quy trình và kiểm soát nhằm quản lý rủi ro và đảm bảo tuân thủ quy định."
+        },
+        {
+          "term": "Human Oversight",
+          "definition": "Human oversight keeps humans in charge of reviewing or approving high-stakes AI decisions.",
+          "keywords": "Human-in-the-loop, hiring/credit/medical approvals.",
+          "note": "Sự giám sát của con người: bắt buộc người duyệt đối với các quyết định rủi ro cao (tín dụng, tuyển dụng, y tế)."
+        },
+        {
           "term": "Algorithmic Bias",
           "definition": "Algorithmic bias occurs when an AI system produces unfair outcomes. It favors one group over another systematically.",
           "keywords": "Systematic errors, unfair outcomes, favored demographic groups.",
           "note": "Hiện tượng hệ thống AI đưa ra kết quả thiên vị có hệ thống nghiêng về một nhóm đối tượng."
+        },
+        {
+          "term": "Data Bias",
+          "definition": "Data bias arises when training data fails to represent the real population evenly across all groups.",
+          "keywords": "Unrepresentative dataset, sampling skew.",
+          "note": "Thiên kiến dữ liệu: tập huấn luyện mất cân bằng hoặc không đại diện đầy đủ cho nhóm người dùng thực tế."
+        },
+        {
+          "term": "Historical Bias",
+          "definition": "Historical bias occurs when past real-world prejudices are embedded in training data and repeated by the model.",
+          "keywords": "Past discrimination in data, reflects old inequities.",
+          "note": "Thiên kiến lịch sử: định kiến từ quá khứ sẵn có trong dữ liệu huấn luyện khiến mô hình lặp lại bất công cũ."
+        },
+        {
+          "term": "Class Imbalance",
+          "definition": "Class imbalance happens when one target category outnumbers another category significantly. Teams use resampling and F1 scores to address imbalance.",
+          "keywords": "Imbalanced datasets, minority class, resampling, class weights.",
+          "note": "Hiện tượng số lượng mẫu giữa các lớp chênh lệch nghiêm trọng, cần xử lý bằng tái lấy mẫu hoặc F1-Score."
+        },
+        {
+          "term": "DPPL",
+          "definition": "Difference in Positive Proportions in Predicted Labels measures whether a model gives positive outcomes at unequal rates.",
+          "keywords": "SageMaker Clarify metric, demographic parity check.",
+          "note": "Chỉ số trong SageMaker Clarify đo chênh lệch tỷ lệ dự đoán dương tính giữa các nhóm nhân khẩu học."
+        },
+        {
+          "term": "Disparate Impact",
+          "definition": "Disparate impact happens when a seemingly neutral model harms one protected group disproportionately.",
+          "keywords": "Unintentional unfair outcome, protected groups.",
+          "note": "Tác động chênh lệch: mô hình tưởng chừng trung lập nhưng lại gây bất lợi không tương xứng cho một nhóm được bảo vệ."
+        },
+        {
+          "term": "Toxicity",
+          "definition": "Toxicity refers to hateful, abusive, violent, or harmful language generated by an AI model.",
+          "keywords": "Hate speech, offensive output, content filtering.",
+          "note": "Nội dung độc hại: ngôn từ thù ghét, xúc phạm hoặc bạo lực do mô hình sinh ra, cần lọc bằng Guardrails."
+        },
+        {
+          "term": "Stereotyping",
+          "definition": "Stereotyping happens when AI reinforces oversimplified generalizations about demographic groups.",
+          "keywords": "Unfair generalizations, demographic bias, Responsible AI.",
+          "note": "Định kiến rập khuôn: AI sinh nội dung củng cố quan niệm khái quát hóa sai lệch về một nhóm đối tượng."
+        },
+        {
+          "term": "Plagiarism",
+          "definition": "Plagiarism occurs when generative AI copies protected or existing content closely without attribution.",
+          "keywords": "Copied output, copyright/IP risk, lack of citation.",
+          "note": "Đạo văn: AI tạo nội dung sao chép gần nguyên văn tác phẩm có sẵn mà không trích dẫn nguồn."
+        },
+        {
+          "term": "Watermarking",
+          "definition": "Watermarking embeds hidden signals in AI-generated media to verify its origin and detect synthetic content.",
+          "keywords": "AI provenance, detect synthetic media, authenticity.",
+          "note": "Đóng dấu ẩn (watermark) vào ảnh/văn bản do AI tạo để xác thực nguồn gốc và nhận diện nội dung tổng hợp."
+        },
+        {
+          "term": "Denied Topics",
+          "definition": "Denied topics are custom subjects blocked in foundation model interactions. Organizations specify prohibited topics using natural language instructions.",
+          "keywords": "Denied topics, custom restrictions, prohibited subjects.",
+          "note": "Bộ lọc chủ đề cấm do tổ chức tự định nghĩa bằng ngôn ngữ tự nhiên trong Bedrock Guardrails."
+        },
+        {
+          "term": "PII Redaction",
+          "definition": "PII redaction masks or removes sensitive personal information automatically. It protects customer identity and private data.",
+          "keywords": "Masking sensitive data, redacting SSN, customer privacy.",
+          "note": "Kỹ thuật tự động phát hiện và che giấu thông tin cá nhân nhạy cảm để bảo vệ quyền riêng tư."
+        },
+        {
+          "term": "Contextual Grounding",
+          "definition": "Contextual grounding checks model answers against source reference documents. It detects and blocks hallucinations.",
+          "keywords": "Hallucination detection, source validation, grounding score.",
+          "note": "Cơ chế kiểm tra đối chiếu câu trả lời của LLM với văn bản nguồn để chặn đứng thông tin bịa đặt."
         },
         {
           "term": "Explainability",
@@ -1736,6 +2264,12 @@
           "definition": "Interpretability measures how easily a human can understand model mechanics. It relies on transparent model structures.",
           "keywords": "Transparent mechanics, intrinsic understandability, human comprehension.",
           "note": "Mức độ mà con người có thể trực tiếp nắm bắt cơ chế hoạt động bên trong của mô hình."
+        },
+        {
+          "term": "Black Box vs White Box",
+          "definition": "Black-box models hide internal logic (e.g., deep nets), while white-box models expose clear rules (e.g., decision trees).",
+          "keywords": "Interpretability trade-off, deep learning vs decision tree.",
+          "note": "Hộp đen (mô hình phức tạp khó hiểu bên trong như DL) đối lập Hộp trắng (dễ giải thích trực tiếp như cây quyết định)."
         },
         {
           "term": "Feature Attribution",
@@ -1756,46 +2290,16 @@
           "note": "Công cụ phát hiện thiên kiến trong dữ liệu/mô hình và tính toán giá trị giải thích SHAP."
         },
         {
-          "term": "AWS AI Service Cards",
-          "definition": "AWS AI Service Cards document intended use cases and limitations. They explain responsible design for AWS services.",
-          "keywords": "Transparency documentation, intended use, technical limitations.",
-          "note": "Tài liệu do AWS công bố mô tả mục đích sử dụng, hạn chế và nguyên tắc thiết kế dịch vụ AI."
-        },
-        {
-          "term": "Bedrock Guardrails",
-          "definition": "Bedrock Guardrails applies configurable safety boundaries to generative applications. It filters harmful content and sensitive data.",
-          "keywords": "Safety boundaries, content filter, PII masking, denied topics.",
-          "note": "Hàng rào bảo vệ an toàn cho ứng dụng GenAI, lọc nội dung độc hại và che giấu dữ liệu PII."
-        },
-        {
-          "term": "PII Redaction",
-          "definition": "PII redaction masks or removes sensitive personal information automatically. It protects customer identity and private data.",
-          "keywords": "Masking sensitive data, redacting SSN, customer privacy.",
-          "note": "Kỹ thuật tự động phát hiện và che giấu thông tin cá nhân nhạy cảm để bảo vệ quyền riêng tư."
-        },
-        {
-          "term": "Contextual Grounding",
-          "definition": "Contextual grounding checks model answers against source reference documents. It detects and blocks hallucinations.",
-          "keywords": "Hallucination detection, source validation, grounding score.",
-          "note": "Cơ chế kiểm tra đối chiếu câu trả lời của LLM với văn bản nguồn để chặn đứng thông tin bịa đặt."
-        },
-        {
           "term": "SageMaker Model Cards",
           "definition": "SageMaker Model Cards standardize documentation for custom machine learning models. They record model purpose, performance, limitations, and governance metadata.",
           "keywords": "Model documentation, intended use, limitations, model governance.",
           "note": "Thẻ tài liệu chuẩn hóa ghi nhận mục đích, hiệu năng, giới hạn và phả hệ của mô hình tùy chỉnh."
         },
         {
-          "term": "Class Imbalance",
-          "definition": "Class imbalance happens when one target category outnumbers another category significantly. Teams use resampling and F1 scores to address imbalance.",
-          "keywords": "Imbalanced datasets, minority class, resampling, class weights.",
-          "note": "Hiện tượng số lượng mẫu giữa các lớp chênh lệch nghiêm trọng, cần xử lý bằng tái lấy mẫu hoặc F1-Score."
-        },
-        {
-          "term": "Denied Topics",
-          "definition": "Denied topics are custom subjects blocked in foundation model interactions. Organizations specify prohibited topics using natural language instructions.",
-          "keywords": "Denied topics, custom restrictions, prohibited subjects.",
-          "note": "Bộ lọc chủ đề cấm do tổ chức tự định nghĩa bằng ngôn ngữ tự nhiên trong Bedrock Guardrails."
+          "term": "AWS AI Service Cards",
+          "definition": "AWS AI Service Cards document intended use cases and limitations. They explain responsible design for AWS services.",
+          "keywords": "Transparency documentation, intended use, technical limitations.",
+          "note": "Tài liệu do AWS công bố mô tả mục đích sử dụng, hạn chế và nguyên tắc thiết kế dịch vụ AI."
         }
       ],
       "questions": [
@@ -2182,16 +2686,130 @@
           "note": "Mô hình phân chia trách nhiệm: AWS bảo vệ hạ tầng đám mây, khách hàng bảo vệ dữ liệu và ứng dụng."
         },
         {
+          "term": "AWS IAM",
+          "definition": "AWS IAM manages identities, authentication, and authorization for accessing AWS AI resources securely.",
+          "keywords": "Roles, policies, access control, permissions.",
+          "note": "Dịch vụ quản lý định danh và phân quyền truy cập tài nguyên AWS (ai được phép gọi Bedrock, SageMaker, S3)."
+        },
+        {
+          "term": "Authentication & Authorization",
+          "definition": "Authentication verifies who a user is. Authorization determines which AWS actions that user can perform.",
+          "keywords": "Verify identity vs grant permissions, IAM.",
+          "note": "Xác thực (chứng minh bạn là ai) và phân quyền (xác định bạn được phép làm gì trên hệ thống)."
+        },
+        {
+          "term": "Least Privilege",
+          "definition": "Least privilege grants users and services only the minimum permissions needed to complete their tasks.",
+          "keywords": "Minimum permissions, scoped IAM policy, security best practice.",
+          "note": "Nguyên tắc đặc quyền tối thiểu: chỉ cấp đúng quyền tối thiểu cần thiết cho người dùng hoặc dịch vụ."
+        },
+        {
+          "term": "Temporary Credentials",
+          "definition": "Temporary credentials expire automatically after a short time, reducing the risk of leaked static keys.",
+          "keywords": "IAM roles, STS, avoid long-term access keys.",
+          "note": "Thông tin xác thực tạm thời (qua IAM Role/STS) tự hết hạn, an toàn hơn khóa truy cập tĩnh dài hạn."
+        },
+        {
+          "term": "Separation of Duties",
+          "definition": "Separation of duties splits sensitive permissions across distinct roles so no single user has full control.",
+          "keywords": "Divide permissions, reduce insider risk, governance.",
+          "note": "Phân tách trách nhiệm: chia nhỏ quyền nhạy cảm cho nhiều vai trò khác nhau để tránh rủi ro lạm quyền."
+        },
+        {
           "term": "AWS KMS",
           "definition": "AWS KMS creates and controls cryptographic keys. It encrypts data across AWS services and customer applications.",
           "keywords": "Encryption at rest, customer managed keys, key rotation, envelope encryption.",
           "note": "Dịch vụ quản lý và tạo khóa mã hóa để bảo vệ dữ liệu lưu trữ trên các dịch vụ AWS."
         },
         {
+          "term": "Customer-Managed Key (CMK)",
+          "definition": "A customer-managed key is a KMS key owned and controlled by the customer for granular rotation and policy rules.",
+          "keywords": "AWS KMS, custom key policy, key rotation control.",
+          "note": "Khóa mã hóa do khách hàng tự tạo và kiểm soát hoàn toàn chính sách/xoay vòng khóa trong AWS KMS."
+        },
+        {
+          "term": "Encryption at Rest",
+          "definition": "Encryption at rest protects stored data on disks, S3 buckets, or databases using cryptographic keys.",
+          "keywords": "Stored data protection, KMS, S3/EBS encryption.",
+          "note": "Mã hóa dữ liệu khi lưu trữ trên S3, EBS, database hoặc mô hình tùy chỉnh bằng khóa KMS."
+        },
+        {
+          "term": "Encryption in Transit",
+          "definition": "Encryption in transit secures data traveling over networks using protocols like TLS/HTTPS.",
+          "keywords": "Data in motion, TLS/SSL, HTTPS.",
+          "note": "Mã hóa dữ liệu khi đang truyền tải qua mạng bằng giao thức TLS/HTTPS (khác với kết nối riêng tư PrivateLink)."
+        },
+        {
+          "term": "AWS Secrets Manager",
+          "definition": "AWS Secrets Manager stores, retrieves, and rotates sensitive credentials like API keys and database passwords.",
+          "keywords": "Rotate API keys, no hardcoded secrets, DB passwords.",
+          "note": "Dịch vụ lưu trữ và tự động xoay vòng API key, mật khẩu DB (không bao giờ hard-code khóa bí mật trong code)."
+        },
+        {
           "term": "AWS PrivateLink",
           "definition": "AWS PrivateLink provides private connectivity between VPCs and services. It prevents network traffic from using the public internet.",
           "keywords": "Private connectivity, VPC interface endpoint, no public internet.",
           "note": "Dịch vụ kết nối mạng riêng tư an toàn, đảm bảo dữ liệu không đi qua mạng internet công cộng."
+        },
+        {
+          "term": "Interface VPC Endpoint",
+          "definition": "An interface VPC endpoint uses PrivateLink to route traffic privately from a VPC to services like Bedrock.",
+          "keywords": "AWS PrivateLink, ENI in VPC, no public internet.",
+          "note": "Điểm cuối VPC dạng interface (dùng PrivateLink) kết nối riêng tư tới Bedrock/SageMaker không đi qua Internet."
+        },
+        {
+          "term": "Gateway VPC Endpoint",
+          "definition": "A gateway VPC endpoint routes private traffic to S3 directly without traversing internet networks. It uses VPC route table entries without cost.",
+          "keywords": "Route table entry, free endpoint, private S3 access.",
+          "note": "Điểm cuối mạng VPC kết nối riêng tư trực tiếp tới Amazon S3 qua bảng định tuyến mà không tốn phí."
+        },
+        {
+          "term": "Network Isolation",
+          "definition": "Network isolation disconnects training and inference containers from internet access. It prevents data exfiltration and external communication.",
+          "keywords": "No internet access, enable network isolation, prevent data exfiltration.",
+          "note": "Chế độ ngắt hoàn toàn kết nối mạng ra bên ngoài cho container huấn luyện ML để chống rò rỉ dữ liệu."
+        },
+        {
+          "term": "Amazon Macie",
+          "definition": "Amazon Macie automatically discovers and classifies sensitive data such as PII stored inside Amazon S3.",
+          "keywords": "S3 PII discovery, sensitive data alerts, data lake.",
+          "note": "Dịch vụ tự động quét, phát hiện và phân loại dữ liệu nhạy cảm/PII đang lưu trữ trong Amazon S3."
+        },
+        {
+          "term": "Amazon GuardDuty",
+          "definition": "Amazon GuardDuty monitors AWS accounts continuously to detect malicious activity and unauthorized threats.",
+          "keywords": "Threat detection, anomaly alerts, not PII scanning.",
+          "note": "Dịch vụ phát hiện mối đe dọa và hành vi bất thường trong tài khoản AWS (thường dùng làm distractor với Macie)."
+        },
+        {
+          "term": "Amazon Inspector",
+          "definition": "Amazon Inspector automates vulnerability management. It scans workloads for software vulnerabilities and network exposures.",
+          "keywords": "Vulnerability scanning, CVE detection, EC2 scans, container images.",
+          "note": "Công cụ tự động quét tìm lỗ hổng bảo mật và phần mềm độc hại trên máy chủ và container."
+        },
+        {
+          "term": "AWS WAF",
+          "definition": "AWS WAF filters HTTP/HTTPS traffic to block web exploits, bots, and layer-7 attacks on AI APIs.",
+          "keywords": "Layer-7 firewall, rate limiting, SQLi/XSS, API protection.",
+          "note": "Tường lửa ứng dụng web (lớp 7) bảo vệ endpoint API của AI khỏi bot, lỗ hổng web và giới hạn tốc độ truy cập."
+        },
+        {
+          "term": "AWS Shield",
+          "definition": "AWS Shield protects AWS applications and API endpoints against DDoS attacks automatically.",
+          "keywords": "DDoS protection, Standard/Advanced, availability.",
+          "note": "Dịch vụ chống tấn công từ chối dịch vụ phân tán (DDoS) bảo vệ tính sẵn sàng cho ứng dụng và API AI."
+        },
+        {
+          "term": "DDoS",
+          "definition": "A DDoS attack floods a service with massive traffic to overwhelm capacity and disrupt legitimate users.",
+          "keywords": "Denial of service, traffic flood, mitigated by Shield/WAF.",
+          "note": "Tấn công từ chối dịch vụ phân tán: làm nghẽn API/hạ tầng bằng lưu lượng khổng lồ, phòng thủ bằng Shield & WAF."
+        },
+        {
+          "term": "Rate Limiting",
+          "definition": "Rate limiting caps the number of requests a client can send over time to prevent abuse and cost spikes.",
+          "keywords": "Throttling, quota control, prevents token exhaustion.",
+          "note": "Giới hạn tần suất request để ngăn bot spam làm cạn kiệt quota token và đội chi phí Bedrock."
         },
         {
           "term": "Prompt Injection",
@@ -2218,22 +2836,10 @@
           "note": "Danh sách 10 lỗ hổng bảo mật nguy hiểm hàng đầu đối với ứng dụng tích hợp mô hình ngôn ngữ lớn."
         },
         {
-          "term": "AWS Artifact",
-          "definition": "AWS Artifact provides on-demand access to AWS compliance reports. It lets customers download independent audit documents.",
-          "keywords": "Download SOC reports, ISO certificates, compliance agreements, BAA.",
-          "note": "Cổng thông tin cho phép khách hàng tải về các báo cáo kiểm toán tuân thủ chính thức của AWS."
-        },
-        {
-          "term": "AWS Audit Manager",
-          "definition": "AWS Audit Manager automates evidence collection for audits. It assesses compliance against industry standards continuously.",
-          "keywords": "Automated evidence collection, compliance assessments, audit reports.",
-          "note": "Công cụ tự động hóa việc gom bằng chứng kỹ thuật để phục vụ cho các đợt kiểm toán tuân thủ."
-        },
-        {
-          "term": "AWS Config",
-          "definition": "AWS Config tracks resource configuration changes over time. It evaluates resource configurations against defined compliance rules.",
-          "keywords": "Track configuration history, configuration drift, compliance rules.",
-          "note": "Dịch vụ theo dõi lịch sử thay đổi cấu hình tài nguyên và cảnh báo khi tài nguyên sai lệch quy chuẩn."
+          "term": "Amazon CloudWatch",
+          "definition": "Amazon CloudWatch collects metrics, logs, and alarms to monitor application health and performance.",
+          "keywords": "Metrics, logs, alarms, latency monitoring (vs CloudTrail).",
+          "note": "Dịch vụ giám sát metrics, logs và cảnh báo hiệu năng hệ thống (phân biệt với CloudTrail chỉ ghi log API)."
         },
         {
           "term": "AWS CloudTrail",
@@ -2242,16 +2848,88 @@
           "note": "Dịch vụ ghi log toàn bộ hoạt động gọi API trên tài khoản để phục vụ truy vết điều tra an ninh."
         },
         {
-          "term": "Amazon Inspector",
-          "definition": "Amazon Inspector automates vulnerability management. It scans workloads for software vulnerabilities and network exposures.",
-          "keywords": "Vulnerability scanning, CVE detection, EC2 scans, container images.",
-          "note": "Công cụ tự động quét tìm lỗ hổng bảo mật và phần mềm độc hại trên máy chủ và container."
+          "term": "AWS CloudTrail Lake",
+          "definition": "AWS CloudTrail Lake stores and lets security teams run SQL queries on API activity events for auditing.",
+          "keywords": "SQL queries on CloudTrail logs, long-term audit storage.",
+          "note": "Kho dữ liệu sự kiện cho phép lưu trữ dài hạn và chạy truy vấn SQL trực tiếp trên log API CloudTrail."
+        },
+        {
+          "term": "Model Invocation Logging",
+          "definition": "Model invocation logging captures full prompt text and model responses. It saves audit logs to S3 or CloudWatch for compliance reviews.",
+          "keywords": "Full prompt logging, completion audit, Bedrock invocation log.",
+          "note": "Tính năng ghi lại toàn bộ nội dung prompt và câu trả lời hoàn chỉnh để phục vụ kiểm toán tuân thủ."
+        },
+        {
+          "term": "AWS Config",
+          "definition": "AWS Config tracks resource configuration changes over time. It evaluates resource configurations against defined compliance rules.",
+          "keywords": "Track configuration history, configuration drift, compliance rules.",
+          "note": "Dịch vụ theo dõi lịch sử thay đổi cấu hình tài nguyên và cảnh báo khi tài nguyên sai lệch quy chuẩn."
+        },
+        {
+          "term": "AWS Audit Manager",
+          "definition": "AWS Audit Manager automates evidence collection for audits. It assesses compliance against industry standards continuously.",
+          "keywords": "Automated evidence collection, compliance assessments, audit reports.",
+          "note": "Công cụ tự động hóa việc gom bằng chứng kỹ thuật để phục vụ cho các đợt kiểm toán tuân thủ."
+        },
+        {
+          "term": "AWS Artifact",
+          "definition": "AWS Artifact provides on-demand access to AWS compliance reports. It lets customers download independent audit documents.",
+          "keywords": "Download SOC reports, ISO certificates, compliance agreements, BAA.",
+          "note": "Cổng thông tin cho phép khách hàng tải về các báo cáo kiểm toán tuân thủ chính thức của AWS."
+        },
+        {
+          "term": "Data Residency",
+          "definition": "Data residency specifies legal requirements for storing data within a geographic region. Organizations configure single-region deployments to maintain compliance.",
+          "keywords": "Geographic data storage, regulatory compliance, single-region deployment.",
+          "note": "Quy định pháp lý bắt buộc dữ liệu và xử lý AI phải lưu trữ trong biên giới một khu vực địa lý nhất định."
+        },
+        {
+          "term": "Data Sovereignty",
+          "definition": "Data sovereignty states that data is governed by the laws of the country where it is stored or processed.",
+          "keywords": "Local laws apply, jurisdictional compliance.",
+          "note": "Chủ quyền dữ liệu: dữ liệu chịu sự điều chỉnh pháp luật của quốc gia nơi dữ liệu được lưu trữ hoặc xử lý."
+        },
+        {
+          "term": "Data Lineage",
+          "definition": "Data lineage tracks where data comes from, how it changes, and which models consume it over time.",
+          "keywords": "Trace data origin, transformations, auditability.",
+          "note": "Nguồn gốc và hành trình dữ liệu: truy vết dữ liệu đến từ đâu, biến đổi ra sao và dùng cho mô hình nào."
+        },
+        {
+          "term": "Federated Learning",
+          "definition": "Federated learning trains models across decentralized devices without moving raw data. Devices share only model weight updates to protect privacy.",
+          "keywords": "Decentralized training, privacy-preserving ML, keep data local.",
+          "note": "Phương pháp huấn luyện học máy phân tán bảo vệ quyền riêng tư, dữ liệu thô giữ tại chỗ và chỉ chia sẻ trọng số."
         },
         {
           "term": "EU AI Act",
           "definition": "The EU AI Act regulates artificial intelligence by risk tiers. It prohibits unacceptable systems and enforces high-risk rules.",
           "keywords": "European regulation, risk-based classification, unacceptable risk, high-risk.",
           "note": "Đạo luật quản lý AI của Liên minh Châu Âu phân loại rủi ro từ cấm tuyệt đối đến rủi ro tối thiểu."
+        },
+        {
+          "term": "GDPR",
+          "definition": "GDPR is the EU privacy regulation granting individuals rights over personal data, including deletion and consent.",
+          "keywords": "EU data privacy, right to be forgotten, consent.",
+          "note": "Quy định bảo vệ dữ liệu chung của EU (quyền đồng ý, quyền được xóa dữ liệu cá nhân)."
+        },
+        {
+          "term": "HIPAA",
+          "definition": "HIPAA is the U.S. law protecting electronic healthcare and patient information (PHI).",
+          "keywords": "Healthcare compliance, PHI, U.S. medical data.",
+          "note": "Đạo luật của Mỹ bảo vệ quyền riêng tư thông tin y tế và bệnh án của bệnh nhân (PHI)."
+        },
+        {
+          "term": "SOC 2",
+          "definition": "SOC 2 is an independent audit standard evaluating security, availability, and confidentiality controls.",
+          "keywords": "Third-party audit report, available in AWS Artifact.",
+          "note": "Tiêu chuẩn kiểm toán độc lập về bảo mật, tính sẵn sàng và bảo mật thông tin (tải báo cáo AWS tại AWS Artifact)."
+        },
+        {
+          "term": "PCI DSS",
+          "definition": "PCI DSS sets security standards for organizations that process, store, or transmit payment card data.",
+          "keywords": "Credit card data, payment security compliance.",
+          "note": "Tiêu chuẩn bảo mật bắt buộc đối với hệ thống lưu trữ, xử lý hoặc truyền dữ liệu thẻ thanh toán."
         },
         {
           "term": "ISO/IEC 27002",
@@ -2266,34 +2944,10 @@
           "note": "Bộ tiêu chuẩn các biện pháp kiểm soát an ninh nghiêm ngặt thường dùng cho các cơ quan chính phủ."
         },
         {
-          "term": "Network Isolation",
-          "definition": "Network isolation disconnects training and inference containers from internet access. It prevents data exfiltration and external communication.",
-          "keywords": "No internet access, enable network isolation, prevent data exfiltration.",
-          "note": "Chế độ ngắt hoàn toàn kết nối mạng ra bên ngoài cho container huấn luyện ML để chống rò rỉ dữ liệu."
-        },
-        {
-          "term": "Model Invocation Logging",
-          "definition": "Model invocation logging captures full prompt text and model responses. It saves audit logs to S3 or CloudWatch for compliance reviews.",
-          "keywords": "Full prompt logging, completion audit, Bedrock invocation log.",
-          "note": "Tính năng ghi lại toàn bộ nội dung prompt và câu trả lời hoàn chỉnh để phục vụ kiểm toán tuân thủ."
-        },
-        {
-          "term": "Federated Learning",
-          "definition": "Federated learning trains models across decentralized devices without moving raw data. Devices share only model weight updates to protect privacy.",
-          "keywords": "Decentralized training, privacy-preserving ML, keep data local.",
-          "note": "Phương pháp huấn luyện học máy phân tán bảo vệ quyền riêng tư, dữ liệu thô giữ tại chỗ và chỉ chia sẻ trọng số."
-        },
-        {
-          "term": "Gateway VPC Endpoint",
-          "definition": "A gateway VPC endpoint routes private traffic to S3 directly without traversing internet networks. It uses VPC route table entries without cost.",
-          "keywords": "Route table entry, free endpoint, private S3 access.",
-          "note": "Điểm cuối mạng VPC kết nối riêng tư trực tiếp tới Amazon S3 qua bảng định tuyến mà không tốn phí."
-        },
-        {
-          "term": "Data Residency",
-          "definition": "Data residency specifies legal requirements for storing data within a geographic region. Organizations configure single-region deployments to maintain compliance.",
-          "keywords": "Geographic data storage, regulatory compliance, single-region deployment.",
-          "note": "Quy định pháp lý bắt buộc dữ liệu và xử lý AI phải lưu trữ trong biên giới một khu vực địa lý nhất định."
+          "term": "AWS Well-Architected Framework",
+          "definition": "The AWS Well-Architected Framework offers best-practice guidance across pillars like security, cost, and reliability.",
+          "keywords": "Best-practice pillars, architecture review, cloud governance.",
+          "note": "Khung kiến trúc chuẩn của AWS giúp thiết kế hệ thống AI tối ưu về bảo mật, chi phí, độ tin cậy và vận hành."
         }
       ],
       "questions": [

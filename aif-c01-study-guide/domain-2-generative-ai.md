@@ -113,28 +113,50 @@ Tăng chi phí, thời gian và độ phức tạp kỹ thuật  ===============
 
 ## Phần 2: Bảng khái niệm chuẩn ASD-STE100
 
-| Term (Thuật ngữ) | ASD-STE100 Definition (English) | Exam Trigger Keywords | Chú giải thực tế (Tiếng Việt) |
-| :--- | :--- | :--- | :--- |
-| **Generative AI** | Generative AI is artificial intelligence that creates new content. It produces text, images, audio, and synthetic data. | Creates new original content, text generation, image synthesis. | Trí tuệ nhân tạo có khả năng tự tạo ra nội dung mới nguyên bản như văn bản, ảnh, âm thanh. |
-| **Discriminative AI** | Discriminative AI classifies data into categories. It finds differences between classes to predict labels. | Classifies data, predicts labels, decision boundary, spam detection. | Nhánh AI truyền thống tập trung vào phân loại và phân biệt các nhóm dữ liệu có sẵn. |
-| **Foundation Model** | A foundation model is a large deep learning model. It learns from broad unlabeled datasets to solve many tasks. | Broad general data, pre-trained, adaptable, multi-task capability. | Mô hình quy mô lớn được huấn luyện trước trên dữ liệu rộng, có thể áp dụng cho nhiều bài toán. |
-| **Transformer** | A transformer is a neural architecture. It processes sequential tokens in parallel with self-attention mechanisms. | Self-attention, parallel processing, non-sequential training, LLM backbone. | Kiến trúc mạng nơ-ron xử lý song song toàn bộ chuỗi ký tự nhờ cơ chế tự chú ý (Attention). |
-| **Self-Attention** | Self-attention calculates relationships between all words in a sentence. It captures long-range context accurately. | Word relationships, contextual weights, long-range dependencies. | Cơ chế tính toán mức độ liên quan ngữ nghĩa giữa các từ trong cùng một văn bản. |
-| **Diffusion Model** | A diffusion model adds noise to training images. It then learns to remove noise to generate clear images. | Denoising process, text-to-image, Stable Diffusion, Titan Image Generator. | Mô hình tạo ảnh bằng cách học quy trình khử nhiễu ngược từ nhiễu ngẫu nhiên thành ảnh rõ nét. |
-| **Multimodal Model** | A multimodal model processes and relates multiple types of data. It connects text, images, and audio together. | Multiple input modalities, image-to-text, vision-language model. | Mô hình có khả năng hiểu và xử lý đồng thời nhiều loại dữ liệu (ảnh, chữ, giọng nói). |
-| **Latent Space** | Latent space is an internal mathematical space. The model maps compressed data representations inside this space. | Mathematical space, compressed representation, vector coordinates. | Không gian toán học nhiều chiều chứa các biểu diễn nén của dữ liệu ngữ nghĩa. |
-| **Context Window** | The context window is the maximum number of tokens a model can accept in a single prompt. | Maximum token limit, prompt capacity, long document processing. | Số lượng token tối đa mà mô hình có thể tiếp nhận và ghi nhớ trong một phiên tương tác. |
-| **Hallucination** | Hallucination occurs when a model generates false facts. The model presents false information with high confidence. | Factually incorrect outputs, fabricated facts, confident falsehoods. | Hiện tượng mô hình tự bịa đặt ra thông tin sai sự thật nhưng diễn đạt rất tự tin. |
-| **RAG** | RAG retrieves facts from external data sources. It adds these facts to prompts to ground model responses. | External data retrieval, vector store, reduce hallucinations, up-to-date data. | Kỹ thuật tìm kiếm tài liệu bên ngoài và đưa vào prompt để mô hình trả lời chính xác, tránh bịa đặt. |
-| **Fine-Tuning** | Fine-tuning trains an existing foundation model on a labeled dataset. It changes model weights for specific domains. | Updates model weights, specialized tone, domain adaptation, labeled pairs. | Quá trình cập nhật trọng số của mô hình bằng tập dữ liệu nhỏ có nhãn để thích ứng nghiệp vụ riêng. |
-| **Transfer Learning** | Transfer learning uses knowledge from an earlier task. It applies this knowledge to solve a new task. | Pre-trained knowledge, adaptation, saves training time, downstream tasks. | Phương pháp tái sử dụng tri thức từ mô hình đã học trước đó để giải quyết bài toán mới. |
-| **Embedding** | An embedding is a numerical vector that represents data. It preserves semantic meaning in vector space. | Vector representation, semantic similarity, high-dimensional vector. | Biểu diễn dữ liệu (từ, câu, ảnh) dưới dạng một chuỗi số thực vector giữ nguyên ý nghĩa ngữ nghĩa. |
-| **Vector Database** | A vector database indexes and searches high-dimensional vector embeddings quickly. It uses similarity search algorithms. | High-dimensional index, similarity search, nearest neighbors, RAG storage. | Cơ sở dữ liệu chuyên dụng để lưu trữ và tìm kiếm vector tương đồng (ví dụ: OpenSearch, pgvector). |
-| **Classifier-Free Guidance Scale** | Classifier-free guidance scale controls prompt adherence in diffusion models. Higher values force the model to follow the prompt closely. | CFG scale, prompt adherence, image fidelity, Titan Image Generator. | Hệ số định hướng trong mô hình khuếch tán, giá trị càng cao thì hình ảnh sinh ra càng bám sát prompt. |
-| **Generative Adversarial Network** | A generative adversarial network trains two neural networks together. A generator creates synthetic data while a discriminator detects fake data. | Two competing networks, generator and discriminator, minimax game. | Mạng nơ-ron đối nghịch gồm bộ tạo sinh và bộ phân biệt thi đấu để sinh dữ liệu nhân tạo chân thực. |
-| **Negative Prompt** | A negative prompt specifies content that the model must not generate. It removes unwanted objects and styles from generated images. | Exclude unwanted features, avoid blurry images, unwanted elements. | Câu lệnh cấm chỉ định các chi tiết, khuyết tật hoặc phong cách không được phép xuất hiện trong ảnh. |
-| **Tokenization** | Tokenization splits input text into smaller units called tokens. Models convert tokens into numerical vectors for processing. | Splitting text, subwords, token representation, context length. | Quá trình bóc tách chuỗi văn bản thành các đơn vị từ hoặc cụm từ nhỏ (tokens) để mô hình xử lý. |
-| **Random Seed** | A random seed is an integer that initializes randomness. The same seed and prompt produce identical outputs across generations. | Reproducibility, deterministic output, fixed seed value. | Giá trị số nguyên khởi tạo ma trận nhiễu, giúp tái lập chính xác 100% hình ảnh đã tạo ở các lần sinh sau. |
+| Thuật ngữ (English) | Tiếng Việt |
+| :--- | :--- |
+| **Generative AI** | Trí tuệ nhân tạo có khả năng tự tạo ra nội dung mới nguyên bản như văn bản, ảnh, âm thanh. |
+| **Discriminative AI** | Nhánh AI truyền thống tập trung vào phân loại và phân biệt các nhóm dữ liệu có sẵn. |
+| **Foundation Model** | Mô hình quy mô lớn được huấn luyện trước trên dữ liệu rộng, có thể áp dụng cho nhiều bài toán. |
+| **Large Language Model (LLM)** | Mô hình ngôn ngữ lớn (nhánh chuyên về văn bản của Foundation Model) được huấn luyện trên dữ liệu chữ khổng lồ. |
+| **Multimodal Model** | Mô hình có khả năng hiểu và xử lý đồng thời nhiều loại dữ liệu (ảnh, chữ, giọng nói). |
+| **Transformer** | Kiến trúc mạng nơ-ron xử lý song song toàn bộ chuỗi ký tự nhờ cơ chế tự chú ý (Attention). |
+| **Self-Attention** | Cơ chế tính toán mức độ liên quan ngữ nghĩa giữa các từ trong cùng một văn bản. |
+| **Positional Encoding** | Mã hóa vị trí: gắn thêm thông tin thứ tự từ vào embedding để kiến trúc Transformer hiểu đúng ngữ pháp câu. |
+| **Autoregressive** | Cơ chế sinh văn bản tự hồi quy: dự đoán từng token tiếp theo dựa trên toàn bộ chuỗi token đã có phía trước. |
+| **Diffusion Model** | Mô hình tạo ảnh bằng cách học quy trình khử nhiễu ngược từ nhiễu ngẫu nhiên thành ảnh rõ nét. |
+| **Generative Adversarial Network** | Mạng nơ-ron đối nghịch gồm bộ tạo sinh và bộ phân biệt thi đấu để sinh dữ liệu nhân tạo chân thực. |
+| **Variational Autoencoder (VAE)** | Mô hình tự mã hóa biến phân: nén dữ liệu vào không gian ẩn xác suất rồi tái tạo các mẫu mới tương tự. |
+| **Latent Space** | Không gian toán học nhiều chiều chứa các biểu diễn nén của dữ liệu ngữ nghĩa. |
+| **Amazon Nova** | Họ Foundation Model thế hệ mới do AWS phát triển trên Amazon Bedrock (hỗ trợ văn bản, đa phương thức). |
+| **Token** | Đơn vị văn bản nhỏ (từ hoặc mảnh từ) mà LLM đọc/sinh; là đơn vị tính chi phí và giới hạn context window. |
+| **Tokenization** | Quá trình bóc tách chuỗi văn bản thành các đơn vị từ hoặc cụm từ nhỏ (tokens) để mô hình xử lý. |
+| **Context Window** | Số lượng token tối đa mà mô hình có thể tiếp nhận và ghi nhớ trong một phiên tương tác. |
+| **Temperature** | Tham số kiểm soát độ ngẫu nhiên: giá trị thấp (gần 0) cho câu trả lời ổn định/chính xác; cao cho sáng tạo. |
+| **Top-P** | Lấy mẫu theo xác suất tích lũy (nucleus sampling): chỉ chọn trong nhóm token có tổng xác suất đạt ngưỡng P. |
+| **Top-K** | Giới hạn mô hình chỉ chọn token tiếp theo từ K ứng viên có xác suất cao nhất. |
+| **Max Tokens** | Giới hạn số lượng token tối đa mô hình được phép sinh ra trong một câu trả lời (kiểm soát độ dài và chi phí). |
+| **Stop Sequences** | Chuỗi ký tự dừng: khi mô hình sinh tới chuỗi này sẽ lập tức ngừng xuất văn bản tiếp. |
+| **Negative Prompt** | Câu lệnh cấm chỉ định các chi tiết, khuyết tật hoặc phong cách không được phép xuất hiện trong ảnh. |
+| **Random Seed** | Giá trị số nguyên khởi tạo ma trận nhiễu, giúp tái lập chính xác 100% hình ảnh đã tạo ở các lần sinh sau. |
+| **Classifier-Free Guidance Scale** | Hệ số định hướng trong mô hình khuếch tán, giá trị càng cao thì hình ảnh sinh ra càng bám sát prompt. |
+| **Hallucination** | Hiện tượng mô hình tự bịa đặt ra thông tin sai sự thật nhưng diễn đạt rất tự tin. |
+| **RAG** | Kỹ thuật tìm kiếm tài liệu bên ngoài và đưa vào prompt để mô hình trả lời chính xác, tránh bịa đặt. |
+| **Document Parsing** | Bước bóc tách nội dung văn bản và cấu trúc từ file nguồn (PDF, Word, HTML) ở đầu pipeline RAG. |
+| **Chunking** | Chia nhỏ tài liệu thành các đoạn (chunks) vừa phải trước khi tạo embedding để tăng độ chính xác khi truy xuất RAG. |
+| **Embedding** | Biểu diễn dữ liệu (từ, câu, ảnh) dưới dạng một chuỗi số thực vector giữ nguyên ý nghĩa ngữ nghĩa. |
+| **Vector Database** | Cơ sở dữ liệu (Vector Store) chuyên dụng để lưu trữ và tìm kiếm vector tương đồng (OpenSearch, Aurora/RDS PostgreSQL, pgvector). |
+| **Semantic Search** | Tìm kiếm ngữ nghĩa: tìm tài liệu theo ý nghĩa và ngữ cảnh bằng vector thay vì chỉ so khớp từ khóa chính xác. |
+| **Amazon OpenSearch Service** | Dịch vụ tìm kiếm và lưu trữ vector được AWS quản lý (có bản Serverless), phổ biến nhất cho RAG trên Bedrock. |
+| **Transfer Learning** | Phương pháp tái sử dụng tri thức từ mô hình đã học trước đó để giải quyết bài toán mới. |
+| **Fine-Tuning** | Quá trình cập nhật trọng số của mô hình bằng tập dữ liệu nhỏ có nhãn để thích ứng nghiệp vụ riêng. |
+| **Continued Pre-training** | Tiếp tục tiền huấn luyện FM trên dữ liệu miền chuyên ngành không nhãn quy mô lớn để bổ sung tri thức nền. |
+| **Domain Adaptation** | Thích nghi miền: điều chỉnh mô hình nền tảng tổng quát để hiểu sâu thuật ngữ và nghiệp vụ một ngành cụ thể. |
+| **Catastrophic Forgetting** | Hiện tượng quên thảm khốc: mô hình bị mất kiến thức tổng quát đã học trước đó sau khi fine-tuning quá mức. |
+| **Latency** | Độ trễ: khoảng thời gian từ lúc gửi yêu cầu đến khi mô hình bắt đầu hoặc hoàn tất trả kết quả. |
+| **Throughput** | Thông lượng: số lượng yêu cầu hoặc token mô hình xử lý được trong một đơn vị thời gian. |
+| **On-Demand Throughput** | Chế độ trả phí theo token thực dùng trên Bedrock, không cần cam kết dung lượng trước, hợp với tải biến động. |
+| **Provisioned Throughput** | Gói mua sẵn năng lực xử lý riêng trên Bedrock (bắt buộc cho mô hình custom, đảm bảo hiệu năng ổn định tải cao). |
 
 ---
 

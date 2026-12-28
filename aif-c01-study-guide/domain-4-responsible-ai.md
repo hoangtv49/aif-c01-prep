@@ -78,23 +78,38 @@ User Prompt  ====>  [ Bedrock Guardrails ]  ====>  Foundation Model
 
 ## Phần 2: Bảng khái niệm chuẩn ASD-STE100
 
-| Term (Thuật ngữ) | ASD-STE100 Definition (English) | Exam Trigger Keywords | Chú giải thực tế (Tiếng Việt) |
-| :--- | :--- | :--- | :--- |
-| **Responsible AI** | Responsible AI is a framework for ethical AI development. It ensures fairness, privacy, safety, and accountability. | Ethical framework, fairness, transparency, accountability, safety. | Khung nguyên tắc đạo đức đảm bảo AI hoạt động công bằng, an toàn và minh bạch. |
-| **Fairness** | Fairness ensures AI systems treat all individuals and groups equally. It prevents discrimination based on protected traits. | Equal treatment, prevent discrimination, protected attributes. | Nguyên tắc đảm bảo hệ thống đối xử bình đẳng, không phân biệt chủng tộc, giới tính, tôn giáo. |
-| **Algorithmic Bias** | Algorithmic bias occurs when an AI system produces unfair outcomes. It favors one group over another systematically. | Systematic errors, unfair outcomes, favored demographic groups. | Hiện tượng hệ thống AI đưa ra kết quả thiên vị có hệ thống nghiêng về một nhóm đối tượng. |
-| **Explainability** | Explainability describes how an AI model makes decisions. It helps humans understand why a specific output occurred. | Understand model logic, feature importance, why prediction occurred. | Khả năng giúp con người hiểu được lý do tại sao mô hình đưa ra một quyết định cụ thể. |
-| **Interpretability** | Interpretability measures how easily a human can understand model mechanics. It relies on transparent model structures. | Transparent mechanics, intrinsic understandability, human comprehension. | Mức độ mà con người có thể trực tiếp nắm bắt cơ chế hoạt động bên trong của mô hình. |
-| **Feature Attribution** | Feature attribution calculates how much each input feature influences model outputs. It identifies key prediction drivers. | Feature contribution, influence score, prediction drivers. | Phương pháp tính toán mức độ đóng góp của từng đặc trưng đầu vào tới kết quả dự đoán. |
-| **SHAP Values** | SHAP values explain individual predictions through game theory. They show each feature contribution to final decisions. | Game theory, local explanations, Shapley values, feature impact. | Giá trị toán học dựa trên lý thuyết trò chơi để giải thích mức độ ảnh hưởng của từng đặc trưng. |
-| **SageMaker Clarify** | SageMaker Clarify detects bias in data and trained models. It also provides feature attribution explanations. | Bias detection, pre-training metrics, SHAP explanations, fairness. | Công cụ phát hiện thiên kiến trong dữ liệu/mô hình và tính toán giá trị giải thích SHAP. |
-| **AWS AI Service Cards** | AWS AI Service Cards document intended use cases and limitations. They explain responsible design for AWS services. | Transparency documentation, intended use, technical limitations. | Tài liệu do AWS công bố mô tả mục đích sử dụng, hạn chế và nguyên tắc thiết kế dịch vụ AI. |
-| **Bedrock Guardrails** | Bedrock Guardrails applies configurable safety boundaries to generative applications. It filters harmful content and sensitive data. | Safety boundaries, content filter, PII masking, denied topics. | Hàng rào bảo vệ an toàn cho ứng dụng GenAI, lọc nội dung độc hại và che giấu dữ liệu PII. |
-| **PII Redaction** | PII redaction masks or removes sensitive personal information automatically. It protects customer identity and private data. | Masking sensitive data, redacting SSN, customer privacy. | Kỹ thuật tự động phát hiện và che giấu thông tin cá nhân nhạy cảm để bảo vệ quyền riêng tư. |
-| **Contextual Grounding** | Contextual grounding checks model answers against source reference documents. It detects and blocks hallucinations. | Hallucination detection, source validation, grounding score. | Cơ chế kiểm tra đối chiếu câu trả lời của LLM với văn bản nguồn để chặn đứng thông tin bịa đặt. |
-| **SageMaker Model Cards** | SageMaker Model Cards standardize documentation for custom machine learning models. They record model purpose, performance, limitations, and governance metadata. | Model documentation, intended use, limitations, model governance. | Thẻ tài liệu chuẩn hóa ghi nhận mục đích, hiệu năng, giới hạn và phả hệ của mô hình tùy chỉnh. |
-| **Class Imbalance** | Class imbalance happens when one target category outnumbers another category significantly. Teams use resampling and F1 scores to address imbalance. | Imbalanced datasets, minority class, resampling, class weights. | Hiện tượng số lượng mẫu giữa các lớp chênh lệch nghiêm trọng, cần xử lý bằng tái lấy mẫu hoặc F1-Score. |
-| **Denied Topics** | Denied topics are custom subjects blocked in foundation model interactions. Organizations specify prohibited topics using natural language instructions. | Denied topics, custom restrictions, prohibited subjects. | Bộ lọc chủ đề cấm do tổ chức tự định nghĩa bằng ngôn ngữ tự nhiên trong Bedrock Guardrails. |
+| Thuật ngữ (English) | Tiếng Việt |
+| :--- | :--- |
+| **Responsible AI** | Khung nguyên tắc đạo đức đảm bảo AI hoạt động công bằng, an toàn và minh bạch. |
+| **Fairness** | Nguyên tắc đảm bảo hệ thống đối xử bình đẳng, không phân biệt chủng tộc, giới tính, tôn giáo. |
+| **Transparency** | Tính minh bạch: công khai cách hệ thống AI hoạt động, nguồn dữ liệu, khả năng và giới hạn để tạo niềm tin. |
+| **Privacy** | Quyền riêng tư: bảo vệ dữ liệu cá nhân và nhạy cảm khỏi rò rỉ hoặc sử dụng sai mục đích trong hệ thống AI. |
+| **Safety** | Tính an toàn: đảm bảo hệ thống AI hoạt động không gây hại về con người, dữ liệu hoặc xã hội. |
+| **Accountability** | Trách nhiệm giải trình: xác định rõ con người/tổ chức chịu trách nhiệm về thiết kế và hệ quả của hệ thống AI. |
+| **Robustness** | Tính bền vững: khả năng mô hình duy trì hiệu năng ổn định ngay cả khi đầu vào nhiễu hoặc bị tấn công đối kháng. |
+| **Governance** | Quản trị AI: thiết lập chính sách, quy trình và kiểm soát nhằm quản lý rủi ro và đảm bảo tuân thủ quy định. |
+| **Human Oversight** | Sự giám sát của con người: bắt buộc người duyệt đối với các quyết định rủi ro cao (tín dụng, tuyển dụng, y tế). |
+| **Algorithmic Bias** | Hiện tượng hệ thống AI đưa ra kết quả thiên vị có hệ thống nghiêng về một nhóm đối tượng. |
+| **Data Bias** | Thiên kiến dữ liệu: tập huấn luyện mất cân bằng hoặc không đại diện đầy đủ cho nhóm người dùng thực tế. |
+| **Historical Bias** | Thiên kiến lịch sử: định kiến từ quá khứ sẵn có trong dữ liệu huấn luyện khiến mô hình lặp lại bất công cũ. |
+| **Class Imbalance** | Hiện tượng số lượng mẫu giữa các lớp chênh lệch nghiêm trọng, cần xử lý bằng tái lấy mẫu hoặc F1-Score. |
+| **DPPL** | Chỉ số trong SageMaker Clarify đo chênh lệch tỷ lệ dự đoán dương tính giữa các nhóm nhân khẩu học. |
+| **Disparate Impact** | Tác động chênh lệch: mô hình tưởng chừng trung lập nhưng lại gây bất lợi không tương xứng cho một nhóm được bảo vệ. |
+| **Toxicity** | Nội dung độc hại: ngôn từ thù ghét, xúc phạm hoặc bạo lực do mô hình sinh ra, cần lọc bằng Guardrails. |
+| **Stereotyping** | Định kiến rập khuôn: AI sinh nội dung củng cố quan niệm khái quát hóa sai lệch về một nhóm đối tượng. |
+| **Plagiarism** | Đạo văn: AI tạo nội dung sao chép gần nguyên văn tác phẩm có sẵn mà không trích dẫn nguồn. |
+| **Watermarking** | Đóng dấu ẩn (watermark) vào ảnh/văn bản do AI tạo để xác thực nguồn gốc và nhận diện nội dung tổng hợp. |
+| **Denied Topics** | Bộ lọc chủ đề cấm do tổ chức tự định nghĩa bằng ngôn ngữ tự nhiên trong Bedrock Guardrails. |
+| **PII Redaction** | Kỹ thuật tự động phát hiện và che giấu thông tin cá nhân nhạy cảm để bảo vệ quyền riêng tư. |
+| **Contextual Grounding** | Cơ chế kiểm tra đối chiếu câu trả lời của LLM với văn bản nguồn để chặn đứng thông tin bịa đặt. |
+| **Explainability** | Khả năng giúp con người hiểu được lý do tại sao mô hình đưa ra một quyết định cụ thể. |
+| **Interpretability** | Mức độ mà con người có thể trực tiếp nắm bắt cơ chế hoạt động bên trong của mô hình. |
+| **Black Box vs White Box** | Hộp đen (mô hình phức tạp khó hiểu bên trong như DL) đối lập Hộp trắng (dễ giải thích trực tiếp như cây quyết định). |
+| **Feature Attribution** | Phương pháp tính toán mức độ đóng góp của từng đặc trưng đầu vào tới kết quả dự đoán. |
+| **SHAP Values** | Giá trị toán học dựa trên lý thuyết trò chơi để giải thích mức độ ảnh hưởng của từng đặc trưng. |
+| **SageMaker Clarify** | Công cụ phát hiện thiên kiến trong dữ liệu/mô hình và tính toán giá trị giải thích SHAP. |
+| **SageMaker Model Cards** | Thẻ tài liệu chuẩn hóa ghi nhận mục đích, hiệu năng, giới hạn và phả hệ của mô hình tùy chỉnh. |
+| **AWS AI Service Cards** | Tài liệu do AWS công bố mô tả mục đích sử dụng, hạn chế và nguyên tắc thiết kế dịch vụ AI. |
 
 ---
 
